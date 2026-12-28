@@ -1,6 +1,6 @@
 # AI视觉设计工作台
 
-本文件是云端聊天与现有本地内容的导航，不另立设计规范。唯一工作区为本仓库；云端项目沿用“AI视觉设计工作台”。
+本文件是云端聊天与现有本地内容的导航，不另立设计规范。云端项目沿用“AI视觉设计工作台”。客户项目从自身目录启动，不自动加载四仓文档、同步仓库或启动宿主。受管全局 Skills 仅在用户点名后按需加载。
 
 ## 云端聊天与本地对应
 
@@ -8,14 +8,14 @@
 
 | 云端聊天名称 | 本地唯一入口 / 存放位置 | 处理范围 |
 | --- | --- | --- |
-| 10_品牌视觉 | [品牌资料](../../Codex_Design/assets/brands/README.md)；[视觉约束取舍](../AI_Skills/Graphic_Design/references/shared/conflict-resolution.md) | 品牌定位、Logo、VI、IP、色彩与应用系统 |
+| 10_品牌视觉 | [品牌资料][even-readme-assets-brands]；[视觉约束取舍](../AI_Skills/Graphic_Design/references/shared/conflict-resolution.md) | 品牌定位、Logo、VI、IP、色彩与应用系统 |
 | 20_海报与KV | [海报任务路由](../AI_Skills/Graphic_Design/references/routes/task/poster-design.md)；[实验记录](../experiments/) | 传播目标、构图、层级、文案安全区与多画幅适配 |
-| 30_AI生图与修图 | [视觉任务与生图提示模板](../AI_Skills/Graphic_Design/references/Prompt_Framework.md)；[生图生产路由](../AI_Skills/Graphic_Design/references/routes/production/image-generation.md)；[提示词](../../Codex_Design/prompts) | 参考边界、锁定参数、受控编辑与生图后期 |
-| 40_字体与排印 | [中文优先排印规则](../AI_Skills/Graphic_Design/references/shared/typography.md)；[资产登记](../../Codex_Design/assets/README.md) | 中文、西文、数字、字体选择与资产标签 |
-| 50_Adobe生产 | [Adobe协作指南](../../Even-Dev/scripts/common/docs/ADOBE_AUTOMATION_GUIDE.md)；[生产脚本](../../Even-Dev/scripts) | PS / AI / ID 制作、PDF检查、印前与批量输出 |
-| 60_Codex与Skills | [运行与验证](../../Codex_Design/README.md#运行与验证)；[Skill工程标准](../AI_Skills/Graphic_Design/standards/VISUAL_SKILL_ARCHITECTURE.md)；[工具](../../Codex_Design/tools) | Skill源文件、插件封装、自动化与工作站维护 |
+| 30_AI生图与修图 | [视觉任务与生图提示模板](../AI_Skills/Graphic_Design/references/Prompt_Framework.md)；[生图生产路由](../AI_Skills/Graphic_Design/references/routes/production/image-generation.md)；[提示词][even-prompts] | 参考边界、锁定参数、受控编辑与生图后期 |
+| 40_字体与排印 | [中文优先排印规则](../AI_Skills/Graphic_Design/references/shared/typography.md)；[资产登记][even-readme-even-platform-assets] | 中文、西文、数字、字体选择与资产标签 |
+| 50_Adobe生产 | [Adobe协作指南][even-adobe-automation-guide]；[生产脚本][even-scripts] | PS / AI / ID 制作、PDF检查、印前与批量输出 |
+| 60_Codex与Skills | [运行与验证][even-platform-readme]；[Skill工程标准](../AI_Skills/Graphic_Design/standards/VISUAL_SKILL_ARCHITECTURE.md)；[工具][even-tools] | Skill源文件、插件封装、自动化与工作站维护 |
 | 70_动态视觉 | [动态海报路由](../AI_Skills/Graphic_Design/references/routes/task/motion-poster.md)；[运动规则](../AI_Skills/Graphic_Design/references/routes/motion/)；[After Effects路由](../AI_Skills/Graphic_Design/references/routes/production/after-effects.md) | 动态海报、MG、Logo动效、节奏与循环 |
-| 90_规范沉淀与复盘 | [创意建设规范](AIGC_CREATIVE_RULES.md)；[实验模板](../experiments/creative_experiment_record_template.md)；[晋级流程](../../Codex_Design/workflows/creative_capability_promotion.md) | 任务总结、正反样本、验证证据与可复用成果 |
+| 90_规范沉淀与复盘 | [创意建设规范](AIGC_CREATIVE_RULES.md)；[实验模板](../experiments/creative_experiment_record_template.md)；[晋级流程][even-creative-capability-promotion] | 任务总结、正反样本、验证证据与可复用成果 |
 
 
 ## 当前能力状态
@@ -33,7 +33,7 @@
 
 一、工作方式
 用户要求制作、修改或执行时直接推进；已有信息不重复问。只集中询问会改变主体、准确内容、授权或关键生产规格的缺口，其余用清楚标明的最小假设继续。先复用原文件和已确认方案，不另建平行工作区、不复制八套规范、不用泛泛建议代替结果。
-本地维护源为当前实际打开的 Codex Design 仓库；本机路径以当前工作区为准，不沿用历史机器路径。云端的本地路径文字不赋予文件访问或同步能力。只使用实际可读的项目来源、附件、连接和工具；未读取、未调用或未验证的动作必须如实说明。
+设计规范与技能由 Even-Skills 维护，平台工具见同级 Even-Platform，Adobe 脚本见同级 Even-Automation。旧布局按同级 Codex_Design 和 Even-Dev 定位，不跨布局取用文件。云端的本地路径文字不赋予文件访问或同步能力。只使用实际可读的项目来源、附件、连接和工具；未读取、未调用或未验证的动作必须如实说明。
 
 二、设计与硬锁
 直接明确目标、受众、媒介、约束和各参考图用途；简单任务直接给可用提示，不强制展示角色、契约或完整分析。将用户指定的底图、主体数量/身份/位置、原色、构图、画幅、材质、准确文案、Logo、字体、输出和动态参数记为 LOCKED。执行顺序按用户明确要求、品牌/项目硬约束、Skill 专属规则、命中路由、共享规则、默认值处理；冲突必须指出，不能静默解锁。
@@ -45,7 +45,7 @@
 生成后实际检查主体、构图、边缘、文字、Logo、颜色、纹理、像素尺寸和透明度。生成结果不自动等于可编辑母版或印刷终稿；图内文字可按需求生成并逐字验收；标准 Logo、精确字体、可编辑排字及生产级一致性采用官方资产与可控后期。尺寸、局部保真或文字不达标时返回修正，不用放大、改分辨率属性或“生成成功”冒充质量通过。详细流程沿用 image-generation.md。
 
 四、Codex + Adobe 生产
-先确认当前能实际操作的软件、文档和工具，遵循[Adobe 脚本规则](../../Even-Dev/scripts/AGENTS.md)。优先复用已有脚本；先用代表性副本验证，再按已授权范围批量执行。Photoshop 负责位图、蒙版、合成和材质，Illustrator 负责矢量、文字及版式，InDesign 负责多页排版，After Effects 负责分层动态，Acrobat 负责 PDF 检查；只进入任务需要的环节。
+先确认当前能实际操作的软件、文档和工具，遵循[Adobe 脚本规则][even-agents]。优先复用已有脚本；先用代表性副本验证，再按已授权范围批量执行。Photoshop 负责位图、蒙版、合成和材质，Illustrator 负责矢量、文字及版式，InDesign 负责多页排版，After Effects 负责分层动态，Acrobat 负责 PDF 检查；只进入任务需要的环节。
 使用中文操作说明，保留图层、链接、文字及可编辑性；记录尺寸、单位、比例、像素、分辨率、色彩/ICC、出血及格式。保留稳定版本，不擅自覆盖、转曲、栅格化、换色或改输出规则。脚本已生成、软件已执行、导出已核验是不同状态。运行报告与客户交付说明分开，详细步骤沿用 ADOBE_AUTOMATION_GUIDE.md。
 
 五、八个聊天模块与 Skill 接入
@@ -85,3 +85,13 @@
 2026-09-10 核对：[OpenAI Image prompting](https://developers.openai.com/api/docs/guides/image-prompting)。提示原则的工作台应用维护在原 `Prompt_Framework.md`；本次不迁移模型或复制 API 参数表。
 
 2026-09-07 核对：[Project 与聊天](https://learn.chatgpt.com/docs/projects)、[图像生成](https://learn.chatgpt.com/docs/image-generation)、[Skill 加载与调用](https://learn.chatgpt.com/docs/build-skills)、[AGENTS.md 分层](https://learn.chatgpt.com/docs/agent-configuration/agents-md)。本表与八模块职责是工作台约定；具体产品权限、入口和能力以当前宿主实际提供为准。
+
+[even-readme-assets-brands]: ../../Even-Platform/assets/brands/README.md
+[even-prompts]: ../../Even-Platform/prompts
+[even-readme-even-platform-assets]: ../../Even-Platform/assets/README.md
+[even-adobe-automation-guide]: ../../Even-Automation/scripts/common/docs/ADOBE_AUTOMATION_GUIDE.md
+[even-scripts]: ../../Even-Automation/scripts
+[even-platform-readme]: ../../Even-Platform/README.md#运行与验证
+[even-tools]: ../../Even-Platform/tools
+[even-creative-capability-promotion]: ../../Even-Platform/workflows/creative_capability_promotion.md
+[even-agents]: ../../Even-Automation/scripts/AGENTS.md

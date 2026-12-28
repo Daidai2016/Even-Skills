@@ -1,5 +1,7 @@
 # 跨电脑同步后的 Skill 触发规则
 
+本文的跨仓链接按新布局编写。旧布局中，平台目录为同级 Codex_Design。平台工具命令从对应平台根目录运行，不自动切换工作区。
+
 适用于首次部署、换电脑、工具箱 2 同步，以及 Codex 或插件更新后的复查。默认仅手动，优先尊重用户对当前任务和当前电脑的明确要求。
 
 ## 如何选择入口
@@ -42,11 +44,14 @@
 ## 换机与更新验收
 
 1. 在目标电脑完成工具箱 **2** 后，按实际来源、ID 和启用版本盘点。只同步策略和受管来源，不复制其他电脑的缓存、账号、凭据或绝对路径。
-2. **仓库受管范围**由[能力清单](../tools/config/codex_capabilities.json)和[全局同步脚本](../../Codex_Design/tools/lib/global_skills.py)共同约束。目前 72 项的 `automaticSkills` 为空，全部仅手动。不要把表中的插件或额外用户入口直接填进该数组。运行 `python -I -B tools/lib/global_skills.py check` 可只读核验这一范围。
-3. **额外用户、系统和插件入口**由菜单 2 在同步末尾按[触发清单](../../Codex_Design/tools/lib/skill_triggers.py)恢复。只读检查运行 `python -I -B tools/lib/skill_triggers.py check`。按上表区分缺少和可选未安装，不安装、不用同名副本顶替。当前版本优先按同一插件目录内的 `latest` 联接识别。版本不唯一且无法确定时，各副本暂按手动处理并提示复查。其他目录链接跳过并提示。插件缓存只反映当前安装状态，不作为分发源。
+2. **仓库受管范围**由[能力清单](../tools/config/codex_capabilities.json)和[全局同步脚本][even-global-skills]共同约束。目前 72 项的 `automaticSkills` 为空，全部仅手动。不要把表中的插件或额外用户入口直接填进该数组。运行 `python -I -B tools/lib/global_skills.py check` 可只读核验这一范围。
+3. **额外用户、系统和插件入口**由菜单 2 在同步末尾按[触发清单][even-skill-triggers]恢复。只读检查运行 `python -I -B tools/lib/skill_triggers.py check`。按上表区分缺少和可选未安装，不安装、不用同名副本顶替。当前版本优先按同一插件目录内的 `latest` 联接识别。版本不唯一且无法确定时，各副本暂按手动处理并提示复查。其他目录链接跳过并提示。插件缓存只反映当前安装状态，不作为分发源。
 4. 完全退出并重开 Codex，再用工具箱 **3** 检查环境和 MCP。另行回读触发字段，并在新会话核对可用入口。仅在用户目录已安装 `code-review` 时用明确审查代码的请求检查该入口。两项均未安装时，确认同名插件不会自动加载。用普通对话检查无关入口未加载，用 `$systematic-debugging` 检查手动调用。只读核验不执行付费生成、发布、推送或外部写入。
 5. 分别报告自动、仅手动、缺失、冲突和未验证项。按目标机实际清单计数，不把某一台电脑的总数作为验收门槛。区分文件已配置与运行时已验证。更新覆盖设置时按以上步骤复查。
 
 菜单 2 只在有差异时备份到当前用户的 `.codex/backups/skill-trigger-tuning/<独立目录>/`，校验后仅更新 `agents/openai.yaml` 的触发字段，缺文件时新建。额外入口若需保留明确的本机例外，可在该 YAML 中单独写一行 `# codex-design: keep-trigger`。例外与目标不符、策略重复或无法安全合并时，本批恢复停止并报告，已完成的前序部署步骤保留。只读检查发现需恢复的差异时返回非零退出码。
 
 触发 Skill 不授予额外权限。网络、文件写入、安装、外发、提交和推送仍遵循[仓库规则](../AGENTS.md)与当前用户授权。
+
+[even-global-skills]: ../../Even-Platform/tools/lib/global_skills.py
+[even-skill-triggers]: ../../Even-Platform/tools/lib/skill_triggers.py
