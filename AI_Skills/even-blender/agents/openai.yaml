@@ -1,0 +1,6 @@
+interface:
+  display_name: "Blender 产品摄影与包装"
+  short_description: "按阶段处理产品建模、中文标签、材质布光、构图预览与高质量交付。"
+  default_prompt: "使用 $even-blender 锁定瓶型和相机，只调整瓶贴底色并输出两张同机位预览。"
+policy:
+  allow_implicit_invocation: false
