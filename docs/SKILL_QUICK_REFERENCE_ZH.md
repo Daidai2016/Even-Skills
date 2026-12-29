@@ -1,7 +1,7 @@
 # 日常 Skill 中文速查表
 
-<!-- even-guides:2de60f3dcd3daa12b9f82df13643ebd39da659a0d47b19bf84bba146ecd42081 -->
-**说明版 2.3.1 · 2026-12-29**　Even-Skills · 工具箱 v2.3.1 · 受管清单共 75 项。实际安装与插件版本见工具箱 6。
+<!-- even-guides:3a05edfc3bb82ec706dad3350f76ca0f5bdfa207821497f43a1a7583ae2bf622 -->
+**说明版 2.3.2 · 2026-12-29**　Even-Skills · 工具箱 v2.3.2 · 受管清单共 75 项。实际安装与插件版本见工具箱 6。
 
 <details><summary>展开中文用途、命令和调用示例</summary>
 
@@ -30,7 +30,7 @@
 <p data-skill="finetuning"><b>Microsoft Foundry 模型微调 · 锁定 c1ec25e7d3</b> · 准备用于 SFT、DPO 或 RFT 的训练数据，提交并评估微调任务。<br><code>$finetuning 检查这份微调数据并整理训练和评估步骤。</code></p>
 <p data-skill="finishing-a-development-branch"><b>开发分支收尾 · 锁定 522986dabe</b> · 检查测试结果和分支状态，列出合并、提审、保留等收尾选项。<br><code>$finishing-a-development-branch 检查当前分支是否可以交付，列出收尾选项供我选择。</code></p>
 <p data-skill="floral-texture-motion-poster"><b>肌理质感花卉动态海报 · 快照 607efe56b1</b> · 将已确认的肌理花卉母版延展为可审计的分层动态海报方案。<br><code>$floral-texture-motion-poster 把我确认的肌理花卉静态母版延展为分层动态海报；锁定画幅、时长、帧率、首尾帧和镜头许可后再规划运动。</code></p>
-<p data-skill="floral-texture-poster"><b>几何纸纹花卉海报 · 快照 35fd1d0b91</b> · 创建和优化几何纸纹与丝印肌理花卉静态视觉素材。<br><code>$floral-texture-poster 完成当前任务：创建和优化几何纸纹与丝印肌理花卉静态视觉素材。</code></p>
+<p data-skill="floral-texture-poster"><b>花卉图片转肌理质感素材 · 快照 35fd1d0b91</b> · 默认保留原图配色，创建、优化或诊断花卉几何肌理素材，按需完稿。<br><code>$floral-texture-poster 默认保留原图完整配色，只改变整株花卉的几何造型、纸张颗粒和丝网印刷质感；按我的目标交付提示词、素材或诊断，只有需要可编辑母版时才进入 Photoshop 或 Illustrator 后期。</code></p>
 <p data-skill="frontend-slides"><b>动态 HTML PPT（Frontend Slides） · 锁定 9906a34d64</b> · 创建带动画的 HTML PPT，支持将 PPTX 输入转换为 HTML；可另导出 PDF。<br><code>$frontend-slides 把上面的演讲提纲做成 5 页 HTML 幻灯片，支持键盘翻页，保留演讲备注。</code></p>
 <p data-skill="gh-address-comments"><b>GitHub 评审意见处理 · 锁定 49f948faa9</b> · 读取当前分支的拉取请求评审意见，逐项修改并验证。<br><code>$gh-address-comments 根据提供的评审意见整理逐项修改建议，先不提交或回复。</code></p>
 <p data-skill="gh-fix-ci"><b>GitHub 自动检查修复 · 锁定 49f948faa9</b> · 分析 GitHub Actions 失败日志，定位并修复持续集成问题。<br><code>$gh-fix-ci 根据我提供的 CI 日志找到第一个失败步骤，列出最小修复和复验命令。</code></p>
@@ -105,6 +105,8 @@
 | 动手前确认理解 | `$in-your-own-words` | `$in-your-own-words 复述刚才的改稿要求，分清必须改、必须保留和还没确定的内容。先别改图。` |
 
 ## 翻译与沟通
+
+> 仅在已安装对应入口时使用 `$translator` 或 `$code-review`。可在工具箱 6 查看本机清单。未安装时去掉开头的命令，直接发送提示词正文。
 
 | 想做什么 | 手动命令 | 复制到 Codex |
 | --- | --- | --- |

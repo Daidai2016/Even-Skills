@@ -1,11 +1,11 @@
 # Windows 渲染操作
 交互面板位于渲染属性 → Even | 商业渲染。确认操作符注册后可调用 bpy.ops.even.render_engine(mode='preview')，也可选 product 或 final。面板保留画幅、输出尺寸与格式。普通桥接预览不作为引擎或终稿证明。
 
-批处理使用已保存副本。从工作台 Git 根目录运行 PowerShell 示例（替换示例输入为实际路径）：
+批处理使用已保存副本。从工作台 Git 根目录运行 PowerShell 示例（按提示输入副本路径）：
 
 ```powershell
 $runner = Join-Path (git rev-parse --show-toplevel) 'tools\blender\EvenStudio.cmd'
-$inputBlend = 'D:\Project\Bottle-v03.blend'
+$inputBlend = Read-Host '请输入已保存的 .blend 副本完整路径'
 if (!(Test-Path -LiteralPath $runner) -or !(Test-Path -LiteralPath $inputBlend)) { throw 'Check paths' }
 & $runner product $inputBlend
 ```

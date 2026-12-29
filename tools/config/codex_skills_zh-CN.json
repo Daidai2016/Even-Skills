@@ -1336,9 +1336,9 @@
     },
     {
       "name": "floral-texture-poster",
-      "displayName": "几何纸纹花卉海报 (floral-texture-poster)【视觉设计】",
-      "shortDescription": "创建和优化几何纸纹与丝印肌理花卉静态视觉素材。",
-      "defaultPrompt": "使用 $floral-texture-poster 完成当前任务：创建和优化几何纸纹与丝印肌理花卉静态视觉素材。"
+      "displayName": "花卉图片转肌理质感素材",
+      "shortDescription": "默认保留原图配色，创建、优化或诊断花卉几何肌理素材，按需完稿。",
+      "defaultPrompt": "使用 $floral-texture-poster，默认保留原图完整配色，只改变整株花卉的几何造型、纸张颗粒和丝网印刷质感；按我的目标交付提示词、素材或诊断，只有需要可编辑母版时才进入 Photoshop 或 Illustrator 后期。"
     },
     {
       "name": "create-statusline",
