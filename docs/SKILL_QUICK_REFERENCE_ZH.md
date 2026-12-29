@@ -1,6 +1,6 @@
 # 日常 Skill 中文速查表
 
-<!-- even-guides:87f457fb92a7956721d9fe03f2b3ac34970ad8534f3aa731ccd2b175399156a8 -->
+<!-- even-guides:670394a53d052f3f94f8ea2071bc6d833b2a701a14d717b64902a68bb6d2ac36 -->
 **说明版 2.3.1 · 2026-12-29**　Even-Skills · 工具箱 v2.3.1 · 受管清单共 72 项。实际安装与插件版本见工具箱 6。
 
 <details><summary>展开中文用途、命令和调用示例</summary>
@@ -28,8 +28,8 @@
 <p data-skill="executing-plans"><b>按计划执行 · 锁定 522986dabe</b> · 在当前会话逐项落实已确认的计划，验证结果并报告阻碍。<br><code>$executing-plans 在当前会话执行已确认的计划，逐项验证并说明剩余问题。</code></p>
 <p data-skill="finetuning"><b>Microsoft Foundry 模型微调 · 锁定 c1ec25e7d3</b> · 准备用于 SFT、DPO 或 RFT 的训练数据，提交并评估微调任务。<br><code>$finetuning 检查这份微调数据并整理训练和评估步骤。</code></p>
 <p data-skill="finishing-a-development-branch"><b>开发分支收尾 · 锁定 522986dabe</b> · 检查测试结果和分支状态，列出合并、提审、保留等收尾选项。<br><code>$finishing-a-development-branch 检查当前分支是否可以交付，列出收尾选项供我选择。</code></p>
-<p data-skill="floral-texture-motion-poster"><b>肌理质感花卉动态海报 · 快照 643911a496</b> · 将已确认的肌理花卉母版延展为可审计的分层动态海报方案。<br><code>$floral-texture-motion-poster 把我确认的肌理花卉静态母版延展为分层动态海报；锁定画幅、时长、帧率、首尾帧和镜头许可后再规划运动。</code></p>
-<p data-skill="floral-texture-poster"><b>几何纸纹花卉海报 · 快照 8e9a1336d3</b> · 创建和优化几何纸纹与丝印肌理花卉静态视觉素材。<br><code>$floral-texture-poster 完成当前任务：创建和优化几何纸纹与丝印肌理花卉静态视觉素材。</code></p>
+<p data-skill="floral-texture-motion-poster"><b>肌理质感花卉动态海报 · 快照 607efe56b1</b> · 将已确认的肌理花卉母版延展为可审计的分层动态海报方案。<br><code>$floral-texture-motion-poster 把我确认的肌理花卉静态母版延展为分层动态海报；锁定画幅、时长、帧率、首尾帧和镜头许可后再规划运动。</code></p>
+<p data-skill="floral-texture-poster"><b>几何纸纹花卉海报 · 快照 35fd1d0b91</b> · 创建和优化几何纸纹与丝印肌理花卉静态视觉素材。<br><code>$floral-texture-poster 完成当前任务：创建和优化几何纸纹与丝印肌理花卉静态视觉素材。</code></p>
 <p data-skill="frontend-slides"><b>动态 HTML PPT（Frontend Slides） · 锁定 9906a34d64</b> · 创建带动画的 HTML PPT，支持将 PPTX 输入转换为 HTML；可另导出 PDF。<br><code>$frontend-slides 把上面的演讲提纲做成 5 页 HTML 幻灯片，支持键盘翻页，保留演讲备注。</code></p>
 <p data-skill="gh-address-comments"><b>GitHub 评审意见处理 · 锁定 49f948faa9</b> · 读取当前分支的拉取请求评审意见，逐项修改并验证。<br><code>$gh-address-comments 根据提供的评审意见整理逐项修改建议，先不提交或回复。</code></p>
 <p data-skill="gh-fix-ci"><b>GitHub 自动检查修复 · 锁定 49f948faa9</b> · 分析 GitHub Actions 失败日志，定位并修复持续集成问题。<br><code>$gh-fix-ci 根据我提供的 CI 日志找到第一个失败步骤，列出最小修复和复验命令。</code></p>
@@ -41,7 +41,7 @@
 <p data-skill="html-ppt"><b>HTML PPT 工作室 · 锁定 fd16290679</b> · 制作静态 HTML PPT 与多页图文，支持渲染导出 PNG 图片。<br><code>$html-ppt 将上面的活动提案排成 6 页静态 HTML，按 16:9 设计，并说明如何导出 PNG。</code></p>
 <p data-skill="huashu-design"><b>花叔设计（Huashu Design） · 锁定 5a9ece81e7</b> · 制作 HTML PPT，按需导出可编辑 PPTX；亦支持信息图等设计的 PNG、SVG 图片输出。<br><code>$huashu-design 将附件中的调研结论做成三页可编辑演示稿，每页突出一项核心发现。</code></p>
 <p data-skill="humanizer"><b>自然语言润色 · 锁定 772ddef05e</b> · 在不改变原意的前提下减少 AI 腔，让文字更自然、更像人工表达。<br><code>$humanizer 把这段文字润色得自然流畅。</code></p>
-<p data-skill="image-prompt-reverse"><b>图片提示词反推 · 快照 01583bfa34</b> · 分析参考图的主体、构图、风格与质感，生成可复用的绘图提示词。<br><code>$image-prompt-reverse 完成当前任务：分析参考图的主体、构图、风格与质感，生成可复用的绘图提示词。</code></p>
+<p data-skill="image-prompt-reverse"><b>图片提示词反推 · 快照 26e201de6b</b> · 分析参考图的主体、构图、风格与质感，生成可复用的绘图提示词。<br><code>$image-prompt-reverse 完成当前任务：分析参考图的主体、构图、风格与质感，生成可复用的绘图提示词。</code></p>
 <p data-skill="improve-codebase-architecture"><b>改进项目架构 · 锁定 6634aff341</b> · 寻找降低模块耦合和简化接口的机会。<br><code>$improve-codebase-architecture 分析模块边界，按收益列出改进建议。</code></p>
 <p data-skill="in-your-own-words"><b>复述需求</b> · 用自己的话确认用户的目标和交付范围。<br><code>$in-your-own-words 概括预期结果、限制、验收依据和不确定之处。仅复述需求，等用户确认后再实施。</code></p>
 <p data-skill="microsoft-foundry"><b>Microsoft Foundry 开发 · 锁定 c1ec25e7d3</b> · 在 Microsoft Foundry 上构建、部署、评估和优化模型或智能体。<br><code>$microsoft-foundry 梳理这个 Foundry 智能体的部署与评估流程。</code></p>
@@ -75,7 +75,7 @@
 <p data-skill="video-depth-pose"><b>视频深度与姿态转换 · 快照 a2fbbe0c25</b> · 把人物动作视频转换为时间对齐的深度图和人体关键点视频。<br><code>$video-depth-pose 先检查本机模型与视频输入是否齐全，列出提取相对深度和关节轨迹的步骤。</code></p>
 <p data-skill="writing-plans"><b>编写实施计划 · 锁定 522986dabe</b> · 把已确认的需求拆成可执行步骤，标明涉及文件、测试和验收条件。<br><code>$writing-plans 根据这份需求编写实施计划，列出每一步的修改范围和验证方法。</code></p>
 <p data-skill="writing-skills"><b>编写与验证技能 · 锁定 522986dabe</b> · 编写或改进技能说明，用实际任务验证触发条件和执行效果。<br><code>$writing-skills 为这个工作流程设计一个 Codex 技能，并用代表性任务验证。</code></p>
-<p data-skill="xianxia-visual-director"><b>东方仙侠视觉导演 · 快照 88951e9e0b</b> · 生成、优化和诊断明亮电影感东方仙侠场景的结构化图像提示词。<br><code>$xianxia-visual-director 为云海之上的山门设计远景镜头，说明尺度、前中后景和晨光方向，只交付提示词。&quot;&quot;&quot;</code></p>
+<p data-skill="xianxia-visual-director"><b>东方仙侠视觉导演 · 快照 8c45c49b74</b> · 生成、优化和诊断明亮电影感东方仙侠场景的结构化图像提示词。<br><code>$xianxia-visual-director 为云海之上的山门设计远景镜头，说明尺度、前中后景和晨光方向，只交付提示词。&quot;&quot;&quot;</code></p>
 <p data-skill="yeet"><b>GitHub 提交与拉取请求 · 锁定 49f948faa9</b> · 在明确授权后，完成暂存、提交、推送并创建 GitHub 拉取请求。<br><code>$yeet 检查当前改动是否适合提交，拟一份提交说明，不提交、不推送、不创建 PR。</code></p>
 </details>
 <!-- /even-guides -->
@@ -160,7 +160,12 @@ $inputBlend = Read-Host '请输入已保存的 .blend 副本完整路径'
 | 规划可编辑演示稿 | `$ppt-master` | `$ppt-master 把上面的品牌提案规划成 6 页 16:9 演示稿。先列每页主张、配图和可编辑元素，等我确认再制作。` |
 | 把步骤画成图 | `$diagram-design` | `$diagram-design 将“需求确认、出样、客户审核、返修、定稿”画成流程图，标明退回路径，交付独立 HTML 文件。` |
 | 写短视频分镜 | `$openmontage` | `$openmontage 用现有产品照片规划 15 秒竖屏短片。按时间列出画面、字幕和转场，只给分镜，不上传素材。` |
+| 剪双机位采访 | `$openmontage` | `$openmontage 按同一录次的两路画面规划采访剪辑。保留 A 机人声，先核对同步点，再列切点和补画面用途。` |
+| 检查生成镜头衔接 | `$openmontage` | `$openmontage 把确认的产品图规划为三镜短片，逐镜标明身份特征、动作接点和背景位置。只给方案，不提交生成。` |
+| 对齐旁白与动作 | `$openmontage` | `$openmontage 保留画面和后续台词的位置，核对产品名重音与开盒动作的时间差，只给这一句的修正范围。` |
 | 设计循环动效 | `$floral-texture-motion-poster` | `$floral-texture-motion-poster 基于已确认的花卉母版，设计 6 秒无缝循环。标题固定，花瓣轻摆，列出分层要求和首尾衔接方法。` |
+| 检查动态排字 | `$floral-texture-motion-poster` | `$floral-texture-motion-poster 按确认的花卉母版和现有时序，检查花瓣是否扫过副标题，列出连续可读帧和最小修正建议。` |
+| 规划卷页转场 | `$floral-texture-motion-poster` | `$floral-texture-motion-poster 在两张已确认的花卉母版间设计卷页转场。镜头固定，标志独立置顶，只给分层方案和关键帧检查点。` |
 
 ## 音视频与字幕
 

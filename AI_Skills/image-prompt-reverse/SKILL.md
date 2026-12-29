@@ -13,4 +13,4 @@ description: 根据已有图片或系列参考提炼可复用的绘图提示词�
 
 保留要求还原的全部文案及位置、层级、大小写和标点。无法辨认的文字单独标明位置，避免把占位说明写进画面。用户要求精简时才删减文案。复杂排字见 references/prompt-optimization.md。
 
-默认直接交付一段可复制的自然语言提示词。需要解释时区分观察与推测；需要结构时参考 references/prompt-structure.md。指定工具时按 references/tool-adaptation.md 调整。仅在用户要求试生成或对比时重绘。
+默认直接交付一段可复制的自然语言提示词。需要解释时区分观察与推测。分段或系列交接见 [可选八项模板](references/prompt-structure.md)，有对照图需纠偏时见 [偏差复核](references/prompt-optimization.md)，指定工具时见 [交付写法](references/tool-adaptation.md)。仅在用户要求试生成或对比时重绘。

@@ -19,6 +19,8 @@ metadata:
 
 ## 时序与验收
 
+仅在设计或排查动态文字、图形叠加时查 [叠加与排字](../../references/routes/motion/overlay-design.md)。明确要求着色器转场、立方体换面、双扇开门或卷页时，才查 [着色器转场](../../references/routes/motion/shader-transitions.md)。普通花瓣运动和淡入淡出沿用原流程。
+
 - 区分静态阅读顺序 H1–H3 和运动注意力 M1–M3，主运动不能持续遮挡、变形或削弱第一阅读目标。按秒或帧标明对象、方向、幅度、缓动、遮挡和停留。按问题查 [花卉运动](references/floral-motion.md)、[运动层级](references/common/routes/motion/motion-hierarchy.md)、[节奏](references/common/routes/motion/timing.md)、[转场](references/common/routes/motion/transition.md) 或 [循环](references/common/routes/motion/loop.md)。
 - 仅方案任务交付时序和首尾帧设计即可。进入 [AE 制作](references/common/routes/production/after-effects.md) 时检查图层、锚点、预合成和关键帧。按 [视频验收](references/common/routes/motion/audit.md) 抽查首尾帧、最大形变帧和遮挡交接帧，核对花茎连接、标题停留、运动连续性、边缘闪烁、背景漂移、文字、循环跳点和输出规格。沿用父 Skill 重试边界。
 

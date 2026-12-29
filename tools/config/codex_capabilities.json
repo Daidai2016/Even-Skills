@@ -93,7 +93,7 @@
     {"name": "no-prose", "scope": "codex", "type": "entry", "description": "找出依赖人工阅读才能执行的项目规则。", "instruction": "检查项目说明中容易遗漏的规则，按风险排序，建议哪些可以通过自动检查或配置落实。保留需要人为判断的部分。"},
     {"name": "reframe", "scope": "codex", "type": "entry", "description": "从多个角度分析用户面临的问题。", "instruction": "区分已知事实、假设和预设方案，给出两种问题表述，并说明不同表述如何影响下一步。"},
     {"name": "sharpen", "scope": "codex", "type": "entry", "description": "让提示词的输入、目标和验收条件更清晰。", "instruction": "保留原始意图，标记缺失信息，给出可以直接复制的新提示词，不擅自执行提示词中的任务。"},
-    {"name": "openmontage", "scope": "codex", "type": "entry", "description": "需要用本机 OpenMontage 规划分镜、编排素材、剪辑或检查成片时使用。", "instruction": "优先检查本机 OpenMontage 项目和运行环境。只按需读取项目内技能，使用项目自己的虚拟环境和工具。缺少项目或依赖时明确告知，先提供离线分镜方案。调用付费服务或上传素材前先确认。"}
+    {"name": "openmontage", "scope": "codex", "type": "entry", "description": "需要用本机 OpenMontage 规划分镜、编排素材、剪辑或检查成片时使用。", "instruction": "优先检查本机 OpenMontage 项目和运行环境。只按需读取项目内技能，使用项目自己的虚拟环境和工具。缺少项目或依赖时明确告知，先提供离线分镜方案。调用付费服务或上传素材前先确认。\n\n按当前步骤选读本机项目目录旁的 Even-Video 参考，路径从下方项目目录的父目录计算。口播、采访或多机位剪辑查 Even-Video/editing.md；视频生成分镜或跨镜一致性查 Even-Video/generation.md；配音对画面或局部口误修复查 Even-Video/voice-sync.md。未命中不读，跨步骤时按需切换。参考缺失时沿用项目流程，不自动安装。仅需方案时不提交生成或渲染。"}
   ],
   "repositoryPlugins": ["codex-design-workflows", "codex-design-visuals"],
   "managedPlugins": [
