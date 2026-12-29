@@ -2,6 +2,8 @@
   "schemaVersion": 3,
   "automaticSkills": [],
   "revisions": {
+    "kangarooking/cangjie-skill": "9ebc23b8733eca03b62d61e455a0dd1493828d1c",
+    "op7418/guizang-ppt-skill": "93d21bf4a73a851907a6eb00acbf30618236667a",
     "ChatCut-Inc/agent-plugin": "7354dc0ad0d2122efbb1d69ed6094ed723e5dbd9",
     "Graphify-Labs/graphify": "2229fd5871a460d383406b889fe3ba1f7108a418",
     "HKUDS/CLI-Anything": "34f519533bc175d2fe287ab8316b0dd99bb9cc43",
@@ -27,6 +29,8 @@
     "zarazhangrui/frontend-slides": "9906a34d640d2111f724544cbc50f7f130569ae1"
   },
   "skills": [
+    {"name": "cangjie-skill", "scope": "codex", "type": "github", "repository": "kangarooking/cangjie-skill", "sourcePath": "."},
+    {"name": "guizang-ppt-skill", "scope": "codex", "type": "github", "repository": "op7418/guizang-ppt-skill", "sourcePath": "."},
     {"name": "floral-texture-poster", "scope": "codex", "type": "snapshot", "sourcePath": "AI_Skills/Graphic_Design/skills/floral-texture-poster"},
     {"name": "floral-texture-motion-poster", "scope": "codex", "type": "snapshot", "sourcePath": "AI_Skills/Graphic_Design/skills/floral-texture-motion-poster"},
     {"name": "promote-creative-workflow", "scope": "codex", "type": "snapshot", "sourcePath": "AI_Skills/promote-creative-workflow"},
@@ -54,6 +58,7 @@
     {"name": "gh-fix-ci", "scope": "codex", "type": "github", "repository": "openai/skills", "sourcePath": "skills/.curated/gh-fix-ci"},
     {"name": "migrate-to-codex", "scope": "codex", "type": "github", "repository": "openai/skills", "sourcePath": "skills/.curated/migrate-to-codex"},
     {"name": "screenshot", "scope": "codex", "type": "github", "repository": "openai/skills", "sourcePath": "skills/.curated/screenshot"},
+    {"name": "security-best-practices", "scope": "codex", "type": "github", "repository": "openai/skills", "sourcePath": "skills/.curated/security-best-practices"},
     {"name": "transcribe", "scope": "codex", "type": "github", "repository": "openai/skills", "sourcePath": "skills/.curated/transcribe"},
     {"name": "vercel-deploy", "scope": "codex", "type": "github", "repository": "openai/skills", "sourcePath": "skills/.curated/vercel-deploy"},
     {"name": "yeet", "scope": "codex", "type": "github", "repository": "openai/skills", "sourcePath": "skills/.curated/yeet"},

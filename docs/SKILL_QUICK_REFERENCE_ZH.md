@@ -1,7 +1,7 @@
 # 日常 Skill 中文速查表
 
-<!-- even-guides:670394a53d052f3f94f8ea2071bc6d833b2a701a14d717b64902a68bb6d2ac36 -->
-**说明版 2.3.1 · 2026-12-29**　Even-Skills · 工具箱 v2.3.1 · 受管清单共 72 项。实际安装与插件版本见工具箱 6。
+<!-- even-guides:2de60f3dcd3daa12b9f82df13643ebd39da659a0d47b19bf84bba146ecd42081 -->
+**说明版 2.3.1 · 2026-12-29**　Even-Skills · 工具箱 v2.3.1 · 受管清单共 75 项。实际安装与插件版本见工具箱 6。
 
 <details><summary>展开中文用途、命令和调用示例</summary>
 
@@ -11,6 +11,7 @@
 <p data-skill="asset-import"><b>ChatCut 素材导入 · 锁定 7354dc0ad0</b> · 把本地、附件或下载的媒体素材导入 ChatCut 项目。<br><code>$asset-import 把这些媒体素材导入当前 ChatCut 项目。</code></p>
 <p data-skill="brainstorming"><b>需求梳理与方案设计 · 锁定 522986dabe</b> · 在动手前厘清目标、约束和验收标准，比较可行方案。<br><code>$brainstorming 帮我梳理这个需求，逐项确认关键取舍并整理设计方案。</code></p>
 <p data-skill="bro"><b>通俗进度说明</b> · 把技术进度转成容易理解的简短说明。<br><code>$bro 根据已有记录说明目前做到哪里，还卡在哪里。用日常用语，保留影响决策的数字和待确认事项。</code></p>
+<p data-skill="cangjie-skill"><b>长内容知识提炼 · 锁定 9ebc23b873</b> · 把书籍、课程、播客、访谈或长视频整理成可执行的知识体系。<br><code>$cangjie-skill 提炼这份长内容并形成结构化知识。</code></p>
 <p data-skill="capacity"><b>Azure 模型容量查询 · 锁定 c1ec25e7d3</b> · 按模型和容量要求比较 Azure 区域与项目，了解配额和可用容量。<br><code>$capacity 查出哪些区域能满足指定模型和吞吐量的需求。</code></p>
 <p data-skill="caveman"><b>精简回答 · 锁定 c5fea1e0b4</b> · 先给结论，省去套话，保留关键事实、命令、限制和风险。<br><code>$caveman 用简短中文回答我的问题，保留必要的技术细节。</code></p>
 <p data-skill="chinese-lettering"><b>白无常中文艺术字 · 快照 5a435544a3</b> · 从十五组风格中选择中文标题、品牌字标和书法造型，按需生成方案。<br><code>$chinese-lettering 为我的文字设计三种不同的字形方向。</code></p>
@@ -36,6 +37,7 @@
 <p data-skill="gpt-image-2-style-library"><b>GPT-Image2 风格与提示词库 · 锁定 1622bb6547</b> · 从风格库选择视觉风格与提示词模板，优化图像生成提示词。<br><code>$gpt-image-2-style-library 完成当前任务：从风格库选择视觉风格与提示词模板，优化图像生成提示词。</code></p>
 <p data-skill="graphify"><b>项目知识图谱 · 锁定 2229fd5871</b> · 把代码和文档整理为知识图谱，查询模块依赖和函数调用路径。<br><code>$graphify 分析当前项目的模块关系，优先使用已有图谱并标出关键文件。</code></p>
 <p data-skill="grilling"><b>需求与决策澄清 · 锁定 6634aff341</b> · 通过分轮提问和建议检验想法，明确决策依赖，形成共同理解。<br><code>$grilling 完成当前任务：通过分轮提问和建议检验想法，明确决策依赖，形成共同理解。</code></p>
+<p data-skill="guizang-ppt-skill"><b>演讲者 PPT（归藏） · 锁定 93d21bf4a7</b> · 制作适合现场演讲的 HTML PPT，支持演讲者视图、讲稿备注和观众屏同步。<br><code>$guizang-ppt-skill 制作这份演讲者 PPT，配好讲稿备注和演讲者视图。</code></p>
 <p data-skill="hanblend-mixed-font"><b>中英混合字体制作</b> · 搭配中文与西文字体，预览、微调并制作正文和标题用的混合字体。<br><code>$hanblend-mixed-font 为中文年报正文搭配拉丁字母和数字字体，列出字重、字号与基线微调建议。</code></p>
 <p data-skill="handoff"><b>生成交接文档 · 锁定 6634aff341</b> · 整理项目状态和后续接手步骤。<br><code>$handoff 记录已确认的决策、待办和继续工作需要的文件。</code></p>
 <p data-skill="html-ppt"><b>HTML PPT 工作室 · 锁定 fd16290679</b> · 制作静态 HTML PPT 与多页图文，支持渲染导出 PNG 图片。<br><code>$html-ppt 将上面的活动提案排成 6 页静态 HTML，按 16:9 设计，并说明如何导出 PNG。</code></p>
@@ -59,6 +61,7 @@
 <p data-skill="requesting-code-review"><b>发起代码审查 · 锁定 522986dabe</b> · 组织对实现结果的审查，检查需求遗漏、回归风险和测试缺口。<br><code>$requesting-code-review 请审查本次改动，按严重程度列出问题、文件位置和验证建议。</code></p>
 <p data-skill="retro"><b>项目复盘 · 锁定 6634aff341</b> · 分析项目过程中的重复问题和改进机会。<br><code>$retro 复盘本次开发，给出下一轮可以验证的改进。</code></p>
 <p data-skill="screenshot"><b>桌面截图 · 锁定 49f948faa9</b> · 按要求截取整个屏幕、指定窗口或屏幕区域，用于检查和记录。<br><code>$screenshot 截取当前设计预览窗口，排除其他窗口和私人信息。</code></p>
+<p data-skill="security-best-practices"><b>代码安全实践审查 · 锁定 49f948faa9</b> · 检查支持语言与框架的安全实践，给出具体风险和改进建议。<br><code>$security-best-practices 完成当前任务：检查支持语言与框架的安全实践，给出具体风险和改进建议。</code></p>
 <p data-skill="sharpen"><b>细化提示词</b> · 让提示词的输入、目标和验收条件更清晰。<br><code>$sharpen 保留原始意图，标记缺失信息，给出可以直接复制的新提示词，不擅自执行提示词中的任务。</code></p>
 <p data-skill="subagent-driven-development"><b>子智能体协作开发 · 锁定 522986dabe</b> · 按计划把独立任务交给子智能体，逐项核对需求和代码质量。<br><code>$subagent-driven-development 让子智能体分项执行已确认的计划，每项完成后核对需求和代码质量。</code></p>
 <p data-skill="systematic-debugging"><b>系统排错 · 锁定 522986dabe</b> · 复现故障、收集证据并定位根因，验证修复是否有效。<br><code>$systematic-debugging 分析这次报错，先定位根因，再给出最小修复和验证结果。</code></p>
@@ -108,6 +111,8 @@
 | 中英互译 | `$translator` | `$translator 把“春山入盏，清香自来”译成英文，给直译、意译和适合包装的短句各一版。` |
 | 让文案更自然 | `$humanizer` | `$humanizer 把上面的提案改成我向客户当面介绍的语气。保留数字和承诺，删掉空话。` |
 | 看懂技术进度 | `$bro` | `$bro 用三句话解释上一条部署日志。做完了什么、哪里卡住了、会不会影响今天使用？` |
+| 长内容提炼（手动） | `$cangjie-skill` | `$cangjie-skill 从这份访谈提炼能力卡，标明出处、适用条件和反例，按顺序完成。` |
+| 双屏网页演示（手动） | `$guizang-ppt-skill` | `$guizang-ppt-skill 将这份大纲制作成瑞士风格 HTML 演示，保留逐页讲稿和演讲者视图。` |
 | 只看结论 | `$caveman` | `$caveman 本次回答限三条，先给结论，再列风险和下一步。保留报错原文和版本号。` |
 
 ## 生图与平面设计
@@ -207,6 +212,7 @@ $inputBlend = Read-Host '请输入已保存的 .blend 副本完整路径'
 | 定位故障 | `$systematic-debugging` | `$systematic-debugging 根据上面的同步日志，找到最早失败的步骤。区分已知事实和推测，先做只读检查。` |
 | 防止重复出错 | `$correct` | `$correct 对比这两次导出错尺寸的记录，找共同原因，建议一个能在导出前拦住错误的检查。先不改脚本。` |
 | 审查未提交改动 | `$code-review` | `$code-review 审查当前 Git 差异，只列会导致功能回退的问题。给出文件位置、触发条件和验证方法。` |
+| 安全实践审查（仅手动，支持 Python、JavaScript/TypeScript 和 Go） | `$security-best-practices` | `$security-best-practices 检查当前项目的安全默认配置，按风险列出修复建议和验证方法。` |
 | 精简项目规则 | `$no-prose` | `$no-prose 只读检查 AGENTS.md，列出能由现有脚本自动验证的规则，指出哪些仍需要人工判断。` |
 
 ## 任务与交接
