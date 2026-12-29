@@ -1,0 +1,6 @@
+interface:
+  display_name: "照片故事化转绘"
+  short_description: "从真实照片出发，保留主体关系与画幅，按指定技法转绘并对照检查。"
+  default_prompt: "使用 $codex-design-visuals:photo-story 对我提供的照片做故事化转绘，先确认要保留的关系和可调整范围，再选择一种技法并对照原照检查。"
+policy:
+  allow_implicit_invocation: false

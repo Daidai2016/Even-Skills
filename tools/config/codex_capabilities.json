@@ -31,8 +31,6 @@
   "skills": [
     {"name": "cangjie-skill", "scope": "codex", "type": "github", "repository": "kangarooking/cangjie-skill", "sourcePath": "."},
     {"name": "guizang-ppt-skill", "scope": "codex", "type": "github", "repository": "op7418/guizang-ppt-skill", "sourcePath": "."},
-    {"name": "floral-texture-poster", "scope": "codex", "type": "snapshot", "sourcePath": "AI_Skills/Graphic_Design/skills/floral-texture-poster"},
-    {"name": "floral-texture-motion-poster", "scope": "codex", "type": "snapshot", "sourcePath": "AI_Skills/Graphic_Design/skills/floral-texture-motion-poster"},
     {"name": "promote-creative-workflow", "scope": "codex", "type": "snapshot", "sourcePath": "AI_Skills/promote-creative-workflow"},
     {"name": "gpt-image-2-style-library", "scope": "codex", "type": "github", "repository": "freestylefly/awesome-gpt-image-2", "sourcePath": "agents/skills/gpt-image-2-style-library"},
     {"name": "microsoft-foundry", "scope": "codex", "type": "github", "repository": "microsoft/azure-skills", "sourcePath": ".github/plugins/azure-skills/skills/microsoft-foundry", "nested": {"finetuning": "finetuning", "models/deploy-model": "deploy-model", "models/deploy-model/capacity": "capacity", "models/deploy-model/customize": "customize", "models/deploy-model/preset": "preset"}},

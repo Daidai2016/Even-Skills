@@ -1,7 +1,7 @@
 # 日常 Skill 中文速查表
 
-<!-- even-guides:3af79ef0b4592568a07c112ed927dc4307684fe808f554a4fd1b4b22ab23061e -->
-**说明版 2.3.4 · 2026-12-29**　Even-Skills · 工具箱 v2.3.4 · 受管清单共 75 项。实际安装与插件版本见工具箱 6。
+<!-- even-guides:8e65d8523ee0e915250d28400fbee498b940ac4c46a36ae5658c1606c4558519 -->
+**说明版 2.3.4 · 2026-12-29**　Even-Skills · 工具箱 v2.3.4 · 受管清单共 73 项。实际安装与插件版本见工具箱 6。
 
 <details><summary>展开中文用途、命令和调用示例</summary>
 
@@ -29,8 +29,6 @@
 <p data-skill="executing-plans"><b>按计划执行 · 锁定 522986dabe</b> · 在当前会话逐项落实已确认的计划，验证结果并报告阻碍。<br><code>$executing-plans 在当前会话执行已确认的计划，逐项验证并说明剩余问题。</code></p>
 <p data-skill="finetuning"><b>Microsoft Foundry 模型微调 · 锁定 c1ec25e7d3</b> · 准备用于 SFT、DPO 或 RFT 的训练数据，提交并评估微调任务。<br><code>$finetuning 检查这份微调数据并整理训练和评估步骤。</code></p>
 <p data-skill="finishing-a-development-branch"><b>开发分支收尾 · 锁定 522986dabe</b> · 检查测试结果和分支状态，列出合并、提审、保留等收尾选项。<br><code>$finishing-a-development-branch 检查当前分支是否可以交付，列出收尾选项供我选择。</code></p>
-<p data-skill="floral-texture-motion-poster"><b>肌理质感花卉动态海报 · 快照 607efe56b1</b> · 将已确认的肌理花卉母版延展为可审计的分层动态海报方案。<br><code>$floral-texture-motion-poster 把我确认的肌理花卉静态母版延展为分层动态海报；锁定画幅、时长、帧率、首尾帧和镜头许可后再规划运动。</code></p>
-<p data-skill="floral-texture-poster"><b>花卉图片转肌理质感素材 · 快照 35fd1d0b91</b> · 默认保留原图配色，创建、优化或诊断花卉几何肌理素材，按需完稿。<br><code>$floral-texture-poster 默认保留原图完整配色，只改变整株花卉的几何造型、纸张颗粒和丝网印刷质感；按我的目标交付提示词、素材或诊断，只有需要可编辑母版时才进入 Photoshop 或 Illustrator 后期。</code></p>
 <p data-skill="frontend-slides"><b>动态 HTML PPT（Frontend Slides） · 锁定 9906a34d64</b> · 创建带动画的 HTML PPT，支持将 PPTX 输入转换为 HTML；可另导出 PDF。<br><code>$frontend-slides 把上面的演讲提纲做成 5 页 HTML 幻灯片，支持键盘翻页，保留演讲备注。</code></p>
 <p data-skill="gh-address-comments"><b>GitHub 评审意见处理 · 锁定 49f948faa9</b> · 读取当前分支的拉取请求评审意见，逐项修改并验证。<br><code>$gh-address-comments 根据提供的评审意见整理逐项修改建议，先不提交或回复。</code></p>
 <p data-skill="gh-fix-ci"><b>GitHub 自动检查修复 · 锁定 49f948faa9</b> · 分析 GitHub Actions 失败日志，定位并修复持续集成问题。<br><code>$gh-fix-ci 根据我提供的 CI 日志找到第一个失败步骤，列出最小修复和复验命令。</code></p>
@@ -125,7 +123,7 @@
 | 没有参考图，先选风格 | `$gpt-image-2-style-library` | `$gpt-image-2-style-library 为春茶包装从风格库选两个差异明显的方向，各写一条竖版 4:5 提示词。先不生图。` |
 | 设计或重做 App 图标 | `$app-logo-design` | `$app-logo-design 为散步记录应用“慢行”设计图标。希望让人想到轻松探索，避免像运动打卡。先确认第一印象，再给我看风格参考。这轮只做概念，定稿后再准备 iOS 和 Android 资源。` |
 | 设计中文标题字 | `$chinese-lettering` | `$chinese-lettering 为“春山入盏”设计两款标题字，一款细劲、一款厚重。只给提示词，画面只出现这四个字。` |
-| 花卉转肌理插画 | `$floral-texture-poster` | `$floral-texture-poster 根据附图写丝印纸纹转绘提示词。保留花朵数量、朝向和原配色，简化叶脉，背景留白。` |
+| 照片故事化转绘（插件） | `$codex-design-visuals:photo-story` | `$codex-design-visuals:photo-story 按原照的构图和光向做铅笔画方案，保留建筑透视。` |
 
 ## Blender 产品摄影
 
@@ -170,9 +168,6 @@ $inputBlend = Read-Host '请输入已保存的 .blend 副本完整路径'
 | 剪双机位采访 | `$openmontage` | `$openmontage 按同一录次的两路画面规划采访剪辑。保留 A 机人声，先核对同步点，再列切点和补画面用途。` |
 | 检查生成镜头衔接 | `$openmontage` | `$openmontage 把确认的产品图规划为三镜短片，逐镜标明身份特征、动作接点和背景位置。只给方案，不提交生成。` |
 | 对齐旁白与动作 | `$openmontage` | `$openmontage 保留画面和后续台词的位置，核对产品名重音与开盒动作的时间差，只给这一句的修正范围。` |
-| 设计循环动效 | `$floral-texture-motion-poster` | `$floral-texture-motion-poster 基于已确认的花卉母版，设计 6 秒无缝循环。标题固定，花瓣轻摆，列出分层要求和首尾衔接方法。` |
-| 检查动态排字 | `$floral-texture-motion-poster` | `$floral-texture-motion-poster 按确认的花卉母版和现有时序，检查花瓣是否扫过副标题，列出连续可读帧和最小修正建议。` |
-| 规划卷页转场 | `$floral-texture-motion-poster` | `$floral-texture-motion-poster 在两张已确认的花卉母版间设计卷页转场。镜头固定，标志独立置顶，只给分层方案和关键帧检查点。` |
 
 ## 音视频与字幕
 

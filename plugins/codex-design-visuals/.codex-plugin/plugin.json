@@ -1,27 +1,27 @@
 {
   "name": "codex-design-visuals",
-  "version": "0.9.0",
-  "description": "几何纸纹与丝印花卉静态转绘，以及基于已确认母版的动态海报实验。",
+  "version": "0.10.0",
+  "description": "照片故事化转绘。仅在用户明确选择此技能时使用，按原照关系与指定技法转绘并对照检查。",
   "author": {
     "name": "Codex Design"
   },
   "keywords": [
-    "visual-design",
-    "poster",
-    "floral-texture"
+    "photo-story",
+    "illustration",
+    "printmaking"
   ],
   "skills": "./skills/",
   "interface": {
-    "displayName": "Codex Design 视觉设计（测试版）",
-    "shortDescription": "花卉肌理静态转绘、完稿与动态海报实验。",
-    "longDescription": "静态转绘保留整株花卉的原色与结构。动态海报为实验能力，仅在已确认母版上规划和制作，需单独评估图层与运动效果。",
+    "displayName": "Codex Design 照片故事化转绘",
+    "shortDescription": "手动选择一种技法，保留原照的构图、遮挡与光向。",
+    "longDescription": "手动入口 $codex-design-visuals:photo-story 支持八种基础技法。报纸印刷、毛线编织、树叶拼贴和写实电影仅在点名时使用。保留原照，另存结果。",
     "developerName": "Codex Design",
     "category": "Design",
     "capabilities": [
       "Analysis",
       "Write"
     ],
-    "defaultPrompt": "请使用 Codex Design 视觉 Skill 处理我的花卉素材；默认保留原图完整配色，按我的目标创建、优化或诊断几何纸纹与丝印肌理结果，仅在需要可编辑母版时进入 Photoshop 或 Illustrator 后期。",
+    "defaultPrompt": "使用 $codex-design-visuals:photo-story 对提供的照片做故事化转绘，先确认要保留的主体关系、画幅和可调整范围。",
     "brandColor": "#C85B52"
   }
 }

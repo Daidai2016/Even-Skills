@@ -4,6 +4,7 @@ https://github.com/iotate/photo-story/tree/ab7e542daff30f56ee7891f6455094e09ba86
 painting.md  painting-watercolor.md, eastern-mogu-painting.md, painting-line-drawing.md, painting-pencil.md
 printmaking.md  print-silkscreen.md, print-woodcut.md, time-oil-print-woodcut.md
 paper-relief.md  eastern-relief-narrative.md
+specialty.md  time-newspaper-print.md, material-knitting.md, nature-leaf-collage.md, time-cinematic-realism.md
 
 MIT 许可证
 
