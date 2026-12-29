@@ -14,6 +14,10 @@ from datetime import datetime, timezone
 from pathlib import Path
 from typing import Iterable
 
+from check_environment import model_folder, storage_root
+
+os.environ["YOLO_AUTOINSTALL"] = "false"
+
 import cv2
 import numpy as np
 import torch
@@ -79,6 +83,7 @@ def parse_args() -> argparse.Namespace:
     parser.add_argument("--keypoint-conf", type=float, default=0.30, help="Joint drawing confidence")
     parser.add_argument("--depth-model", default=DEFAULT_DEPTH_MODEL, help="Hugging Face depth model ID or local folder")
     parser.add_argument("--pose-model", default=DEFAULT_POSE_MODEL, help="Ultralytics pose model or local weights")
+    parser.add_argument("--allow-model-download", action="store_true", help="Allow fetching missing model weights")
     parser.add_argument("--keep-audio", action="store_true", help="Mux source audio into generated videos")
     parser.add_argument("--max-seconds", type=float, default=None, help="Process only the first N seconds (smoke tests)")
     parser.add_argument("--device", choices=["auto", "cpu", "cuda", "mps"], default="auto")
@@ -125,58 +130,39 @@ def new_writer(path: Path, fps: float, size: tuple[int, int]) -> cv2.VideoWriter
     return writer
 
 
-def storage_root(skill_root: Path) -> Path:
-    """Local resource layout v2.1. Also works before the terminal reloads its environment."""
-    configured = os.environ.get("CODEX_DESIGN_LOCAL")
-    if configured:
-        root = Path(configured).expanduser()
-        if not root.is_absolute():
-            raise ValueError("CODEX_DESIGN_LOCAL must be an absolute path")
-        return root
-    if skill_root.parent.name == "AI_Skills":
-        return skill_root.resolve().parents[2] / "Codex_Design_Local"
-    return Path.home() / "Codex_Design_Local"
-
-
-def model_folder(skill_root: Path) -> Path:
-    root = storage_root(skill_root)
-    local = root / "模型" / "video-depth-pose"
-    previous = root / "models" / "video-depth-pose"
-    if not local.exists() and previous.is_dir():
-        return previous
-    legacy = skill_root / "assets" / "models"
-    return legacy if not local.exists() and legacy.is_dir() else local
-
-
-def load_depth_model(model_arg: str, skill_root: Path, device: str):
+def load_depth_model(model_arg: str, skill_root: Path, device: str, allow_download=False):
     bundled = model_folder(skill_root) / "depth-anything-v2-small"
     source = str(bundled) if model_arg == DEFAULT_DEPTH_MODEL and (bundled / "config.json").is_file() else model_arg
     cache_dir = storage_root(skill_root) / "缓存" / "huggingface"
     cache_dir.mkdir(parents=True, exist_ok=True)
-    processor = AutoImageProcessor.from_pretrained(source, cache_dir=cache_dir)
-    model = AutoModelForDepthEstimation.from_pretrained(source, cache_dir=cache_dir)
+    processor = AutoImageProcessor.from_pretrained(source, cache_dir=cache_dir, local_files_only=not allow_download)
+    model = AutoModelForDepthEstimation.from_pretrained(source, cache_dir=cache_dir, local_files_only=not allow_download)
     model.eval().to(device)
     return processor, model, source
 
 
-def load_pose_model(model_arg: str, skill_root: Path) -> tuple[YOLO, str]:
+def load_pose_model(model_arg: str, skill_root: Path, allow_download=False) -> tuple[YOLO, str]:
     model_path = Path(model_arg)
-    if model_path.exists():
+    if model_arg != DEFAULT_POSE_MODEL and model_path.is_file():
         return YOLO(str(model_path.resolve())), str(model_path.resolve())
 
     model_dir = model_folder(skill_root)
     model_dir.mkdir(parents=True, exist_ok=True)
     bundled = model_dir / Path(model_arg).name
-    if bundled.exists():
+    if bundled.is_file():
         return YOLO(str(bundled)), str(bundled)
 
+    if model_arg == DEFAULT_POSE_MODEL and model_path.is_file():
+        return YOLO(str(model_path.resolve())), str(model_path.resolve())
+    if not allow_download:
+        raise FileNotFoundError("Missing local pose weights. Check the model directory or --pose-model.")
     old_cwd = Path.cwd()
     try:
         os.chdir(model_dir)
         model = YOLO(Path(model_arg).name)
     finally:
         os.chdir(old_cwd)
-    if bundled.exists():
+    if bundled.is_file():
         return model, str(bundled)
     return model, model_arg
 
@@ -427,6 +413,8 @@ def main() -> int:
         raise FileNotFoundError(f"Input video not found: {input_path}")
     if args.fps <= 0:
         raise ValueError("--fps must be greater than zero")
+    if args.keep_audio and not shutil.which("ffmpeg"):
+        raise RuntimeError("--keep-audio requires FFmpeg")
     output_dir.mkdir(parents=True, exist_ok=True)
 
     started = time.perf_counter()
@@ -455,10 +443,10 @@ def main() -> int:
 
     print(f"Loading depth model: {args.depth_model}", flush=True)
     depth_processor, depth_model, resolved_depth_model = load_depth_model(
-        args.depth_model, skill_root, device
+        args.depth_model, skill_root, device, args.allow_model_download
     )
     print(f"Loading pose model: {args.pose_model}", flush=True)
-    pose_model, resolved_pose_model = load_pose_model(args.pose_model, skill_root)
+    pose_model, resolved_pose_model = load_pose_model(args.pose_model, skill_root, args.allow_model_download)
 
     temp_paths = {
         "depth": output_dir / "_depth_silent.mp4",

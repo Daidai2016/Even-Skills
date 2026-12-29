@@ -1,30 +1,23 @@
 # Skill 来源与维护
 
-本文的跨仓链接按新布局编写。旧布局中，平台目录为同级 Codex_Design。平台工具命令从对应平台根目录运行，不自动切换工作区。
-
-遵循[仓库规则](../AGENTS.md)。维护前先查[能力清单](../tools/config/codex_capabilities.json)中的类型、ID、来源和作用域。仅使用 Skill 时无需同步、打包或安装。
+单纯调用无需同步、打包或安装。维护先查[清单](../tools/config/codex_capabilities.json)相关条目的类型、来源、作用域及调用名（id 缺省取 name，核对 nested）。
 
 ## 从哪里修改
 
-| 类型 | 维护位置与边界 |
-| --- | --- |
-| 仓库快照 `snapshot` | 按 `sourcePath` 找到 `AI_Skills/` 下的源目录。修改源文件，保留原作者、来源和授权信息。快照类型只说明同步方式。 |
-| 公开来源 `github` | 用 `repository`、`sourcePath` 和 `revisions` 定位固定提交。升级前核对来源、许可、依赖和同仓库受影响的其他 Skill。保留已安装的第三方正文。 |
-| 兼容入口 `entry` | 在清单维护 `description` 和 `instruction`，说明能力边界，避免将入口当作完整上游实现。 |
-| 系统及第三方中文界面 | 只用[中文映射](../tools/config/codex_skills_zh-CN.json)和[本地化工具][even-localize-codex-skills]。本地化不改 ID、正文、依赖或调用策略，不重写仓库快照。 |
-
-- 按 `id`（缺省用 `name`）和 `nested` 核对实际调用名。受管全局技能的自动触发以 `automaticSkills` 为准，其余受管技能按需显式调用。额外用户入口、系统技能和插件按[跨电脑触发规则](../docs/SKILL_TRIGGER_POLICY.md)逐项核对来源，不按同名合并。增减条目时同步核对[清单校验][even-global-skills]、中文映射和 README 的数量与策略。
-- 自建 Skill 使用稳定英文 ID 和中文界面，按[创意规范](../docs/AIGC_CREATIVE_RULES.md)评审与晋级。视觉任务遵守[视觉 Skill 架构](Graphic_Design/standards/VISUAL_SKILL_ARCHITECTURE.md)。
+- snapshot 改 AI_Skills/ 下 sourcePath 指向的源，保留作者、来源和授权。
+- github 按 repository、sourcePath、revisions 锁定提交。升级查来源、许可、依赖和同仓影响，保留已安装第三方正文。
+- entry 只改清单 description、instruction，注明能力边界。
+- local 的 HanBlend 只核对本机手动入口，不打包、下载或覆盖。技能与字体成品许可分查。
+- 系统及第三方汉化只用[映射](../tools/config/codex_skills_zh-CN.json)和[本地化工具][even-localize-codex-skills]，不改 ID、正文、依赖、策略或快照。
+- 触发核对 automaticSkills 和[各来源策略](../docs/SKILL_TRIGGER_POLICY.md)，同名不合并。增减条目核对[校验][even-global-skills]、映射及 README 数量与策略。
+- 自建用稳定英文 ID 和中文界面。视觉按[架构](Graphic_Design/standards/VISUAL_SKILL_ARCHITECTURE.md)，晋级按[创意规范](../docs/AIGC_CREATIVE_RULES.md)，改规范同步核对工作流包内同名参考。
 
 ## 分发与验证
 
-- 市场清单在 `.agents/plugins/`，插件清单在 `plugins/<插件名>/.codex-plugin/plugin.json`。视觉插件取自 `Graphic_Design/skills/` 和 `Graphic_Design/references/`，工作流插件取自 `promote-creative-workflow/`。分发副本由[打包脚本][even-managed-skills]生成，不直接编辑。
-- 打包按 Git 索引列出的路径读取工作区内容。新增文件先核对跟踪状态，未跟踪文件不会打入包。实验留在 `experiments/`，避免随整个源目录分发。改变分发内容时递增对应插件清单版本，核对入口和引用依赖。
-- 修改创意晋级规范时核对工作流 Skill 内的同名参考文档。保持评审标准一致，包内链接只指向随包分发的文件。
-- 本机安装目录和插件缓存不作为维护源。发现个人修改、未知版本或冲突时保留原件，报告差异。同步受管快照前核对备份，保留非受管文件。
-- 按同级平台仓 PLATFORM_RULES.md 的“开发和验收”执行仓库验证。需要分发时按 [README][even-platform-readme] 生成副本并核对实际内容。分别记录结构检查、安装测试、真实素材验证和人工评审结果。未执行的环节不得标记通过。
-
-HanBlend 使用 local 类型。只核对本机已安装的手动入口，不打包、下载或覆盖。技能许可与字体成品许可分别核对。
+- 市场清单在 .agents/plugins/。分发变更递增 `plugins/<插件名>/.codex-plugin/plugin.json` 版本，核对入口、依赖和包内链接。实验留在 experiments/。
+- 视觉源为 Graphic_Design/ 下 skills/、references/，工作流源为 promote-creative-workflow/。[打包][even-managed-skills]按 Git 索引路径读取工作区，核对新增文件已跟踪。只链接随包文件。
+- 不直接编辑分发副本，不以安装目录或缓存为源。个人修改、未知版本或冲突保留并报告。同步前查备份，保留非受管文件。
+- 在当前平台根按 PLATFORM_RULES.md“开发和验收”验证。分发时按[说明][even-platform-readme]生成并核对副本。分别记录结构检查、安装测试、真实素材验证与人工评审，未测不算通过。
 
 [even-localize-codex-skills]: ../../Even-Platform/tools/localize_codex_skills.ps1
 [even-global-skills]: ../../Even-Platform/tools/lib/global_skills.py
