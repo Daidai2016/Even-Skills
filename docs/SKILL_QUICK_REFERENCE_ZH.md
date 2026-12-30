@@ -1,7 +1,7 @@
 # 日常 Skill 中文速查表
 
-<!-- even-guides:9a91ea05846604c13983ac60da5e3bd4dec5c9210907e011b69fa425214a30de -->
-**说明版 2.3.5 · 2026-12-29**　Even-Skills · 工具箱 v2.3.5 · 受管清单共 73 项。实际安装与插件版本见工具箱 6。
+<!-- even-guides:33d960f1cbbe1aa94b142279aba88e1748a1b3e77bec00232e5e4efb6f86b119 -->
+**说明版 2.4.0 · 2026-12-30**　Even-Skills · 工具箱 v2.4.0 · 受管清单共 73 项。实际安装与插件版本见工具箱 6。
 
 <details><summary>展开中文用途、命令和调用示例</summary>
 
