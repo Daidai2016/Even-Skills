@@ -1,5 +1,6 @@
 """Source statements describe scope. No automatic grant of rights."""
 import candidate as kit
+import rights
 from local_output import refresh
 from standards import config, registry
 
@@ -37,13 +38,19 @@ def entry(entries, key):
 def assess(entries, key, contents=None):
     record = entry(entries, key)
     issues = []
+    review = rights.assess(entries, key, record)
+    if review["summary"]:
+        record = dict(record, rights=review["summary"])
+        issues.extend(review["blockers"])
     if entries[key].get("hold"):
         issues.append("hold")
     for name in ("redistribution", "reviewStatus"):
         if record[name] != "confirmed":
             issues.append(name + "-" + record[name])
-    if record["origin"] == "unverified" or "待核" in (record["author"], record["license"]):
+    if record["origin"] == "unverified" or any("待核" in record[k] for k in ("author", "license")):
         issues.append("source-unverified")
+    if record["license"].startswith("部分") and record["reviewStatus"] == "confirmed":
+        issues.append("source-partial")
     if contents is not None and not set(record["notices"]["retain"]) <= set(contents):
         issues.append("notice-missing")
     for m in entries[key].get("members", []):

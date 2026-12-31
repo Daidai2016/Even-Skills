@@ -1,0 +1,98 @@
+{
+  "id": "codex-design-visuals",
+  "name": "照片故事化转绘插件",
+  "type": "plugin",
+  "version": "0.10.0",
+  "revision": 1,
+  "entry": "plugins/codex-design-visuals/.codex-plugin/plugin.json",
+  "documentation": "INSTALL.md",
+  "dependencies": [
+    "支持本地插件及手动调用的助手"
+  ],
+  "hold": "",
+  "status": "preview",
+  "licenseStatus": "pending",
+  "publish": false,
+  "sourceCommit": "083e532225e308493756f450edd740663bbf1f7f",
+  "packageFormat": 2,
+  "profile": "plugin",
+  "buildRules": "1.2.0",
+  "sourceVersion": "0.10.0",
+  "riskLevel": "medium",
+  "sideEffects": [
+    "可选图像生成和另存预览"
+  ],
+  "sharedDependencies": [
+    "references/"
+  ],
+  "conflicts": [
+    "codex-design-visuals",
+    "photo-story"
+  ],
+  "runtime": [
+    "支持插件的助手"
+  ],
+  "requiredDependencies": [
+    "支持本地插件及手动调用的助手"
+  ],
+  "optionalDependencies": [
+    "图像编辑能力及经授权的素材"
+  ],
+  "permissions": [
+    "读取授权照片，按需另存预览"
+  ],
+  "licenseFiles": [
+    "references/routes/photo-story/NOTICE.txt"
+  ],
+  "verification": {
+    "structure": "pending",
+    "simulation": "pending",
+    "host": "pending",
+    "review": "pending"
+  },
+  "notice": "照片技法原始署名和 MIT 声明见插件内 references/routes/photo-story/NOTICE.txt。其他文件及输入照片需分别确认授权。",
+  "changes": "首次独立组装原版视觉插件，附完整共享资料及试用指引。",
+  "inputs": {
+    "AI_Skills/Graphic_Design/references/Prompt_Framework.md": "a74754d828b6bc1224eaddf0e6500e52c91139fcb69163df4c401032349be9ed",
+    "AI_Skills/Graphic_Design/references/routes/motion/audit.md": "ff4855e6f139f63bb1c3c4203a4525c46a596f59c3a94fe4841b544f95d2e2b4",
+    "AI_Skills/Graphic_Design/references/routes/motion/loop.md": "bdc6e928f681f216bac728d862aaa8a2af920d7bae7fcef7e5a2e35c8a6cf632",
+    "AI_Skills/Graphic_Design/references/routes/motion/motion-hierarchy.md": "d286451b5f3554c90c9f09bd76046896aaf45d31f6f926c6a97d51c1f15e36eb",
+    "AI_Skills/Graphic_Design/references/routes/motion/overlay-design.md": "9829ae246d6bcd0e3186de46ce14cc5fbe72a79e3873721bfd27d7ea10deb43a",
+    "AI_Skills/Graphic_Design/references/routes/motion/shader-transitions.md": "76b3b2084328d423aed720db15b7b1263d44c5f3322bc157433f1d3532f5d2a8",
+    "AI_Skills/Graphic_Design/references/routes/motion/timing.md": "2b3211c755bf163b2adb4fc73e84fc6aabb4d9262cfe9233628ea337cc94ac91",
+    "AI_Skills/Graphic_Design/references/routes/motion/transition.md": "e0351e95e75a84d3aad34a08169295fe0fbd9fbb84ba913881be931b1b85cdfd",
+    "AI_Skills/Graphic_Design/references/routes/photo-story/NOTICE.txt": "29f346aaf02a9f786d33455590def346411f3d557d7d0636821bbd25890ec0ac",
+    "AI_Skills/Graphic_Design/references/routes/photo-story/painting.md": "2a52370e457c4008f5a3ea4cf9b9958754d4761b2429e73cb181c75b6d35d07f",
+    "AI_Skills/Graphic_Design/references/routes/photo-story/paper-relief.md": "9b64439f8550be4ca7d6aef4f95b513067cca984868be8ede9fe6c116d5ac2c4",
+    "AI_Skills/Graphic_Design/references/routes/photo-story/printmaking.md": "9559d535ac2c914b3ac256255fadf6b19254e747bb198250fc6c65bb3f173719",
+    "AI_Skills/Graphic_Design/references/routes/photo-story/specialty.md": "12e06fa519d3c359913e8b37c289989e4628de6c12c768e7f1208f62ffc018f1",
+    "AI_Skills/Graphic_Design/references/routes/production/after-effects.md": "ae225f43e68d7abebd7b4dc42501a3c3fd02bf3fd315674952d76e2868491083",
+    "AI_Skills/Graphic_Design/references/routes/production/illustrator.md": "5c67d69180ccf3a57d73aa9facc594ff7f94f15e570fc38e489d596bfdae2fe5",
+    "AI_Skills/Graphic_Design/references/routes/production/image-generation.md": "d11d3ac65b90295f0c7d99e983d13c80835e55365cbd37329bcdff8b0223b148",
+    "AI_Skills/Graphic_Design/references/routes/production/photoshop.md": "78889d2f64a3c52769bf95ae22e916a96aa05d975ff8645e0dda2f434af2ba9a",
+    "AI_Skills/Graphic_Design/references/routes/style/texture-graphic.md": "4f562c2b00c374381f37c215e4c683a50282944d89e8826fe3dec9261d9fcdab",
+    "AI_Skills/Graphic_Design/references/routes/task/diagnosis.md": "26ac929dcca345ecc150cfdeb8f553b78f9d643fe569fdb4d8b1101bf39af981",
+    "AI_Skills/Graphic_Design/references/routes/task/material-redraw.md": "7e91f1083a775a68d7f640be8cc18dbf825d777747ce0e2ad96d4838a9b10e3d",
+    "AI_Skills/Graphic_Design/references/routes/task/motion-poster.md": "bdd83cd4f1b340c579af7636f7989b147ca484ffe1159647b28d4c028266cfa5",
+    "AI_Skills/Graphic_Design/references/routes/task/optimization.md": "f3b77ac1ad1bdb7e05a6ded28a03fe57ae9970fbc708e8704e0eb1e072887fa0",
+    "AI_Skills/Graphic_Design/references/routes/task/photo-story.md": "26276026eccedbf82cd7c8513955e533d79b58ac7688cc7f3966997f9f180888",
+    "AI_Skills/Graphic_Design/references/routes/task/poster-design.md": "6cca65660cf37c65363fafd25978cb78236a8a369f578e2c20780cd008c82ff1",
+    "AI_Skills/Graphic_Design/references/shared/audit.md": "0ef78c189d37de67ee2f0ceb145a751ec9a8093b0d8fdd8a4f3635a7b8892f5a",
+    "AI_Skills/Graphic_Design/references/shared/color.md": "d3a2f1cb46533a042acfebd283d61aa4fe9c10dab26bcf612d8886dc084e627d",
+    "AI_Skills/Graphic_Design/references/shared/composition.md": "c447e973f301bd4bd4df7ce98b8042d3c416460a229e6ea52cd84b864504bfac",
+    "AI_Skills/Graphic_Design/references/shared/conflict-resolution.md": "0bcc6af5818fc9ed42245afcb953190324ed2f64238b47ec966060864b8fac21",
+    "AI_Skills/Graphic_Design/references/shared/hierarchy.md": "55cfc1519691ed8e6e4e4cf645ca6f2421b39c56a044feb90b071e2e3bc2287d",
+    "AI_Skills/Graphic_Design/references/shared/parameter-lock.md": "c41a5a69231b556d363ea3222fbf7d9ca73fdbc460ba5c30496cb4a9722967f5",
+    "AI_Skills/Graphic_Design/references/shared/subject.md": "43483dad90573e74be7904fbcfa6847077f091eb71036520f768a53d477a6afd",
+    "AI_Skills/Graphic_Design/references/shared/texture.md": "936a770b79a6ccff99fd40dffea5c896b93e46690e9f6afe0824c8a7311934b9",
+    "AI_Skills/Graphic_Design/references/shared/typography.md": "5f6648d0a7c1d219fe1db2f7e8e6e3fb861629671d42e6554aedc8d02e66a8f8",
+    "AI_Skills/Graphic_Design/skills/photo-story/SKILL.md": "155c57381c3980034db5674095406555483f3603dea426b4da6d7bba8fe4ec35",
+    "AI_Skills/Graphic_Design/skills/photo-story/agents/openai.yaml": "f93f42a6707700b7526293bc360ea6b2cae9fc471cb5255f95b423e5e92a6160",
+    "plugins/codex-design-visuals/.codex-plugin/plugin.json": "47f0a595ca5f15ac52f2dc9bcfeaa1891c796aab53a9d8247cf4134b445e8751"
+  },
+  "templates": {
+    "plugin-install.md": "e2e923eb23a1681b121e0c0ff3dcacd4d1cf7ad5389a4c08f205cf127440822e",
+    "visual-plugin-dependencies.md": "1eb36d44a752fe7a012096a36359ef169f1c601adf9e4011935ff135407e06eb",
+    "visual-plugin-examples.md": "ed67f48b23c73225ede5d7f95f1ce849cd90e5bc36d78ba85f56c81c0737314b"
+  }
+}

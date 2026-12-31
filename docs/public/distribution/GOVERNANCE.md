@@ -6,6 +6,8 @@
 
 ## 来源与依赖
 
+先查[逐用途授权与版本登记](DEVELOPMENT.md)。严格检查需核对本地依据和成员限制。旧快照按原工具版本复算，复核结论变化后须重新建立快照。
+
 ```sh
 python -IB docs/public/distribution/build.py provenance
 python -IB docs/public/distribution/build.py provenance chinese-lettering

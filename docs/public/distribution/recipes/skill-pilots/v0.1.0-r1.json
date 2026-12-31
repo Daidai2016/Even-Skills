@@ -1,0 +1,13 @@
+{
+  "id": "skill-pilots",
+  "version": "0.1.0",
+  "revision": 1,
+  "members": [
+    "chinese-lettering",
+    "image-prompt-reverse"
+  ],
+  "publish": false,
+  "sourceCommit": "b70bb54c281afb86903c75eda92da0bebac83d7e",
+  "profile": "collection",
+  "packageFormat": 1
+}

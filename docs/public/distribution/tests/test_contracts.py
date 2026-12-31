@@ -24,12 +24,12 @@ class Contracts(LocalCase):
 
     def test_read_only_and_strict_exit(self):
         with patch("builtins.print"):
-            for args in (["standards"], ["test-plan", self.key], ["risk"], ["dependencies"],
+            for args in (["standards"], ["lifecycle"], ["rights"], ["versions"], ["test-plan", self.key], ["risk"], ["dependencies"],
                          ["snapshot-list"], ["evidence-status"], ["test-status"]):
                 build.main(args)
-            for args in (["license-check", self.key], ["evidence-check", self.key],
+            for args in (["license-check", self.held], ["evidence-check", self.key],
                          ["release-check", self.key], ["snapshot-check", self.key]):
                 with self.assertRaises(ValueError):
                     build.main(args)
-        for name in ("validations", "snapshots", "test-sessions", "deliveries", "trials", "compliance"):
+        for name in ("validations", "snapshots", "test-sessions", "deliveries", "trials", "compliance", "rights-review", "rebuilds"):
             self.assertFalse((kit.OUT / name).exists())

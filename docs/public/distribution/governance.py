@@ -1,6 +1,10 @@
 """CLI entry points for offline governance. No installation or publication commands."""
 import candidate as kit
 import comparison
+import lifecycle
+import registration
+import rights
+import versions
 import provenance
 import readiness
 import release_check
@@ -10,6 +14,11 @@ import test_session
 import trial
 
 ACTIONS = {
+    "sandbox": "建立本地空白实验目录", "lifecycle": "查看开发状态及来源范围",
+    "versions": "查询已冻结版本", "version-impact": "核对共享来源与关联合集",
+    "version-check": "复建全部登记版本并核对当前指针", "version-draft": "生成本地新增版本提案",
+    "rebuild": "按历史版本复建，默认仅内存", "rights": "查看逐用途授权分类与缺口",
+    "rights-init": "创建本地授权核对表", "rights-check": "严格核对授权和证据",
     "standards": "核对工具、规范及策略", "risk": "查看风险和限制",
     "test-plan": "显示专项验收步骤", "test-session": "新建待填验收任务",
     "test-status": "查询最近任务状态", "evidence-init": "新建证据摘要模板",
@@ -26,10 +35,16 @@ def register(commands):
     for action, help_text in ACTIONS.items():
         sub = commands.add_parser(action, help=help_text)
         if action != "standards":
-            optional = action in ("risk", "test-status", "evidence-status", "provenance",
+            optional = action in ("lifecycle", "versions", "version-check", "rights", "rights-check",
+                                  "risk", "test-status", "evidence-status", "provenance",
                                   "license-check", "dependencies", "snapshot-list", "release-check")
             sub.add_argument("id", nargs="?" if optional else None)
-        if action == "evidence-init":
+        if action == "sandbox":
+            sub.add_argument("--kind", choices=sorted(registration.TYPES))
+        elif action == "rebuild":
+            sub.add_argument("version")
+            sub.add_argument("--save", action="store_true", help="另存至本地 rebuilds 目录")
+        elif action == "evidence-init":
             sub.add_argument("stage", choices=readiness.PROOF)
             sub.add_argument("--ref", help="指定新证据编号，缺省使用最新通过记录")
         elif action == "compare":
@@ -47,8 +62,29 @@ def show(data, ok=True):
 def execute(args, commit, entries, cli):
     action = args.action
     key = getattr(args, "id", None)
+    if action == "sandbox":
+        return print("本地实验目录", lifecycle.sandbox(entries, key, args.kind))
     kit.require(key is None or key in entries, "组件未登记")
     keys = [key] if key else list(entries)
+    if action == "lifecycle":
+        return show([lifecycle.entry(entries, k) for k in keys])
+    if action == "versions":
+        return show({k: versions.inventory(k) for k in keys})
+    if action == "version-impact":
+        return show(lifecycle.impact(entries, key))
+    if action == "version-check":
+        return show([versions.check(entries, k) for k in keys])
+    if action == "version-draft":
+        return print("本地版本提案", versions.draft(commit, entries, key))
+    if action == "rebuild":
+        kit.require(not entries[key].get("hold"), "暂缓组件禁止复建")
+        name, data, _ = versions.rebuild(key, args.version, args.save)
+        return show(dict(name=name, zipSHA256=kit.sha(data), saved=args.save, publish=False))
+    if action == "rights-init":
+        return print("本地授权核对表", rights.init(entries, key))
+    if action in ("rights", "rights-check"):
+        rows = [rights.status(entries, k) for k in keys]
+        return show(rows, action == "rights" or not any(row["blockers"] for row in rows))
     if action == "standards":
         return show(standards.check(entries, cli().distribution_commands))
     if action == "risk":

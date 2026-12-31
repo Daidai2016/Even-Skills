@@ -10,7 +10,8 @@ class Sources(LocalCase):
         folder = provenance.report(self.entries)
         rows = json.loads((folder / "LICENSE_STATUS.json").read_bytes())
         self.assertEqual(len(rows), len(self.entries))
-        self.assertTrue(all(not r["publish"] and r["blockers"] for r in rows))
+        self.assertTrue(all(not r["publish"] for r in rows))
+        self.assertEqual(rows, [provenance.assess(self.entries, k) for k in self.entries])
         (folder / "SOURCES.md").write_bytes(b"manual")
         with self.assertRaises(ValueError):
             provenance.report(self.entries)
@@ -26,5 +27,6 @@ class Sources(LocalCase):
     def test_notices_and_inheritance(self):
         issues = provenance.assess(self.entries, self.bundle, set())["blockers"]
         self.assertIn("notice-missing", issues)
-        self.assertIn(self.key + "/redistribution-pending", issues)
+        for issue in provenance.assess(self.entries, self.key, set())["blockers"]:
+            self.assertIn(self.key + "/" + issue, issues)
         self.assertIn("hold", provenance.assess(self.entries, self.held)["blockers"])

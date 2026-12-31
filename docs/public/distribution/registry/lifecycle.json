@@ -1,0 +1,70 @@
+{
+  "schemaVersion": 1,
+  "repository": "Even-Skills",
+  "entries": {
+    "chinese-lettering": {
+      "scope": "managed-source",
+      "state": "candidate",
+      "kind": "standard-skill",
+      "related": []
+    },
+    "image-prompt-reverse": {
+      "scope": "managed-source",
+      "state": "candidate",
+      "kind": "standard-skill",
+      "related": []
+    },
+    "even-blender": {
+      "scope": "independent",
+      "state": "candidate",
+      "kind": "professional-skill",
+      "related": []
+    },
+    "promote-creative-workflow": {
+      "scope": "managed-source",
+      "state": "candidate",
+      "kind": "workflow-skill",
+      "related": []
+    },
+    "photo-story": {
+      "scope": "managed-source",
+      "state": "developing",
+      "kind": "plugin",
+      "related": [
+        "codex-design-visuals"
+      ]
+    },
+    "video-depth-pose": {
+      "scope": "managed-source",
+      "state": "candidate",
+      "kind": "video-tool",
+      "related": []
+    },
+    "xianxia-visual-director": {
+      "scope": "managed-source",
+      "state": "developing",
+      "kind": "third-party",
+      "related": []
+    },
+    "codex-design-visuals": {
+      "scope": "managed-source",
+      "state": "candidate",
+      "kind": "plugin",
+      "related": [
+        "photo-story"
+      ]
+    },
+    "codex-design-workflows": {
+      "scope": "managed-source",
+      "state": "candidate",
+      "kind": "plugin",
+      "related": []
+    },
+    "skill-pilots": {
+      "scope": "collection",
+      "state": "candidate",
+      "kind": "collection",
+      "related": []
+    }
+  }
+}

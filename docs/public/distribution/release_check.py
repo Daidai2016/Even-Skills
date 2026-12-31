@@ -12,6 +12,8 @@ import snapshot
 import standards
 import test_session
 import trial
+import versions
+import lifecycle
 
 ERRORS = standards.ERRORS + (struct.error, zipfile.BadZipFile, IndexError, EOFError, RuntimeError, OverflowError)
 
@@ -19,17 +21,31 @@ ERRORS = standards.ERRORS + (struct.error, zipfile.BadZipFile, IndexError, EOFEr
 def evaluate(commit, entries, row, members):
     key = row["id"]
     item = entries[key]
+    version = versions.current(entries, key)
+    development = lifecycle.entry(entries, key)
     plan = standards.plan(entries, key)
     blockers = list(row["blockers"])
     blocked = (plan["restricted"] or row["state"] not in ("current", "missing") or row.get("withdrawn")
                or any(i.endswith(("-failed", "-future", "-evidence")) for i in blockers))
+    if development["scope"] == "experimental":
+        blocked = True
+        blockers.append("experimental-scope")
+    if not item.get("hold") and development["state"] in ("experimental", "developing", "retired", "deprecated"):
+        blocked = True
+        blockers.append("development-" + development["state"])
     if plan["restricted"] and "hold" not in blockers:
         blockers.append("restricted")
     receipt, hashes = {}, {}
     package = {}
     rehearsal = dict(state="missing")
     if row["state"] == "current" and not blocked:
-        _, payload, files = kit.archive(commit, entries, key)
+        candidate = kit.archive(commit, entries, key)
+        _, payload, files = candidate
+        try:
+            versions.verify(candidate, version["history"][version["candidate"]])
+        except ERRORS:
+            blockers.append("version-artifacts-invalid")
+            blocked = True
         kit.require(kit.sha(payload) == row["identity"]["zipSHA256"], "来源变化")
         package = json.loads(files["PACKAGE.json"])
         hashes = {name: kit.sha(data) for name, data in files.items()}
@@ -50,7 +66,7 @@ def evaluate(commit, entries, row, members):
         origin = dict(source={}, blockers=["provenance-invalid"])
         blocked = True
     blockers.extend(origin["blockers"])
-    if any(i.endswith(("-restricted", "-prohibited", "notice-missing")) for i in origin["blockers"]):
+    if any(i.endswith(("-restricted", "-prohibited", "notice-missing", "rights-invalid", "rights-expired")) for i in origin["blockers"]):
         blocked = True
     try:
         session = test_session.status(entries, row)

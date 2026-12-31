@@ -1,4 +1,5 @@
 """Offline, candidate-only packaging. No imports from a parent or sibling repo."""
+from contextvars import ContextVar
 import hashlib
 import io
 import json
@@ -11,7 +12,8 @@ import zipfile
 
 import profiles
 
-VERSION = "1.5.0"
+VERSION = "1.6.0"
+TEMPLATE_COMMIT = ContextVar("template_commit", default=None)
 # New rules cannot silently reclassify an existing candidate.
 LEGACY_IDS = frozenset({
     "chinese-lettering", "image-prompt-reverse", "even-blender", "promote-creative-workflow",
@@ -180,19 +182,44 @@ def validate_declaration(item, bundle):
 def template(name, digest):
     safe_name(name)
     base = HERE if name.startswith("adapters/video_depth_pose/") else HERE / "templates"
-    data = local(base / name).read_bytes().replace(b"\r\n", b"\n")
+    path = local(base / name)
+    pin = TEMPLATE_COMMIT.get()
+    if path.is_file():
+        data = render(name, path.read_bytes())
+        if sha(data) == digest:
+            text_ok(data)
+            return data
+    return committed_template(name, digest, pin)
+
+
+def committed_template(name, digest, pin):
+    safe_name(name)
+    base = HERE if name.startswith("adapters/video_depth_pose/") else HERE / "templates"
+    path = local(base / name)
+    require(pin and re.fullmatch("[0-9a-f]{40}", pin) and (ROOT / ".git").exists(),
+            "说明模板缺失或变化，请核对修订号 " + name)
+    data = render(name, git("show", pin + ":" + path.relative_to(ROOT).as_posix()))
+    require(sha(data) == digest, "历史模板摘要不符 " + name)
+    text_ok(data)
+    return data
+
+
+def render(name, data):
+    data = data.replace(b"\r\n", b"\n")
     # ZIP-only links are shown as literal Markdown in the source tree.
     # Hash the rendered bytes, then check their targets in the finished archive.
     if name.endswith(".md"):
         data = re.sub(rb"`(\[[^\]\n`]+\]\([^()\n`]+\))`", rb"\1", data)
-    require(sha(data) == digest, "说明模板发生变化，请核对修订号 " + name)
-    text_ok(data)
     return data
 
 
 def load():
     data = local(HERE / "packages.json").read_bytes()
     config = json.loads(text_ok(data), object_pairs_hook=unique)
+    return parse(config)
+
+
+def parse(config):
     require(isinstance(config, dict) and isinstance(config["packages"], list) and config["packages"]
             and isinstance(config["bundles"], list), "清单结构无效")
     schema = config["schemaVersion"]

@@ -1,0 +1,56 @@
+{
+  "id": "promote-creative-workflow",
+  "name": "创意实验评审",
+  "type": "skill",
+  "version": "0.1.0",
+  "entry": "AI_Skills/promote-creative-workflow/SKILL.md",
+  "documentation": "docs/public/skills/promote-creative-workflow.md",
+  "dependencies": [
+    "支持手动调用的技能宿主"
+  ],
+  "hold": "",
+  "status": "preview",
+  "licenseStatus": "pending",
+  "publish": false,
+  "sourceCommit": "5a7e9eacad6acbdb3843844823ae18e6e78ba970",
+  "packageFormat": 2,
+  "profile": "workflow-skill",
+  "revision": 1,
+  "notice": "技能与校验脚本的对外授权仍待核实。此包只用于本地评审和结构试验，不含正式插件。",
+  "changes": "首次组装独立工作流技能包，附结构校验脚本和三份虚构示例。校验脚本保留 UTF-8 BOM，使用 Windows CRLF 换行。",
+  "inputs": {
+    "AI_Skills/promote-creative-workflow/SKILL.md": "a1fc85af036a49e3ed49880d440d4e6b1f664feb19aef2aeb2129ff483c73d37",
+    "AI_Skills/promote-creative-workflow/agents/openai.yaml": "86dbb8a52c4bef256fafc6c34a6b81d8b50cda962774d7bc1bae9e57795eabae",
+    "AI_Skills/promote-creative-workflow/references/AIGC_CREATIVE_RULES.md": "2375d7aba550ac3bad91a16b62e0cca343b40952b680bb072f613998b5a18053",
+    "AI_Skills/promote-creative-workflow/references/creative_capability_promotion.md": "4b6be950ce86e3016595de2b1754b385255552da7d3c0376b15c51b2808ee926",
+    "AI_Skills/promote-creative-workflow/references/quality-gates.md": "f4fdb3a5232ffb234058f0786cd68e3a8fbc36571f8f243fa4de4129fc7db9ff",
+    "AI_Skills/promote-creative-workflow/scripts/validate-promotion.ps1": "57db60666e03f19b0f104d786d8f285abe252b7ed58aefed9d05631bfef3afa5",
+    "docs/public/skills/promote-creative-workflow.md": "e2f09f940e1eef38d77e399e9c66fe6a0dda54e0e4a196aa26c47a1601332fdd"
+  },
+  "templates": {
+    "workflow-dependencies.md": "004d03a5093004f5e8d36ac48c6de9bc72804ce16c9b8cc210cbd6d86f3e35be",
+    "workflow-examples.md": "c07e154eb3fb4b43a663b3e6f4fd39943b785d78a0be0ae636e18d7a16519884",
+    "experiment.md": "f317cc537fec6ca4279de80ecce92268fbcfba08de621aaa30c587ce66535b6a",
+    "prompt.md": "753e98afc740b7e9c932d18a173e6a99696dc5588fd77051148d9ecbf369554a",
+    "workflow.md": "36278c534afec8eba6d3c9d074d676ef874d7d5a631ec2c23f6b3b7d43382f14"
+  },
+  "runtime": [
+    "支持技能的助手"
+  ],
+  "requiredDependencies": [
+    "支持手动调用的技能宿主"
+  ],
+  "optionalDependencies": [
+    "Git for Windows（提供 git.exe）",
+    "Windows PowerShell（结构校验）"
+  ],
+  "permissions": [
+    "读取实验与候选记录",
+    "可选脚本只读检查指定 Git 项目内文件"
+  ],
+  "licenseFiles": [],
+  "verification": {
+    "host": "pending",
+    "review": "pending"
+  }
+}

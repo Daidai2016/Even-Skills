@@ -11,6 +11,7 @@ import candidate as kit
 import acceptance
 import rehearsal
 import governance
+import versions
 
 
 def show(entries):
@@ -67,6 +68,8 @@ def execute(args, commit, entries):
         kit.require(("members" in entries[key]) == (action == "bundle"), "请区分单项 build 和合集 bundle")
     candidate = kit.archive(commit, entries, key)
     if action in ("build", "bundle"):
+        pin = versions.current(entries, key)["history"][versions.label(entries[key])]
+        versions.verify(candidate, pin)
         print("本地候选", kit.save(candidate))
     elif action == "verify":
         path = args.path or kit.local(next(iter(kit.artifacts(candidate))))

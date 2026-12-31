@@ -1,0 +1,65 @@
+{
+  "id": "codex-design-workflows",
+  "name": "创意实验评审插件",
+  "type": "plugin",
+  "version": "0.1.5",
+  "revision": 2,
+  "entry": "plugins/codex-design-workflows/.codex-plugin/plugin.json",
+  "documentation": "INSTALL.md",
+  "dependencies": [
+    "支持本地插件及手动调用的助手"
+  ],
+  "hold": "",
+  "status": "preview",
+  "licenseStatus": "pending",
+  "publish": false,
+  "sourceCommit": "083e532225e308493756f450edd740663bbf1f7f",
+  "packageFormat": 2,
+  "profile": "plugin",
+  "buildRules": "1.2.0",
+  "sourceVersion": "0.1.5",
+  "riskLevel": "medium",
+  "sideEffects": [
+    "可选项目结构检查"
+  ],
+  "sharedDependencies": [],
+  "conflicts": [
+    "codex-design-workflows",
+    "promote-creative-workflow"
+  ],
+  "runtime": [
+    "支持插件的助手"
+  ],
+  "requiredDependencies": [
+    "支持本地插件及手动调用的助手"
+  ],
+  "optionalDependencies": [
+    "Windows PowerShell、Git 与独立实验项目"
+  ],
+  "permissions": [
+    "读取用户提供的实验记录和项目资料"
+  ],
+  "licenseFiles": [],
+  "verification": {
+    "structure": "pending",
+    "simulation": "pending",
+    "host": "pending",
+    "review": "pending"
+  },
+  "notice": "评审技能与校验脚本保留原始版本。对外分发前需核对插件和脚本授权。",
+  "changes": "校验脚本按 Windows 插件规则保留 UTF-8 BOM 并输出 CRLF，其他插件文件保持原始字节。",
+  "inputs": {
+    "AI_Skills/promote-creative-workflow/SKILL.md": "a1fc85af036a49e3ed49880d440d4e6b1f664feb19aef2aeb2129ff483c73d37",
+    "AI_Skills/promote-creative-workflow/agents/openai.yaml": "86dbb8a52c4bef256fafc6c34a6b81d8b50cda962774d7bc1bae9e57795eabae",
+    "AI_Skills/promote-creative-workflow/references/AIGC_CREATIVE_RULES.md": "2375d7aba550ac3bad91a16b62e0cca343b40952b680bb072f613998b5a18053",
+    "AI_Skills/promote-creative-workflow/references/creative_capability_promotion.md": "4b6be950ce86e3016595de2b1754b385255552da7d3c0376b15c51b2808ee926",
+    "AI_Skills/promote-creative-workflow/references/quality-gates.md": "f4fdb3a5232ffb234058f0786cd68e3a8fbc36571f8f243fa4de4129fc7db9ff",
+    "AI_Skills/promote-creative-workflow/scripts/validate-promotion.ps1": "57db60666e03f19b0f104d786d8f285abe252b7ed58aefed9d05631bfef3afa5",
+    "plugins/codex-design-workflows/.codex-plugin/plugin.json": "1b7a7a23caf2055daafe1d1f7b71d1cf82afcd134dc5ccc3b890add10002d8a9"
+  },
+  "templates": {
+    "plugin-install.md": "e2e923eb23a1681b121e0c0ff3dcacd4d1cf7ad5389a4c08f205cf127440822e",
+    "workflow-plugin-dependencies.md": "393a334b9c500fceb82c8fa10af40eec96a03a0c24f922a226f72a2786b58a08",
+    "workflow-plugin-examples.md": "17fd61dd57feb7ef3f5b7f2cb0e6fe68a8e2242dbf51617055da4d90e28da927"
+  }
+}

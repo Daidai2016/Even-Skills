@@ -92,6 +92,9 @@ def output(*parts):
 def check(entries, commands):
     import acceptance
     import provenance
+    import lifecycle
+    import rights
+    import versions
     import verify_delivery
     dist = config("contracts/distribution-v2", 2)
     validation = config("contracts/validation-v1")
@@ -104,12 +107,15 @@ def check(entries, commands):
                 and delivery["zip"]["maxBytes"] == verify_delivery.MAX_BYTES
                 and delivery["zip"]["maxPayload"] == kit.LIMIT
                 and dist["packageFormats"] == [1, 2], "工具和分发规范不一致")
-    for name in ("policies/risk-v1", "provenance/components", "provenance/notices", "provenance/dependencies"):
+    for name in ("registry/versions", "registry/lifecycle", "provenance/rights",
+                 "policies/risk-v1", "provenance/components", "provenance/notices", "provenance/dependencies"):
         kit.require(registry(name).keys() == entries.keys(), "组件登记清单不完整 " + name)
     for key, item in entries.items():
         fields = "bundleRequired" if "members" in item else "componentRequired"
         kit.require(set(dist[fields]) <= item.keys() and item["publish"] is False, "组件字段缺失")
         plan(entries, key)
-        provenance.entry(entries, key)
+        rights.policy(key, provenance.entry(entries, key))
+        lifecycle.entry(entries, key)
+        versions.current(entries, key)
     return dict(repository=kit.REPOSITORY, tool=kit.VERSION, components=len(entries),
                 standards="passed", publish=False)

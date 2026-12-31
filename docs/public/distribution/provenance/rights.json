@@ -1,0 +1,166 @@
+{
+  "schemaVersion": 1,
+  "repository": "Even-Skills",
+  "entries": {
+    "chinese-lettering": {
+      "origin": "unverified",
+      "sourceCommit": "b70bb54c281afb86903c75eda92da0bebac83d7e",
+      "recipeSHA256": "38f6fbcc70116f949a34242d75299f66621ee204e46cd8f80bda1bd172db5b28",
+      "scope": "技能正文与中文字体示例说明",
+      "reviewFocus": "确认正文作者、字体示例和参考材料的再分发范围",
+      "reviewRef": "r1",
+      "uses": {
+        "code": "pending",
+        "documentation": "pending",
+        "commercialUse": "pending",
+        "sourceRedistribution": "pending",
+        "modifiedRedistribution": "pending",
+        "packageRedistribution": "pending"
+      }
+    },
+    "image-prompt-reverse": {
+      "origin": "unverified",
+      "sourceCommit": "b70bb54c281afb86903c75eda92da0bebac83d7e",
+      "recipeSHA256": "9a7972f4b2a143d6b3327025f00c4479aaf6a9386089dedb1045b6df05a56a6b",
+      "scope": "技能、参考文档与示例",
+      "reviewFocus": "分开确认参考资料、示例图片及生成服务的使用条件",
+      "reviewRef": "r1",
+      "uses": {
+        "code": "pending",
+        "documentation": "pending",
+        "commercialUse": "pending",
+        "sourceRedistribution": "pending",
+        "modifiedRedistribution": "pending",
+        "packageRedistribution": "pending"
+      }
+    },
+    "even-blender": {
+      "origin": "third-party",
+      "sourceCommit": "5a7e9eacad6acbdb3843844823ae18e6e78ba970",
+      "recipeSHA256": "4b925fb06259914b5749ce71066b552a6aec75fb51ad4639701b74cb41c8f398",
+      "scope": "保留原技能的 MIT 许可和署名，工程资源另计",
+      "reviewFocus": "复核上游版本、改动说明、模型贴图及字体来源",
+      "reviewRef": "r1",
+      "uses": {
+        "code": "pending",
+        "documentation": "pending",
+        "commercialUse": "pending",
+        "sourceRedistribution": "pending",
+        "modifiedRedistribution": "pending",
+        "packageRedistribution": "pending"
+      }
+    },
+    "promote-creative-workflow": {
+      "origin": "unverified",
+      "sourceCommit": "5a7e9eacad6acbdb3843844823ae18e6e78ba970",
+      "recipeSHA256": "8ae2c57e562fc29cbec0cacc17ccac925d48ddeaeb76d31f9e52ea25fd7f59d0",
+      "scope": "评审技能、说明与校验脚本",
+      "reviewFocus": "复核脚本作者和与工作流插件复用的文本",
+      "reviewRef": "r1",
+      "uses": {
+        "code": "pending",
+        "documentation": "pending",
+        "commercialUse": "pending",
+        "sourceRedistribution": "pending",
+        "modifiedRedistribution": "pending",
+        "packageRedistribution": "pending"
+      }
+    },
+    "photo-story": {
+      "origin": "mixed",
+      "sourceCommit": "5a7e9eacad6acbdb3843844823ae18e6e78ba970",
+      "recipeSHA256": "176b4040713a46703ff05b3bb42754aac78e6b3525ac0cb668cc542b7bf171e4",
+      "scope": "仅插件内技法引用，部分 MIT",
+      "reviewFocus": "保留 NOTICE，核实其他文本与照片权利，维持单项暂缓",
+      "reviewRef": "r1",
+      "uses": {
+        "code": "pending",
+        "documentation": "pending",
+        "commercialUse": "pending",
+        "sourceRedistribution": "pending",
+        "modifiedRedistribution": "pending",
+        "packageRedistribution": "pending"
+      }
+    },
+    "video-depth-pose": {
+      "origin": "mixed",
+      "sourceCommit": "f7f2f0d1fdf2ee79a8ad8d7f328ec85cd2830a50",
+      "recipeSHA256": "df091f64582eacb054f788989db40d53e4786af2ac9a728d0938ccc5b66f3f60",
+      "scope": "转换程序、适配层和文档",
+      "reviewFocus": "分别核实依赖、权重、视频输入与程序的许可",
+      "reviewRef": "r1",
+      "uses": {
+        "code": "pending",
+        "documentation": "pending",
+        "commercialUse": "pending",
+        "sourceRedistribution": "pending",
+        "modifiedRedistribution": "pending",
+        "packageRedistribution": "pending"
+      }
+    },
+    "xianxia-visual-director": {
+      "origin": "third-party",
+      "sourceCommit": "5a7e9eacad6acbdb3843844823ae18e6e78ba970",
+      "recipeSHA256": "65d7d728fec664c260e701307ba0db40056724d4c026eee2a112b11302d5c14c",
+      "scope": "第三方技能，仅登记来源",
+      "reviewFocus": "取得完整许可依据前维持暂缓",
+      "reviewRef": "r1",
+      "uses": {
+        "code": "pending",
+        "documentation": "pending",
+        "commercialUse": "pending",
+        "sourceRedistribution": "pending",
+        "modifiedRedistribution": "pending",
+        "packageRedistribution": "pending"
+      }
+    },
+    "codex-design-visuals": {
+      "origin": "mixed",
+      "sourceCommit": "083e532225e308493756f450edd740663bbf1f7f",
+      "recipeSHA256": "9e61b1085d9d398222cfd43c2e76db746470bf91276403611219afee43a1ac8c",
+      "scope": "插件本体、共享参考与照片技法",
+      "reviewFocus": "核对各路由和共享资料，照片技法声明不涵盖整个插件",
+      "reviewRef": "r1",
+      "uses": {
+        "code": "pending",
+        "documentation": "pending",
+        "commercialUse": "pending",
+        "sourceRedistribution": "pending",
+        "modifiedRedistribution": "pending",
+        "packageRedistribution": "pending"
+      }
+    },
+    "codex-design-workflows": {
+      "origin": "unverified",
+      "sourceCommit": "083e532225e308493756f450edd740663bbf1f7f",
+      "recipeSHA256": "36aba0b9335e7f5fa45ab247714f239da30ef04935792d334fadb993d2a4b04c",
+      "scope": "插件清单、复用的评审技能和脚本",
+      "reviewFocus": "核对插件封装和复用文件各自的再分发依据",
+      "reviewRef": "r1",
+      "uses": {
+        "code": "pending",
+        "documentation": "pending",
+        "commercialUse": "pending",
+        "sourceRedistribution": "pending",
+        "modifiedRedistribution": "pending",
+        "packageRedistribution": "pending"
+      }
+    },
+    "skill-pilots": {
+      "origin": "mixed",
+      "sourceCommit": "b70bb54c281afb86903c75eda92da0bebac83d7e",
+      "recipeSHA256": "7ad75e68eeccec2710f44150766d77b0b41479eee682b1f51d5fe11dca875189",
+      "scope": "合集说明和成员组合",
+      "reviewFocus": "逐一核对两项技能与合集说明的许可兼容性",
+      "reviewRef": "r1",
+      "uses": {
+        "code": "pending",
+        "documentation": "pending",
+        "commercialUse": "pending",
+        "sourceRedistribution": "pending",
+        "modifiedRedistribution": "pending",
+        "packageRedistribution": "pending"
+      }
+    }
+  }
+}

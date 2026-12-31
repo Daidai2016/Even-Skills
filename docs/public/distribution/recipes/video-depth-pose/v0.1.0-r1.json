@@ -1,0 +1,89 @@
+{
+  "id": "video-depth-pose",
+  "name": "视频深度图与骨架转换",
+  "type": "skill",
+  "version": "0.1.0",
+  "entry": "AI_Skills/video-depth-pose/scripts/convert_video.py",
+  "documentation": "INSTALL.md",
+  "dependencies": [
+    "Python 3.10+ 及 requirements.txt 中的发行包",
+    "本地深度模型目录及姿态权重"
+  ],
+  "hold": "",
+  "status": "preview",
+  "licenseStatus": "pending",
+  "publish": false,
+  "sourceCommit": "f7f2f0d1fdf2ee79a8ad8d7f328ec85cd2830a50",
+  "packageFormat": 2,
+  "profile": "video-tool",
+  "runtime": [
+    "Python 3.10+",
+    "可选技能宿主"
+  ],
+  "requiredDependencies": [
+    "Python 3.10+ 及 requirements.txt 中的发行包",
+    "本地深度模型目录及姿态权重"
+  ],
+  "optionalDependencies": [
+    "FFmpeg"
+  ],
+  "permissions": [
+    "本地视频处理与文件写入"
+  ],
+  "licenseFiles": [],
+  "verification": {
+    "structure": "pending",
+    "simulation": "pending",
+    "host": "pending",
+    "review": "pending"
+  },
+  "revision": 1,
+  "buildRules": "1.3.0",
+  "sourceVersion": "0.1.0",
+  "riskLevel": "high",
+  "sideEffects": [
+    "读取视频与自备权重",
+    "写入本次缓存和空目录内的输出"
+  ],
+  "sharedDependencies": [],
+  "conflicts": [
+    "同名技能或已有结果目录"
+  ],
+  "runtimeRequirements": [
+    "Python >=3.10",
+    "requirements.txt"
+  ],
+  "externalResources": [
+    "本地深度模型",
+    "本地姿态 .pt",
+    "保留音频时需 FFmpeg"
+  ],
+  "environmentChecks": [
+    "版本",
+    "配置与权重",
+    "音频依赖",
+    "输出路径"
+  ],
+  "networkPolicy": "offline",
+  "outputPolicy": "new-only",
+  "validationPolicy": "local-models",
+  "distributionMode": "preview",
+  "notice": "程序、第三方依赖、模型和输入视频的使用条件独立核对。本包不附权重或授权素材。版本指独立适配配方，原转换核心按来源提交锁定。",
+  "changes": "首次提供手动调用入口和本地命令行适配，限制下载，隔离缓存并导出脱敏报告。",
+  "inputs": {
+    "AI_Skills/video-depth-pose/agents/openai.yaml": "ba970d74d794f7f7733265379efcd7e456bcdc617cadf78b64c05f1eb7008e5f",
+    "AI_Skills/video-depth-pose/scripts/convert_video.py": "f123dee8771422781b599685e9b7d2e3331a381dbe3b1202ebe413f0d3e76839",
+    "AI_Skills/video-depth-pose/scripts/requirements.txt": "ae14da73903bf031ef13e70b2f7ecaa60184bd1db04ddf9b7a33f7693c66d252"
+  },
+  "templates": {
+    "video-skill.md": "38a536c1a6d2faaab8fabcc3ac3a99e22bb0e5197f10e1e2269ab8ef63ec322a",
+    "video-install.md": "c4bd05ea0b31c2c803d16009ee360dd8d0cdcdaed411d01bcb2fca3a5d0b3c89",
+    "video-models.md": "a6c3d3f32aeabc9d680262139b8d61e1f684f1928649b52beca67d996627b7f2",
+    "video-dependencies.md": "dccc0408b977634e417dab5d905558357c8d6c016832a20356d382e518ce6fc5",
+    "video-examples.md": "a456e163b2f922fcc62d1e94626b37f583b857419fa9753e69f2427fcbcd7dcd",
+    "video-troubleshooting.md": "72ea28146d6ff84467e5c12263f1b2e755bb8a8662664713b82026a5ea4f929b",
+    "adapters/video_depth_pose/check_environment.py": "88bec733091bb0ffff9e016530f935414d7e8e0ea00783372034f154c40fcae2",
+    "adapters/video_depth_pose/runtime_paths.py": "a2857fd82264348a7ecb3121d5ad5554e5da31c54cebb1652343e201c29f38aa",
+    "adapters/video_depth_pose/run_conversion.py": "36e6bbadb947330beaea4d846e98df155cf35a2a08e0ea9853d70bbab2568a67"
+  }
+}

@@ -1,12 +1,14 @@
 import json
 from unittest.mock import patch
 
+from rights_support import reviewed
+
 from c6_support import LocalCase, kit
 import acceptance
-import provenance
 import readiness
 import release_check
 import snapshot
+import standards
 import test_session as session
 import trial
 
@@ -29,6 +31,36 @@ class Approval(LocalCase):
         marker.write_bytes(kit.encode(dict(zipSHA256=row["identity"]["zipSHA256"], withdrawn=True)))
         self.assertEqual(self.result()[0]["state"], "blocked")
         self.assertEqual(self.result(self.held)[0]["state"], "blocked")
+
+    def test_experimental_scope_cannot_reuse_candidate_snapshot(self):
+        self.prepare()
+        snapshot.save(self.result()[1])
+        read = standards.registry
+        rows = read("registry/lifecycle")
+        rows[self.key]["scope"] = "experimental"
+        with patch.object(standards, "registry", lambda n: rows if n == "registry/lifecycle" else read(n)):
+            result, data = self.result()
+            self.assertIn("experimental-scope", result["blockers"])
+            self.assertEqual(result["state"], "blocked")
+            self.assertNotEqual(result["snapshot"]["state"], "current")
+            self.assertFalse(data["snapshotAllowed"])
+
+    def test_changed_pin_cannot_reuse_candidate_snapshot(self):
+        self.prepare()
+        snapshot.save(self.result()[1])
+        read = standards.registry
+        rows = read("registry/versions")
+        row = rows[self.key]
+        digests = row["history"][row["candidate"]]["artifacts"]
+        for name, digest in list(digests.items()):
+            digests[name] = "0" * 64
+            with patch.object(standards, "registry", lambda n: rows if n == "registry/versions" else read(n)):
+                result, data = self.result()
+                self.assertIn("version-artifacts-invalid", result["blockers"])
+                self.assertEqual(result["state"], "blocked")
+                self.assertNotEqual(result["snapshot"]["state"], "current")
+                self.assertFalse(data["snapshotAllowed"])
+            digests[name] = digest
 
     def test_members_are_mandatory(self):
         for key in self.entries[self.bundle]["members"]:
@@ -57,10 +89,7 @@ class Approval(LocalCase):
                 record = acceptance.latest_records(row["identity"])[stage]
                 readiness.evidence(row, stage, record["recordSHA256"])
         self.assertEqual(self.result()[0]["state"], "incomplete")
-        source = provenance.entry(self.entries, self.key)
-        source.update(origin="original", author="fixture", license="fixture", reviewStatus="confirmed",
-                      redistribution="confirmed")
-        with patch.object(provenance, "entry", return_value=source):
+        with reviewed(self.entries, self.key):
             pending, data = self.result()
             self.assertEqual(pending["state"], "incomplete")
             snapshot.save(data)

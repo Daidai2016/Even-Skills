@@ -1,6 +1,6 @@
 {
   "schemaVersion": 2,
-  "toolVersion": "1.5.0",
+  "toolVersion": "1.6.0",
   "packageFormats": [
     1,
     2
@@ -89,6 +89,16 @@
     "snapshot-list",
     "snapshot-check",
     "compare",
-    "release-check"
+    "release-check",
+    "sandbox",
+    "lifecycle",
+    "versions",
+    "version-impact",
+    "version-check",
+    "version-draft",
+    "rebuild",
+    "rights",
+    "rights-init",
+    "rights-check"
   ]
 }

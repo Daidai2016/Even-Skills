@@ -20,14 +20,14 @@ def paths(key):
     return result
 
 
-def encode(data, stamp):
+def encode(data, stamp, tool=None):
     issues = data["blockers"]
     payload = {"FILES.json": kit.encode(data["files"]),
                "VALIDATION.json": kit.encode(data["validation"]),
                "PROVENANCE.json": kit.encode(data["provenance"]),
                "CHANGELOG.md": ("# 本地版本记录\n\n" + data["change"] + "\n").encode(),
                "BLOCKERS.md": ("# 快照时待核项\n\n" + ("\n".join("- " + i for i in issues) or "无") + "\n").encode()}
-    header = dict(schemaVersion=1, snapshot=stamp, publish=False, tool=kit.VERSION, identity=data["identity"],
+    header = dict(schemaVersion=1, snapshot=stamp, publish=False, tool=tool or kit.VERSION, identity=data["identity"],
                   blockers=issues, hashes={n: kit.sha(b) for n, b in payload.items()})
     payload["SNAPSHOT.json"] = kit.encode(header)
     return payload
@@ -83,6 +83,7 @@ def check(data, name=None):
             return dict(state="missing")
         name = found[0].name
     head, _ = load(key, name)
-    live = encode(data, head["snapshot"])
+    kit.require(head["tool"] in ("1.5.0", kit.VERSION), "不支持的快照工具版本")
+    live = encode(data, head["snapshot"], head["tool"])
     current = kit.sha(live["SNAPSHOT.json"]) == name.rsplit("-", 1)[1]
     return dict(name=name, state="current" if current else "stale")

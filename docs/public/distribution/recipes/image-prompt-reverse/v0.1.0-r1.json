@@ -1,0 +1,54 @@
+{
+  "id": "image-prompt-reverse",
+  "name": "图片提示词反推",
+  "type": "skill",
+  "version": "0.1.0",
+  "entry": "AI_Skills/image-prompt-reverse/SKILL.md",
+  "documentation": "docs/public/skills/image-prompt-reverse.md",
+  "dependencies": [
+    "支持手动调用的技能宿主",
+    "读取参考图片的能力"
+  ],
+  "hold": "",
+  "notice": "原始目录未附单独许可。请核对资料的作者及转载条件，并只使用有权分析的图片。",
+  "status": "preview",
+  "licenseStatus": "pending",
+  "publish": false,
+  "revision": 1,
+  "inputs": {
+    "docs/public/skills/image-prompt-reverse.md": "48b1cd721a5c66b4b459e7c4ecb83d79c651320c31bd4805e988ea62a3693cc0",
+    "AI_Skills/image-prompt-reverse/SKILL.md": "26e201de6b10da4796310317f681fae194ec75508eadf755b55cb5f94cb3757d",
+    "AI_Skills/image-prompt-reverse/agents/openai.yaml": "7d07c1c186aec12d1a7475ae31544ea1f2190011770ba6d26096377b78011078",
+    "AI_Skills/image-prompt-reverse/references/3d-render.md": "53806ee1ae8ae1e296fa4f2eedaa64904f3f9956777ec4eaa3979d3b9cd96a55",
+    "AI_Skills/image-prompt-reverse/references/general.md": "dbe68905e8e23777c61a605441b0d59f522a8a760f7b4eb7985f0f1c670f2657",
+    "AI_Skills/image-prompt-reverse/references/illustration.md": "df5c7e0bd262332810ead273cb4b5a3da2215e0fbdc76ef56d0d9fc1ce264d36",
+    "AI_Skills/image-prompt-reverse/references/ip-character.md": "87c3cb77ea00b54fc5e4a2cbbf2b2f316aea90026afe6b284a38c94c9971dec6",
+    "AI_Skills/image-prompt-reverse/references/landscape.md": "22406e814bca05a1b9f492eea9ed845d1b08b7843ec226088b01d69bbeb894ce",
+    "AI_Skills/image-prompt-reverse/references/logo-font.md": "2fe905a61b1266635ebced33a06a5639fcc55aa08d0503ae9a4a986f86f4db22",
+    "AI_Skills/image-prompt-reverse/references/photography.md": "a55f8cc81347a3a677a641d2233a98b1dfe585cb5420ccf1dd26abf393fc19ab",
+    "AI_Skills/image-prompt-reverse/references/prompt-optimization.md": "48f2213468f61d92810d14c420524eef37666948d53bde9ac78abf8a52375b32",
+    "AI_Skills/image-prompt-reverse/references/prompt-structure.md": "9fb92fa033e3ef3e5eaac42293f86160cfb397b52cffb857e18e0ae3cb5dbdf0",
+    "AI_Skills/image-prompt-reverse/references/series-consistency.md": "68e8f38272f944fc000d481127bbd92058afe7247268938fd6ac92ead0248c14",
+    "AI_Skills/image-prompt-reverse/references/tool-adaptation.md": "e0660fa88e880f7481ff111cf4956048390e03954a7bb865f13e462dac0aa310"
+  },
+  "changes": "首次组装独立试用目录，附本地使用和核对步骤。技能入口、调用策略与源文件保持一致。",
+  "sourceCommit": "b70bb54c281afb86903c75eda92da0bebac83d7e",
+  "packageFormat": 1,
+  "profile": "standard-skill",
+  "runtime": [
+    "支持技能的助手"
+  ],
+  "requiredDependencies": [
+    "支持手动调用的技能宿主",
+    "读取参考图片的能力"
+  ],
+  "optionalDependencies": [],
+  "permissions": [
+    "读取用户指定材料"
+  ],
+  "licenseFiles": [],
+  "verification": {
+    "host": "pending",
+    "review": "pending"
+  }
+}

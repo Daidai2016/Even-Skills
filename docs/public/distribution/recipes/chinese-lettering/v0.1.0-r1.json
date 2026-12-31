@@ -1,0 +1,43 @@
+{
+  "id": "chinese-lettering",
+  "name": "白无常中文艺术字",
+  "type": "skill",
+  "version": "0.1.0",
+  "entry": "AI_Skills/chinese-lettering/SKILL.md",
+  "documentation": "docs/public/skills/chinese-lettering.md",
+  "dependencies": [
+    "支持手动调用的技能宿主"
+  ],
+  "hold": "",
+  "notice": "原始目录未附单独许可。公开前请核对字形参考来源、作者和使用范围。字体文件不随包提供。",
+  "status": "preview",
+  "licenseStatus": "pending",
+  "publish": false,
+  "revision": 1,
+  "inputs": {
+    "docs/public/skills/chinese-lettering.md": "2e15761f72ca158513817ece270c9a56175cbe2d032654588f55891b4e6ef30e",
+    "AI_Skills/chinese-lettering/SKILL.md": "5a435544a3b1a4fa5ad4788c910a5efffc6017f62ef7e4cc08f3af27e6c262e4",
+    "AI_Skills/chinese-lettering/agents/openai.yaml": "02fee9d5aa7d410f384ce6275345feb29b8a5f20b7fbd0f84974d23585a11a6f"
+  },
+  "changes": "首次组装独立试用目录，附本地使用和核对步骤。技能入口、调用策略与源文件保持一致。",
+  "sourceCommit": "b70bb54c281afb86903c75eda92da0bebac83d7e",
+  "packageFormat": 1,
+  "profile": "standard-skill",
+  "runtime": [
+    "支持技能的助手"
+  ],
+  "requiredDependencies": [
+    "支持手动调用的技能宿主"
+  ],
+  "optionalDependencies": [
+    "图像生成工具"
+  ],
+  "permissions": [
+    "读取用户指定材料"
+  ],
+  "licenseFiles": [],
+  "verification": {
+    "host": "pending",
+    "review": "pending"
+  }
+}

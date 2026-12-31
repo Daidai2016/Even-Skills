@@ -10,6 +10,7 @@ from unittest.mock import patch
 sys.dont_write_bytecode = True
 sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
 import candidate as kit
+import versions
 
 
 # Captured with the V1.0.0 builder before migration, including the original bundle.
@@ -22,7 +23,9 @@ GOLDEN = {
 
 class Compatibility(unittest.TestCase):
     def setUp(self):
-        self.commit, self.entries = kit.load()
+        self.commit, self.entries = versions.frozen(list(GOLDEN)[-1], "v0.1.0-r1")
+        for key in ("even-blender", "promote-creative-workflow"):
+            self.entries.update(versions.frozen(key, "v0.1.0-r1")[1])
         self.keys = list(GOLDEN)
         self.key = self.keys[0]
         self.bundle = self.keys[-1]

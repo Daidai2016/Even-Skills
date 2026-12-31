@@ -1,0 +1,165 @@
+{
+  "schemaVersion": 1,
+  "repository": "Even-Skills",
+  "entries": {
+    "chinese-lettering": {
+      "candidate": "v0.1.0-r1",
+      "stable": null,
+      "rollback": null,
+      "history": {
+        "v0.1.0-r1": {
+          "sourceCommit": "b70bb54c281afb86903c75eda92da0bebac83d7e",
+          "recipeSHA256": "38f6fbcc70116f949a34242d75299f66621ee204e46cd8f80bda1bd172db5b28",
+          "templateCommit": "65720e80e1691e2b16e47a883d57f074d6506389",
+          "members": {},
+          "artifacts": {
+            "Even-Skills-chinese-lettering-v0.1.0-r1-preview.zip": "9a040a9432dded99cd8dc67f66f7f4c652590306db52727942d959d22837531b",
+            "Even-Skills-chinese-lettering-v0.1.0-r1-preview.sha256": "3a8afc1bbc25f07fc4835123db8a9b75be86078f20521a9769ea8b7faede3bc9",
+            "Even-Skills-chinese-lettering-v0.1.0-r1-preview.json": "6cf65d62387bb43df802f567181edcf9da2fdb76da7cdacb64724773f71e77f3"
+          }
+        }
+      }
+    },
+    "image-prompt-reverse": {
+      "candidate": "v0.1.0-r1",
+      "stable": null,
+      "rollback": null,
+      "history": {
+        "v0.1.0-r1": {
+          "sourceCommit": "b70bb54c281afb86903c75eda92da0bebac83d7e",
+          "recipeSHA256": "9a7972f4b2a143d6b3327025f00c4479aaf6a9386089dedb1045b6df05a56a6b",
+          "templateCommit": "65720e80e1691e2b16e47a883d57f074d6506389",
+          "members": {},
+          "artifacts": {
+            "Even-Skills-image-prompt-reverse-v0.1.0-r1-preview.zip": "e48b7a1fc816efd9cd17ee2ad9bdee894f6d03288bb873f1266ffd6f25fe641f",
+            "Even-Skills-image-prompt-reverse-v0.1.0-r1-preview.sha256": "b0c6fac6802c9ca9ddd0e7ba371ec3b420a57ac245e316ae9b5f31ff5feb6a4c",
+            "Even-Skills-image-prompt-reverse-v0.1.0-r1-preview.json": "cb5e85e95555ee610ed764509aed291078eb39141fa812b1659bbda45b4f7afd"
+          }
+        }
+      }
+    },
+    "even-blender": {
+      "candidate": "v0.1.0-r1",
+      "stable": null,
+      "rollback": null,
+      "history": {
+        "v0.1.0-r1": {
+          "sourceCommit": "5a7e9eacad6acbdb3843844823ae18e6e78ba970",
+          "recipeSHA256": "4b925fb06259914b5749ce71066b552a6aec75fb51ad4639701b74cb41c8f398",
+          "templateCommit": "65720e80e1691e2b16e47a883d57f074d6506389",
+          "members": {},
+          "artifacts": {
+            "Even-Skills-even-blender-v0.1.0-r1-preview.zip": "71d7fe152a175528057dd258b7b3c30dfff90d82260768f0b0f5ce5f09f7d716",
+            "Even-Skills-even-blender-v0.1.0-r1-preview.sha256": "edc5adf1d163641f5198903ca6c3a0b9aad3817268fc527db230ec51eab429b0",
+            "Even-Skills-even-blender-v0.1.0-r1-preview.json": "6387edc543294a9338ac31f6c15f6bdc8edbe875d1808aa814d9b577955cdea9"
+          }
+        }
+      }
+    },
+    "promote-creative-workflow": {
+      "candidate": "v0.1.0-r1",
+      "stable": null,
+      "rollback": null,
+      "history": {
+        "v0.1.0-r1": {
+          "sourceCommit": "5a7e9eacad6acbdb3843844823ae18e6e78ba970",
+          "recipeSHA256": "8ae2c57e562fc29cbec0cacc17ccac925d48ddeaeb76d31f9e52ea25fd7f59d0",
+          "templateCommit": "65720e80e1691e2b16e47a883d57f074d6506389",
+          "members": {},
+          "artifacts": {
+            "Even-Skills-promote-creative-workflow-v0.1.0-r1-preview.zip": "0c474ee61c2f56bda2b415f45d4fada782c70425aa895ec85b33cb17b6ff0e91",
+            "Even-Skills-promote-creative-workflow-v0.1.0-r1-preview.sha256": "3ad22fcaf603c992e4f5bf047c762777b7c694226bd2d856a7dd94bd02f6cddc",
+            "Even-Skills-promote-creative-workflow-v0.1.0-r1-preview.json": "20767b5ece99ee8eb3f07d71ad8da79c14a92e23e146558fe7359c7f958fc96a"
+          }
+        }
+      }
+    },
+    "photo-story": {
+      "candidate": null,
+      "stable": null,
+      "rollback": null,
+      "history": {}
+    },
+    "video-depth-pose": {
+      "candidate": "v0.1.0-r1",
+      "stable": null,
+      "rollback": null,
+      "history": {
+        "v0.1.0-r1": {
+          "sourceCommit": "f7f2f0d1fdf2ee79a8ad8d7f328ec85cd2830a50",
+          "recipeSHA256": "df091f64582eacb054f788989db40d53e4786af2ac9a728d0938ccc5b66f3f60",
+          "templateCommit": "65720e80e1691e2b16e47a883d57f074d6506389",
+          "members": {},
+          "artifacts": {
+            "Even-Skills-video-depth-pose-v0.1.0-r1-preview.zip": "906a17d374590927cd90e77d23bf12185d4694986923232218bb23f22917182d",
+            "Even-Skills-video-depth-pose-v0.1.0-r1-preview.sha256": "d99560ddb1cd822004f61b759d2d8660161e1e21b42388249df805bdc17ff22f",
+            "Even-Skills-video-depth-pose-v0.1.0-r1-preview.json": "51852b608ab3790fbc5db7c90090290f7300b591cebe60fa14c80cdc1be56ba7"
+          }
+        }
+      }
+    },
+    "xianxia-visual-director": {
+      "candidate": null,
+      "stable": null,
+      "rollback": null,
+      "history": {}
+    },
+    "codex-design-visuals": {
+      "candidate": "v0.10.0-r1",
+      "stable": null,
+      "rollback": null,
+      "history": {
+        "v0.10.0-r1": {
+          "sourceCommit": "083e532225e308493756f450edd740663bbf1f7f",
+          "recipeSHA256": "9e61b1085d9d398222cfd43c2e76db746470bf91276403611219afee43a1ac8c",
+          "templateCommit": "65720e80e1691e2b16e47a883d57f074d6506389",
+          "members": {},
+          "artifacts": {
+            "Even-Skills-codex-design-visuals-v0.10.0-r1-preview.zip": "8c941c95c69333aa8f43dc2082a90062c90f99ca09fa2da2e617a19c8125a03f",
+            "Even-Skills-codex-design-visuals-v0.10.0-r1-preview.sha256": "092311b265a87f7364b7a1cee732e2de2f8561af7db25281c9a9dd86e37b0941",
+            "Even-Skills-codex-design-visuals-v0.10.0-r1-preview.json": "5d9d50d743c431a439d31d0b2dcb04b535129507a692a530be0d8e786f34cf2c"
+          }
+        }
+      }
+    },
+    "codex-design-workflows": {
+      "candidate": "v0.1.5-r2",
+      "stable": null,
+      "rollback": null,
+      "history": {
+        "v0.1.5-r2": {
+          "sourceCommit": "083e532225e308493756f450edd740663bbf1f7f",
+          "recipeSHA256": "36aba0b9335e7f5fa45ab247714f239da30ef04935792d334fadb993d2a4b04c",
+          "templateCommit": "65720e80e1691e2b16e47a883d57f074d6506389",
+          "members": {},
+          "artifacts": {
+            "Even-Skills-codex-design-workflows-v0.1.5-r2-preview.zip": "803b3f6ee9904704b3a40ba4321d495993d0795e8bc28f363e7c59a127487f78",
+            "Even-Skills-codex-design-workflows-v0.1.5-r2-preview.sha256": "aab326ed6f03de432d401e7d7cbf575acfd44c11cc6bfc11270d1e1b73e3acfd",
+            "Even-Skills-codex-design-workflows-v0.1.5-r2-preview.json": "8eb5504d9a3ce2c92b22274e99f8283914811a8ab36a16a2adc26ba10748502a"
+          }
+        }
+      }
+    },
+    "skill-pilots": {
+      "candidate": "v0.1.0-r1",
+      "stable": null,
+      "rollback": null,
+      "history": {
+        "v0.1.0-r1": {
+          "sourceCommit": "b70bb54c281afb86903c75eda92da0bebac83d7e",
+          "recipeSHA256": "7ad75e68eeccec2710f44150766d77b0b41479eee682b1f51d5fe11dca875189",
+          "templateCommit": "65720e80e1691e2b16e47a883d57f074d6506389",
+          "members": {
+            "chinese-lettering": "v0.1.0-r1",
+            "image-prompt-reverse": "v0.1.0-r1"
+          },
+          "artifacts": {
+            "Even-Skills-skill-pilots-v0.1.0-r1-preview.zip": "609eba929bc3239f413e6b2545e9d093936044c48f8de5f24e2d33f92f9eeae8",
+            "Even-Skills-skill-pilots-v0.1.0-r1-preview.sha256": "794df5e96eec3a0efc4f73e1bbae39eea71da5da15f27943a79645f9fe732a97",
+            "Even-Skills-skill-pilots-v0.1.0-r1-preview.json": "6cb62a6005c8dc0c67dae238f73cdc681181fb345aa74167cf96a4031fce4db0"
+          }
+        }
+      }
+    }
+  }
+}
