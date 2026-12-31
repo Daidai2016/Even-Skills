@@ -1,0 +1,340 @@
+"""Offline, candidate-only packaging. No imports from a parent or sibling repo."""
+import hashlib
+import io
+import json
+import os
+from pathlib import Path, PurePosixPath
+import re
+import subprocess
+import tempfile
+import zipfile
+
+VERSION = "1.0.0"
+HERE = Path(__file__).resolve().parent
+ROOT = HERE.parents[2]
+SKILLS = HERE.parent.name == "public"
+REPOSITORY = "Even-Skills" if SKILLS else "Even-Automation"
+OUT = ROOT / "work" / "distribution"
+LIMIT = 8 * 1024 * 1024
+ID = r"[a-z0-9]+(?:-[a-z0-9]+)*"
+LINK = re.compile(r"\[([^\]\n]+)\]\(([^)\n]+)\)")
+PRIVATE = re.compile(
+    r"(?i)(?:\b[A-Z]:[\\/]|/(?:users|home)/|codex_design_local|\.env\b|"
+    r"-----BEGIN .*?PRIVATE KEY|(?:api[_-]?key|password|access_token)\s*[:=]\s*\S|"
+    r"(?:ghp_|github_pat_|sk-)[a-z0-9_-]{18,}|://[^/\s]+:[^/\s]+@)"
+)
+
+
+def require(condition, message):
+    if not condition:
+        raise ValueError(message)
+
+
+def sha(data):
+    return hashlib.sha256(data).hexdigest()
+
+
+def encode(obj):
+    return (json.dumps(obj, ensure_ascii=False, indent=2, sort_keys=True) + "\n").encode()
+
+
+def safe_name(name):
+    require(isinstance(name, str) and len(name) <= 190, "无效路径")
+    for part in name.split("/"):
+        require(re.fullmatch(r"[a-zA-Z0-9][a-zA-Z0-9._-]*", part)
+                and not part.endswith(".") and not PurePosixPath(part).is_absolute()
+                and not re.fullmatch(r"(?i)(?:con|prn|aux|nul|com\d|lpt\d)(?:\..*)?", part),
+                "路径含特殊字符、保留名或越界")
+
+
+def local(path):
+    require(path.is_relative_to(ROOT) and path.resolve() == path
+            and not path.is_symlink(), "路径越界或存在链接")
+    return path
+
+
+def text_ok(data):
+    require(0 < len(data) <= LIMIT and b"\0" not in data, "文件为空、过大或非文本")
+    text = data.decode("utf-8-sig")
+    require(not PRIVATE.search(text), "发现本机路径或疑似凭据")
+    return text
+
+
+def unique(items):
+    obj = {}
+    for key, value in items:
+        require(key not in obj, "JSON 重复键")
+        obj[key] = value
+    return obj
+
+
+def validate_version(item):
+    version = item["version"]
+    pattern = r"\d{2,}" if item.get("type") == "jsx" else r"\d+\.\d+\.\d+"
+    require(isinstance(version, str) and re.fullmatch(pattern, version), "版本不正确")
+    require(type(item["revision"]) is int and item["revision"] > 0, "修订号须为正整数")
+
+
+def validate_item(item):
+    key = item["id"]
+    kind = item["type"]
+    require(kind in (("skill", "plugin") if SKILLS else ("jsx",)), "组件类型不匹配")
+    require(item["licenseStatus"] == "pending" and item["name"] and
+            isinstance(item["dependencies"], list) and item["dependencies"], "缺少依赖或授权信息")
+    for field in ("entry", "documentation"):
+        safe_name(item[field])
+    if item["status"] == "blocked":
+        require(item["hold"] and "inputs" not in item, "暂缓项需写明原因且不能配置打包文件")
+        return
+    require(item["status"] == "preview" and not item["hold"] and item["notice"] and item["changes"], "仅接受本地候选")
+    validate_version(item)
+    files = item["inputs"]
+    require(isinstance(files, dict) and len(files) == len(set(f.lower() for f in files)), "重复路径")
+    for name, digest in files.items():
+        safe_name(name)
+        require(re.fullmatch("[a-f0-9]{64}", digest), "缺少文件摘要")
+    entry, doc = item["entry"], item["documentation"]
+    if SKILLS:
+        prefix = f"AI_Skills/{key}/"
+        required = {prefix + "SKILL.md", prefix + "agents/openai.yaml", doc}
+        require(kind == "skill" and entry == prefix + "SKILL.md"
+                and doc == f"docs/public/skills/{key}.md", "只支持独立技能")
+        require(required <= files.keys() and all(
+            re.fullmatch(prefix + r"references/[a-z0-9_-]+\.md", name)
+            for name in files.keys() - required), "技能文件不在允许范围")
+    else:
+        stem = key.replace("-", "_")
+        expected = f"scripts/illustrator/jsx/{stem}_v{item['version']}.jsx"
+        require(entry == expected and doc == f"scripts/illustrator/docs/{key}.md"
+                and item["example"] == f"scripts/illustrator/examples/{key}/README.md"
+                and set(files) == {entry, doc, item["example"]}, "只支持登记的 Illustrator 单文件脚本")
+
+
+def load():
+    data = local(HERE / "packages.json").read_bytes()
+    config = json.loads(text_ok(data), object_pairs_hook=unique)
+    require(isinstance(config, dict) and isinstance(config["packages"], list) and config["packages"]
+            and isinstance(config["bundles"], list), "清单结构无效")
+    require(config["schemaVersion"] == 1 and config["repository"] == REPOSITORY
+            and re.fullmatch("[0-9a-f]{40}", config["sourceCommit"]), "来源或清单版本无效")
+    entries = {}
+    for item in config["packages"] + config["bundles"]:
+        require(isinstance(item, dict), "条目格式无效")
+        key = item["id"]
+        require(re.fullmatch(ID, key) and key not in entries and item["publish"] is False,
+                "组件名无效、重复或开启了发布")
+        entries[key] = item
+    for item in config["packages"]:
+        require("members" not in item, "单项不允许添加合集成员")
+        validate_item(item)
+    for bundle in config["bundles"]:
+        validate_version(bundle)
+        members = bundle["members"]
+        require(isinstance(members, list) and len(set(members)) == len(members) >= 2
+                and all(entries[k].get("status") == "preview" for k in members), "合集成员无效")
+    return config["sourceCommit"], entries
+
+
+def git(*args, data=None):
+    # Never lazy-fetch from a partial clone or redirect to another object database.
+    env = {k: v for k, v in os.environ.items() if not k.upper().startswith("GIT_")}
+    env.update(GIT_ALLOW_PROTOCOL="", GIT_NO_LAZY_FETCH="1", GIT_TERMINAL_PROMPT="0")
+    result = subprocess.run(["git", "--no-replace-objects", "-C", str(ROOT), *args],
+                            input=data, capture_output=True, timeout=30, env=env)
+    require(result.returncode == 0, "本地缺少锁定提交或 Git 读取失败，请使用完整克隆或对应的源码压缩包")
+    return result.stdout
+
+
+def inputs(commit, item):
+    """Git reads committed bytes only. An exported tree must match all reviewed hashes."""
+    expected = item["inputs"]
+    results = {}
+    if (ROOT / ".git").exists():
+        rows = git("ls-tree", "-rz", commit, "--", *expected).split(b"\0")
+        objects = {}
+        for row in filter(None, rows):
+            meta, name = row.split(b"\t", 1)
+            mode, kind, oid = meta.split()
+            require(mode in (b"100644", b"100755") and kind == b"blob", "禁止链接或子模块")
+            objects[name.decode()] = oid
+        require(objects.keys() == expected.keys(), "提交缺少清单中的文件")
+        raw = io.BytesIO(git("cat-file", "--batch", data=b"".join(o + b"\n" for o in objects.values())))
+        for name, oid in objects.items():
+            actual, kind, length = raw.readline().split()
+            require(actual == oid and kind == b"blob" and int(length) <= LIMIT, "Git 对象异常")
+            results[name] = raw.read(int(length))
+            require(raw.read(1) == b"\n", "读取不完整")
+    else:
+        for name in expected:
+            path = local(ROOT / name)
+            require(path.is_file() and path.stat().st_size <= LIMIT, "源码包缺少文件或文件过大")
+            results[name] = path.read_bytes()
+    for name, value in results.items():
+        require(sha(value) == expected[name], "来源文件校验失败 " + name)
+        text_ok(value)
+    return results
+
+
+def offline(data):
+    """Remove repository navigation; retain task instructions, labels and examples."""
+    lines = []
+    for line in data.decode("utf-8-sig").splitlines():
+        if line.startswith("[") and (" · " in line or line.startswith("[返回")):
+            continue
+        lines.append(LINK.sub(r"\1", line))
+    return "\n".join(lines).strip() + "\n"
+
+
+def metadata(commit, item, entry):
+    return dict(id=item["id"], type=item.get("type", "bundle"), version=item["version"],
+                revision=item["revision"], sourceRepository=REPOSITORY, sourceCommit=commit,
+                builderVersion=VERSION, recipeSHA256=sha(encode(item)), entry=entry,
+                status="preview", licenseStatus="pending", publish=False)
+
+
+def component(commit, item):
+    require(item.get("status") == "preview", item.get("hold") or "暂不支持构建")
+    source = inputs(commit, item)
+    key, path = item["id"], item["entry"]
+    guide = offline(source.pop(item["documentation"]))
+    if SKILLS:
+        entry = f"{key}/SKILL.md"
+        files = {name.removeprefix("AI_Skills/"): data for name, data in source.items()}
+        require(re.search(r"(?m)^name:\s*" + key + r"\s*$", text_ok(files[entry])), "技能 ID 不符")
+        require("allow_implicit_invocation: false" in text_ok(files[f"{key}/agents/openai.yaml"]),
+                "需保留显式调用策略")
+        start = (f"将 `{key}/` 整个目录复制到测试项目支持的技能搜索路径，例如 `.agents/skills/`。"
+                 f"已有同名目录时请停止并另选新项目。刷新会话，核对来源后手动输入 `$"+key+"` 和下方示例。"
+                 "结束试用时只移出本次复制的目录。")
+    else:
+        entry = PurePosixPath(path).name
+        require(source[path].decode("utf-8-sig").startswith("#target illustrator")
+                and not re.search(rb"#include|evalFile\s*\(", source[path]), "脚本宿主或依赖发生变化")
+        files = {entry: source[path], "EXAMPLE.md": offline(source[item["example"]]).encode()}
+        start = ("请先用副本打开测试文件，在 Illustrator 中通过「文件 → 脚本 → 其他脚本」"
+                 f"选择 `{entry}`。先做 [示例](EXAMPLE.md)，检查目标及未选范围，再决定是否另存。")
+    files["CHANGELOG.md"] = (
+        f"# {item['name']} · v{item['version']} r{item['revision']}\n\n"
+        + item["changes"] + "\n").encode()
+    meta = metadata(commit, item, entry)
+    meta.update(name=item["name"], dependencies=item["dependencies"], inputs=item["inputs"])
+    files["PACKAGE.json"] = encode(meta)
+    files["THIRD_PARTY.md"] = ("# 来源及使用范围\n\n" + item["notice"] +
+                               f"\n\n源码来自 {REPOSITORY} 的 `{commit}`，原始入口为 `{path}`。\n").encode()
+    files["README.md"] = (
+        f"# {item['name']} · v{item['version']} r{item['revision']}\n\n"
+        "**本地候选，尚未完成独立宿主验收和对外授权核对。请勿转发。**\n\n"
+        f"[查看入口]({entry}) · [来源与使用范围](THIRD_PARTY.md) · [修订记录](CHANGELOG.md) · [构建记录](PACKAGE.json)\n\n"
+        f"## 试用条件\n\n{'、'.join(item['dependencies'])}。\n\n{start}\n\n"
+        + re.sub(r"(?m)^#", "##", guide)).encode()
+    return files
+
+
+def assemble(commit, entries, key):
+    require(key in entries, "未登记的组件")
+    item = entries[key]
+    if "members" not in item:
+        return component(commit, item)
+    files = {}
+    index = [f"# {key} · 本地候选合集", "", "授权及实际运行效果待验证，请勿转发。", ""]
+    for member in item["members"]:
+        part = entries[member]
+        for name, data in component(commit, part).items():
+            files[f"{member}/{name}"] = data
+        index.append(f"- [{part['name']} v{part['version']}]({member}/README.md)")
+    files["README.md"] = ("\n".join(index) + "\n").encode()
+    files["PACKAGE.json"] = encode(dict(metadata(commit, item, "README.md"), members=item["members"]))
+    return files
+
+
+def check_files(files):
+    require(len(files) == len({n.lower() for n in files}), "包内路径冲突")
+    require(sum(map(len, files.values())) <= LIMIT, "分发包超出大小限制")
+    for name, data in files.items():
+        safe_name(name)
+        text = text_ok(data)
+        if name.endswith(".md"):
+            require(text.count("](") == len(LINK.findall(text)), "链接格式异常")
+            for link in LINK.finditer(text):
+                target = link[2].partition("#")[0]
+                if target:
+                    safe_name(target)
+                    rel = (PurePosixPath(name).parent / target).as_posix()
+                    require(rel in files, f"包内链接缺少目标 {rel}")
+
+
+def archive(commit, entries, key):
+    files = assemble(commit, entries, key)
+    check_files(files)
+    item = entries[key]
+    folder = f"{REPOSITORY}-{key}-v{item['version']}-r{item['revision']}-preview"
+    safe_name(folder)
+    files["checksums.sha256"] = "".join(
+        f"{sha(data)}  {name}\n" for name, data in sorted(files.items())).encode()
+    buf = io.BytesIO()
+    # Fixed metadata and uncompressed entries make the result independent of zlib.
+    with zipfile.ZipFile(buf, "w", compression=zipfile.ZIP_STORED) as package:
+        for name, data in sorted(files.items()):
+            info = zipfile.ZipInfo(folder + "/" + name, (1980, 1, 1, 0, 0, 0))
+            info.create_system = 3
+            info.external_attr = 0o100644 << 16
+            package.writestr(info, data)
+    return folder, buf.getvalue(), files
+
+
+def inspect_archive(payload, folder, files):
+    # Only read reviewed names and sizes. Never use an archive-supplied extraction path.
+    with zipfile.ZipFile(io.BytesIO(payload)) as package:
+        require(package.namelist() == [f"{folder}/{n}" for n in sorted(files)], "包内文件表不一致")
+        with tempfile.TemporaryDirectory(prefix="even-check-") as tmp:
+            for name, data in files.items():
+                safe_name(name)
+                info = package.getinfo(folder + "/" + name)
+                require(info.file_size == len(data) and info.external_attr >> 16 == 0o100644
+                        and info.compress_type == zipfile.ZIP_STORED, "压缩包成员异常")
+                dest = Path(tmp) / name
+                dest.parent.mkdir(exist_ok=True, parents=True)
+                with dest.open("xb") as output:
+                    output.write(package.read(info))
+                require(dest.read_bytes() == data, "解包内容不匹配 " + name)
+
+
+def verify(path, candidate):
+    folder, expected, files = candidate
+    require(not path.is_symlink() and path.is_file() and path.stat().st_size == len(expected),
+            "文件不存在、重定向或长度不符")
+    payload = path.read_bytes()
+    require(payload == expected, "ZIP 与本地锁定来源重建的候选包不同")
+    inspect_archive(payload, folder, files)
+    return sha(payload)
+
+
+def artifacts(candidate):
+    folder, payload, files = candidate
+    digest = sha(payload)
+    report = dict(package=json.loads(files["PACKAGE.json"]), zipSHA256=digest, bytes=len(payload),
+                  checks=["source-sha256", "paths", "links", "zip-roundtrip"],
+                  hostTested=False, contents=sorted(files))
+    return {
+        OUT / "packages" / (folder + ".zip"): payload,
+        OUT / "checksums" / (folder + ".sha256"): f"{digest}  {folder}.zip\n".encode(),
+        OUT / "reports" / (folder + ".json"): encode(report)
+    }
+
+
+def save(candidate):
+    folder, data, files = candidate
+    inspect_archive(data, folder, files)
+    outputs = artifacts(candidate)
+    for path, content in outputs.items():
+        local(path)
+        if path.exists():
+            require(path.is_file() and path.stat().st_size == len(content)
+                    and path.read_bytes() == content, "同名产物已存在且内容不同，请核对版本与修订号")
+    for path, content in outputs.items():
+        if not path.exists():
+            path.parent.mkdir(parents=True, exist_ok=True)
+            with local(path).open("xb") as out:
+                out.write(content)
+        require(local(path).read_bytes() == content, "写入后复核失败")
+    return next(iter(outputs))

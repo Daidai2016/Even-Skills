@@ -1,6 +1,6 @@
 # 技能目录
 
-[首页](../../README.md) · [安装指南](INSTALL.md) · [插件结构](plugins/README.md) · [来源与许可](THIRD_PARTY.md)
+[首页](../../README.md) · [下载与本地试用](DOWNLOAD.md) · [安装指南](INSTALL.md) · [插件结构](plugins/README.md) · [来源与许可](THIRD_PARTY.md)
 
 本页按源码中的七个入口列出。工作流同时提供技能和插件入口，只计一次。版本号仅指对应插件清单，独立技能以取得源码时的提交为准。
 

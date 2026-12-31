@@ -2,7 +2,7 @@
 
 从一张参考图提炼提示词，为中文标题选字形，或把一次创意实验整理成可以复测的流程。这里收录七个技能的源码、参考资料和试用示例。
 
-**[浏览全部技能](docs/public/CATALOG.md) · [获取与安装](docs/public/INSTALL.md) · [查看示例](docs/public/examples/README.md)**
+**[下载与本地试用](docs/public/DOWNLOAD.md) · [浏览全部技能](docs/public/CATALOG.md) · [获取与安装](docs/public/INSTALL.md) · [查看示例](docs/public/examples/README.md)**
 
 ## 从一个任务开始
 

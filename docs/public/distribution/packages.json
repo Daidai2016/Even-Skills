@@ -1,0 +1,158 @@
+{
+  "schemaVersion": 1,
+  "repository": "Even-Skills",
+  "sourceCommit": "b70bb54c281afb86903c75eda92da0bebac83d7e",
+  "packages": [
+    {
+      "id": "chinese-lettering",
+      "name": "白无常中文艺术字",
+      "type": "skill",
+      "version": "0.1.0",
+      "entry": "AI_Skills/chinese-lettering/SKILL.md",
+      "documentation": "docs/public/skills/chinese-lettering.md",
+      "dependencies": [
+        "支持手动调用的技能宿主"
+      ],
+      "hold": "",
+      "notice": "原始目录未附单独许可。公开前请核对字形参考来源、作者和使用范围。字体文件不随包提供。",
+      "status": "preview",
+      "licenseStatus": "pending",
+      "publish": false,
+      "revision": 1,
+      "inputs": {
+        "docs/public/skills/chinese-lettering.md": "2e15761f72ca158513817ece270c9a56175cbe2d032654588f55891b4e6ef30e",
+        "AI_Skills/chinese-lettering/SKILL.md": "5a435544a3b1a4fa5ad4788c910a5efffc6017f62ef7e4cc08f3af27e6c262e4",
+        "AI_Skills/chinese-lettering/agents/openai.yaml": "02fee9d5aa7d410f384ce6275345feb29b8a5f20b7fbd0f84974d23585a11a6f"
+      },
+      "changes": "首次组装独立试用目录，附本地使用和核对步骤。技能入口、调用策略与源文件保持一致。"
+    },
+    {
+      "id": "image-prompt-reverse",
+      "name": "图片提示词反推",
+      "type": "skill",
+      "version": "0.1.0",
+      "entry": "AI_Skills/image-prompt-reverse/SKILL.md",
+      "documentation": "docs/public/skills/image-prompt-reverse.md",
+      "dependencies": [
+        "支持手动调用的技能宿主",
+        "读取参考图片的能力"
+      ],
+      "hold": "",
+      "notice": "原始目录未附单独许可。请核对资料的作者及转载条件，并只使用有权分析的图片。",
+      "status": "preview",
+      "licenseStatus": "pending",
+      "publish": false,
+      "revision": 1,
+      "inputs": {
+        "docs/public/skills/image-prompt-reverse.md": "48b1cd721a5c66b4b459e7c4ecb83d79c651320c31bd4805e988ea62a3693cc0",
+        "AI_Skills/image-prompt-reverse/SKILL.md": "26e201de6b10da4796310317f681fae194ec75508eadf755b55cb5f94cb3757d",
+        "AI_Skills/image-prompt-reverse/agents/openai.yaml": "7d07c1c186aec12d1a7475ae31544ea1f2190011770ba6d26096377b78011078",
+        "AI_Skills/image-prompt-reverse/references/3d-render.md": "53806ee1ae8ae1e296fa4f2eedaa64904f3f9956777ec4eaa3979d3b9cd96a55",
+        "AI_Skills/image-prompt-reverse/references/general.md": "dbe68905e8e23777c61a605441b0d59f522a8a760f7b4eb7985f0f1c670f2657",
+        "AI_Skills/image-prompt-reverse/references/illustration.md": "df5c7e0bd262332810ead273cb4b5a3da2215e0fbdc76ef56d0d9fc1ce264d36",
+        "AI_Skills/image-prompt-reverse/references/ip-character.md": "87c3cb77ea00b54fc5e4a2cbbf2b2f316aea90026afe6b284a38c94c9971dec6",
+        "AI_Skills/image-prompt-reverse/references/landscape.md": "22406e814bca05a1b9f492eea9ed845d1b08b7843ec226088b01d69bbeb894ce",
+        "AI_Skills/image-prompt-reverse/references/logo-font.md": "2fe905a61b1266635ebced33a06a5639fcc55aa08d0503ae9a4a986f86f4db22",
+        "AI_Skills/image-prompt-reverse/references/photography.md": "a55f8cc81347a3a677a641d2233a98b1dfe585cb5420ccf1dd26abf393fc19ab",
+        "AI_Skills/image-prompt-reverse/references/prompt-optimization.md": "48f2213468f61d92810d14c420524eef37666948d53bde9ac78abf8a52375b32",
+        "AI_Skills/image-prompt-reverse/references/prompt-structure.md": "9fb92fa033e3ef3e5eaac42293f86160cfb397b52cffb857e18e0ae3cb5dbdf0",
+        "AI_Skills/image-prompt-reverse/references/series-consistency.md": "68e8f38272f944fc000d481127bbd92058afe7247268938fd6ac92ead0248c14",
+        "AI_Skills/image-prompt-reverse/references/tool-adaptation.md": "e0660fa88e880f7481ff111cf4956048390e03954a7bb865f13e462dac0aa310"
+      },
+      "changes": "首次组装独立试用目录，附本地使用和核对步骤。技能入口、调用策略与源文件保持一致。"
+    },
+    {
+      "id": "even-blender",
+      "name": "Blender 产品摄影与包装",
+      "type": "skill",
+      "version": null,
+      "entry": "AI_Skills/even-blender/SKILL.md",
+      "documentation": "docs/public/skills/even-blender.md",
+      "dependencies": [
+        "Blender",
+        "场景执行接口"
+      ],
+      "hold": "需验证独立工程环境并随包保留 MIT 许可。",
+      "status": "blocked",
+      "licenseStatus": "pending",
+      "publish": false
+    },
+    {
+      "id": "promote-creative-workflow",
+      "name": "创意实验评审",
+      "type": "skill",
+      "version": null,
+      "entry": "AI_Skills/promote-creative-workflow/SKILL.md",
+      "documentation": "docs/public/skills/promote-creative-workflow.md",
+      "dependencies": [
+        "Git",
+        "PowerShell"
+      ],
+      "hold": "项目校验依赖规定目录，插件入口另行验证。",
+      "status": "blocked",
+      "licenseStatus": "pending",
+      "publish": false
+    },
+    {
+      "id": "photo-story",
+      "name": "照片故事化转绘",
+      "type": "plugin",
+      "version": null,
+      "entry": "AI_Skills/Graphic_Design/skills/photo-story/SKILL.md",
+      "documentation": "docs/public/skills/photo-story.md",
+      "dependencies": [
+        "完整视觉插件",
+        "图像编辑能力"
+      ],
+      "hold": "依赖共享技法与来源声明，需验证插件安装。",
+      "notice": "",
+      "status": "blocked",
+      "licenseStatus": "pending",
+      "publish": false
+    },
+    {
+      "id": "video-depth-pose",
+      "name": "视频深度图与骨架转换",
+      "type": "skill",
+      "version": null,
+      "entry": "AI_Skills/video-depth-pose/SKILL.md",
+      "documentation": "docs/public/skills/video-depth-pose.md",
+      "dependencies": [
+        "Python",
+        "深度及姿态模型"
+      ],
+      "hold": "需验证模型路径、依赖和授权。",
+      "status": "blocked",
+      "licenseStatus": "pending",
+      "publish": false
+    },
+    {
+      "id": "xianxia-visual-director",
+      "name": "东方仙侠视觉导演",
+      "type": "skill",
+      "version": null,
+      "entry": "AI_Skills/xianxia-visual-director-main/xianxia-visual-director/SKILL.md",
+      "documentation": "docs/public/skills/xianxia-visual-director.md",
+      "dependencies": [
+        "技能宿主"
+      ],
+      "hold": "随附说明未给出开源许可，暂缓打包。",
+      "notice": "",
+      "status": "blocked",
+      "licenseStatus": "pending",
+      "publish": false
+    }
+  ],
+  "bundles": [
+    {
+      "id": "skill-pilots",
+      "version": "0.1.0",
+      "revision": 1,
+      "members": [
+        "chinese-lettering",
+        "image-prompt-reverse"
+      ],
+      "publish": false
+    }
+  ]
+}
