@@ -1,4 +1,4 @@
-# 本地候选包构建工具 · 1.2.0
+# 本地候选包构建工具 · 1.3.0
 
 [下载与试用](../DOWNLOAD.md) · [组件清单](packages.json) · [测试](tests/test_build.py)
 
@@ -32,7 +32,7 @@ python -IB docs/public/distribution/verify.py chinese-lettering
 
 `schemaVersion` 表示清单版本，`packageFormat` 表示包内记录格式，`profile` 选择本仓已有规则。[普通技能](profiles/standard_skill.py)、[Blender](profiles/professional_skill.py) 和[工作流](profiles/workflow_skill.py) 分别限定文件范围。Blender 必须保留许可和 13 份参考资料。独立工作流技能只允许指定的校验脚本，以带 BOM 的 UTF-8 和 CRLF 打包。
 
-工具仍可读取第一版清单。第二版将 `sourceCommit` 固定到每个组件和合集，顶层值供兼容旧清单使用。发布状态保持关闭。格式 1 复用原来的摘要规则，`PACKAGE.json` 中的 `builderVersion` 保留 1.0.0，以便重建旧包。运行中的工具版本见 `list`。格式 2 的 `builderVersion` 标记产物使用的规则。早期格式 2 条目沿用 1.1.0，新条目明确填写 `buildRules` 为 1.2.0。仅升级工具不会改变旧版 ZIP。合集另列各成员的来源提交。
+工具仍可读取第一版清单。第二版将 `sourceCommit` 固定到每个组件和合集，顶层值供兼容旧清单使用。发布状态保持关闭。格式 1 复用原来的摘要规则，`PACKAGE.json` 中的 `builderVersion` 保留 1.0.0，以便重建旧包。运行中的工具版本见 `list`。格式 2 的 `builderVersion` 标记产物使用的规则。早期格式 2 条目沿用 1.1.0，插件和 Photoshop 专项条目保留 `buildRules` 1.2.0。仅升级工具不会改变旧版 ZIP。合集另列各成员的来源提交。
 
 使用 1.2.0 规则时同时登记 `sourceVersion`、`riskLevel`、`sideEffects`、`sharedDependencies` 和 `conflicts`。这类候选只开放单项构建。`verification` 中的结构、模拟、宿主和人工验收分别留待记录，测试通过不会改写清单或授权发布。
 
@@ -49,6 +49,31 @@ python -IB docs/public/distribution/verify.py chinese-lettering
 只允许已登记的 `.codex-plugin/plugin.json`。Markdown 中跨目录的相对引用只能留在当前插件内。视觉资料中指定位置的两条外部阅读链接按完整地址核对，不联网。参阅[结构及移除测试](tests/test_plugins.py)和[路径测试](tests/test_plugin_paths.py)。
 
 模板中仅在解压后存在的链接，以行内代码展示完整 Markdown 链接语法。构建时去掉这一对反引号，按 LF 计算生成内容的 SHA-256，并在归档前检查链接目标。普通文件名和命令仍保留为行内代码。
+
+## 本地验收与目录
+
+在仓库根目录执行。仅在可信源码副本中运行。[验收模块](acceptance.py)只管理本地状态，不能安装或发布组件。
+
+```sh
+python -IB docs/public/distribution/build.py preflight video-depth-pose
+python -IB docs/public/distribution/build.py status video-depth-pose
+python -IB docs/public/distribution/build.py audit video-depth-pose
+python -IB docs/public/distribution/build.py audit --record
+python -IB docs/public/distribution/build.py catalog
+```
+
+- `preflight` 列出条件。视频组件另可同时指定 `--depth-model` 和 `--pose-model`，需要原音时加 `--keep-audio`。只读取指定配置、权重文件信息及解释器的包元数据。没有路径时不探测模型。
+- `status` 和 `audit` 不带 ID 检查全仓。按锁定输入重建预期 ZIP、摘要和报告，逐字节核对三件产物。未构建、缺件、损坏及来源异常分别显示。全仓审计有缺项会返回非零。受限项独立显示，不能作为有效候选。源码检查请用 `check`，它无需预先生成 ZIP。
+- 只有显式 `audit --record` 会追加已完成的结构检查记录，其他通过情况需有对应证据。受限组件仅在有专门审计规则时可登记。记录不会改动包内 `verification` 或构建报告。
+- `record <ID> <阶段> <结果> --evidence <编号>` 用于人工登记已有证据。阶段可选 `simulation`、`host`、`manualReview`、`licenseReview`，结果为 `passed`、`failed` 或 `pending`。编号使用小写字母开头、2 至 48 位的小写字母、数字和连字符。证据正文另存，避免记录客户信息和本机路径。
+- 记录追加到 `work/distribution/validations/`，按组件、版本、修订、来源提交、配方摘要及 ZIP 摘要精确匹配。没有 ZIP 的专项审计按来源和配方匹配。每阶段显示最近结论，原记录保留。修改记录会导致核对失败。它们是本地自述，不提供签名或发布授权。
+- `catalog` 生成 `work/distribution/catalog/index.json` 和 `INDEX.md`。历史修订单列，不会替换当前项。再次生成前核对已有目录内容，有人工改动时停止。目录是快照，新增记录后重新生成。
+
+[兼容基线](tests/baseline-c3.json)固定 1.2.0 时代的版本、来源、路径、文件数量及三件产物摘要。详见[回归测试](tests/test_baseline.py)和[验收测试](tests/test_acceptance.py)。
+
+## 视频技能
+
+[适配规则](profiles/video_tool.py)只在构建时从审核过的提交抽取转换核心，匹配原文摘要和代码段后组装两个受保护的命令行入口、技能说明和依赖文件。源文件漂移时停下复核。构建规则 1.3.0 为此项登记运行条件、外部资源、环境检查、离线策略、空目录输出和验收范围。只单独构建。权重、素材与运行缓存均不进包。详见[试样与使用条件](../skills/video-depth-pose.md)。
 
 ## 登记与升级
 

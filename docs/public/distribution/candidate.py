@@ -11,11 +11,13 @@ import zipfile
 
 import profiles
 
-VERSION = "1.2.0"
+VERSION = "1.3.0"
 # The CLI version must never change an existing archive or its recipe digest.
 FORMAT2_DEFAULT = "1.1.0"
 RISK_FIELDS = ("sideEffects", "sharedDependencies", "conflicts")
-REVIEW_FIELDS = {"buildRules", "riskLevel", "sourceVersion", *RISK_FIELDS}
+RUNTIME_FIELDS = ("runtimeRequirements", "externalResources", "environmentChecks",
+                  "networkPolicy", "outputPolicy", "validationPolicy", "distributionMode")
+REVIEW_FIELDS = {*RUNTIME_FIELDS, "buildRules", "riskLevel", "sourceVersion", *RISK_FIELDS}
 # Legacy archives use their original metadata and recipe projection, byte for byte.
 FORMAT1_BUILDER = "1.0.0"
 DECLARATIONS = ("runtime", "requiredDependencies", "optionalDependencies",
@@ -130,7 +132,18 @@ def validate_declaration(item, bundle):
             "缺少运行条件或依赖不一致")
     checks = {"host": "pending", "review": "pending"}
     if REVIEW_FIELDS.intersection(item):
-        require(item["packageFormat"] == 2 and item["buildRules"] == "1.2.0"
+        if item.get("buildRules") == "1.3.0":
+            require(SKILLS and item["id"] == "video-depth-pose" and item["profile"] == "video-tool",
+                    "此规则只开放独立视频工具")
+            for key in RUNTIME_FIELDS[:3]:
+                require(isinstance(item[key], list) and item[key]
+                        and all(isinstance(x, str) and x.strip() for x in item[key]), "外部依赖缺失")
+            require(item["networkPolicy"] == "offline" and item["outputPolicy"] == "new-only"
+                    and item["validationPolicy"] == "local-models" and item["distributionMode"] == "preview",
+                    "运行策略不符")
+        else:
+            require(not set(RUNTIME_FIELDS).intersection(item), "旧配方不能混入新规则")
+        require(item["packageFormat"] == 2 and item["buildRules"] in ("1.2.0", "1.3.0")
                 and item["sourceVersion"] == item["version"], "构建规则或源版本不匹配")
         require(item["riskLevel"] in ("medium", "high", "critical"), "风险等级无效")
         for field in RISK_FIELDS:
@@ -145,10 +158,12 @@ def validate_declaration(item, bundle):
 
 def template(name, digest):
     safe_name(name)
-    data = local(HERE / "templates" / name).read_bytes().replace(b"\r\n", b"\n")
+    base = HERE if name.startswith("adapters/video_depth_pose/") else HERE / "templates"
+    data = local(base / name).read_bytes().replace(b"\r\n", b"\n")
     # ZIP-only links are shown as literal Markdown in the source tree.
     # Hash the rendered bytes, then check their targets in the finished archive.
-    data = re.sub(rb"`(\[[^\]\n`]+\]\([^()\n`]+\))`", rb"\1", data)
+    if name.endswith(".md"):
+        data = re.sub(rb"`(\[[^\]\n`]+\]\([^()\n`]+\))`", rb"\1", data)
     require(sha(data) == digest, "说明模板发生变化，请核对修订号 " + name)
     text_ok(data)
     return data
@@ -183,7 +198,7 @@ def load():
         require(isinstance(members, list) and len(set(members)) == len(members) >= 2
                 and all(entries[k].get("status") == "preview" for k in members), "合集成员无效")
         require(not any("buildRules" in entries[k] for k in members),
-                "插件和 Photoshop 候选仅开放单独构建")
+                "本组件仅开放单独构建")
         if bundle.get("packageFormat", 1) == 1:
             require(all(entries[k].get("packageFormat", 1) == 1 for k in members),
                     "新格式组件请使用格式 2 合集")
@@ -226,7 +241,7 @@ def inputs(commit, item):
             require(path.is_file() and path.stat().st_size <= LIMIT, "源码包缺少文件或文件过大")
             data = path.read_bytes()
             # .gitattributes may have checked out PowerShell with CRLF.
-            results[name] = data.replace(b"\r\n", b"\n") if name.endswith(".ps1") else data
+            results[name] = data.replace(b"\r\n", b"\n") if name.endswith((".ps1", ".py")) else data
     for name, value in results.items():
         require(sha(value) == expected[name], "来源文件校验失败 " + name)
         text_ok(value)
@@ -264,7 +279,8 @@ def component(commit, item):
     source = inputs(commit, item)
     path = item["entry"]
     # Plugins carry a dedicated install guide and follow the Windows script policy.
-    guide = "" if item["type"] == "plugin" else offline(source.pop(item["documentation"]))
+    dedicated = item["type"] == "plugin" or item.get("profile") == "video-tool"
+    guide = "" if dedicated else offline(source.pop(item["documentation"]))
     entry, files, start = profiles.assemble(item, source, require, text_ok, offline, template)
     files["CHANGELOG.md"] = (
         f"# {item['name']} · v{item['version']} r{item['revision']}\n\n"

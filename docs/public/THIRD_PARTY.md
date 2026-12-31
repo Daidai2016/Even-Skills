@@ -9,7 +9,7 @@
 | Blender 产品摄影与包装 | [MIT 许可原文](../../AI_Skills/even-blender/LICENSE.txt)，署名 blender-skills contributors | 保留原版权与许可文本，工程模型、字体及贴图另查 |
 | 照片故事化转绘 | [技法来源与 MIT 声明](../../AI_Skills/Graphic_Design/references/routes/photo-story/NOTICE.txt)，列出 iotate/photo-story 的具体修订及参考文件 | 随相关技法资料保留声明，分别确认照片和其他插件文件的许可 |
 | 东方仙侠视觉导演 | [随附说明](../../AI_Skills/xianxia-visual-director-main/README.md)指向 liyue-aigc/xianxia-visual-director，注明暂未附带开源许可证 | 暂列来源展示，授权范围确认前不纳入独立发行包 |
-| 深度图与骨架转换 | [Python 依赖清单](../../AI_Skills/video-depth-pose/scripts/requirements.txt)，另需深度与姿态模型 | 脚本、依赖、权重和输入视频分别核对，仓库不附权重 |
+| 深度图与骨架转换 | [Python 依赖清单](../../AI_Skills/video-depth-pose/scripts/requirements.txt)，另需深度与姿态模型 | 脚本、依赖、权重和输入视频分别核对，候选包仅包含适配后的程序与说明，不附权重、外部程序和视频。预检不会判断模型的可信性或授权 |
 | 中文艺术字、图片提示词反推、创意实验评审 | 对应源码目录内未见单独许可文件 | 核对作者、参考来源及授权，界面名称不代表权属 |
 
 ## 插件试用边界

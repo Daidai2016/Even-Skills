@@ -2,7 +2,7 @@
 
 [首页](../../README.md) · [全部技能](CATALOG.md) · [安装说明](INSTALL.md) · [构建与校验](distribution/README.md)
 
-目前提供源码与本地候选构建。没有发布预构建 ZIP。四个独立技能候选均为 v0.1.0 r1，尚待授权核对及独立宿主验收。
+目前提供源码与本地候选构建。没有发布预构建 ZIP。五个独立技能候选均为 v0.1.0 r1，尚待授权核对及独立宿主验收。
 
 | 任务 | 源码 | 本地构建 ID | 所需条件 |
 | --- | --- | --- | --- |
@@ -41,9 +41,19 @@ python -IB docs/public/distribution/verify.py codex-design-workflows
 
 解压后先读 `INSTALL.md`。只在独立环境加载内层插件目录，保留隐藏清单。不要按单个技能的复制流程安装插件。工作流插件与独立评审技能请二选一。
 
+## 视频转换独立候选
+
+```sh
+python -IB docs/public/distribution/build.py build video-depth-pose
+python -IB docs/public/distribution/verify.py video-depth-pose
+```
+
+解压后先读 INSTALL.md 和 MODELS.md。[独立试用](skills/video-depth-pose.md)支持命令行和手动调用。自备 Python 环境和本地模型。使用新目录，对应的报告不包含原始路径。试验前确认视频和模型的使用权限。
+
+运行 `python -IB docs/public/distribution/build.py catalog` 可刷新本地候选目录。详见[验收记录与版本](distribution/README.md)。
+
 ## 暂缓打包
 
-- [视频转换](skills/video-depth-pose.md)仍需验证外部执行环境、模型或接口。
 - [照片转绘](skills/photo-story.md)随视觉插件提供，暂不拆分为普通技能。
 - [东方仙侠视觉导演](skills/xianxia-visual-director.md)待确认来源授权。
 

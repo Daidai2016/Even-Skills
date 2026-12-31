@@ -1,0 +1,86 @@
+{
+  "chinese-lettering": {
+    "source": "b70bb54c281afb86903c75eda92da0bebac83d7e",
+    "version": "0.1.0",
+    "revision": 1,
+    "count": 7,
+    "paths": "dd1720853d4dd56af469f1e0189b1bf9adc5ddacaa8db6c8fd3442d3a77a8cc3",
+    "artifacts": {
+      "Even-Skills-chinese-lettering-v0.1.0-r1-preview.zip": "9a040a9432dded99cd8dc67f66f7f4c652590306db52727942d959d22837531b",
+      "Even-Skills-chinese-lettering-v0.1.0-r1-preview.sha256": "3a8afc1bbc25f07fc4835123db8a9b75be86078f20521a9769ea8b7faede3bc9",
+      "Even-Skills-chinese-lettering-v0.1.0-r1-preview.json": "6cf65d62387bb43df802f567181edcf9da2fdb76da7cdacb64724773f71e77f3"
+    }
+  },
+  "image-prompt-reverse": {
+    "source": "b70bb54c281afb86903c75eda92da0bebac83d7e",
+    "version": "0.1.0",
+    "revision": 1,
+    "count": 18,
+    "paths": "33cca779ca90a8b617ce63ff808b8f204b2e1273b26eabadd157723f4dce6d7a",
+    "artifacts": {
+      "Even-Skills-image-prompt-reverse-v0.1.0-r1-preview.zip": "e48b7a1fc816efd9cd17ee2ad9bdee894f6d03288bb873f1266ffd6f25fe641f",
+      "Even-Skills-image-prompt-reverse-v0.1.0-r1-preview.sha256": "b0c6fac6802c9ca9ddd0e7ba371ec3b420a57ac245e316ae9b5f31ff5feb6a4c",
+      "Even-Skills-image-prompt-reverse-v0.1.0-r1-preview.json": "cb5e85e95555ee610ed764509aed291078eb39141fa812b1659bbda45b4f7afd"
+    }
+  },
+  "even-blender": {
+    "source": "5a7e9eacad6acbdb3843844823ae18e6e78ba970",
+    "version": "0.1.0",
+    "revision": 1,
+    "count": 23,
+    "paths": "854a4bda9a194effaad7a701da7390e03b428e9b72c9ba2ec49a605315093c7d",
+    "artifacts": {
+      "Even-Skills-even-blender-v0.1.0-r1-preview.zip": "71d7fe152a175528057dd258b7b3c30dfff90d82260768f0b0f5ce5f09f7d716",
+      "Even-Skills-even-blender-v0.1.0-r1-preview.sha256": "edc5adf1d163641f5198903ca6c3a0b9aad3817268fc527db230ec51eab429b0",
+      "Even-Skills-even-blender-v0.1.0-r1-preview.json": "6387edc543294a9338ac31f6c15f6bdc8edbe875d1808aa814d9b577955cdea9"
+    }
+  },
+  "promote-creative-workflow": {
+    "source": "5a7e9eacad6acbdb3843844823ae18e6e78ba970",
+    "version": "0.1.0",
+    "revision": 1,
+    "count": 16,
+    "paths": "2c455240c844baad38d3c8b92de1ba3e5b4b48769373ff81dc2301f359d128d9",
+    "artifacts": {
+      "Even-Skills-promote-creative-workflow-v0.1.0-r1-preview.zip": "0c474ee61c2f56bda2b415f45d4fada782c70425aa895ec85b33cb17b6ff0e91",
+      "Even-Skills-promote-creative-workflow-v0.1.0-r1-preview.sha256": "3ad22fcaf603c992e4f5bf047c762777b7c694226bd2d856a7dd94bd02f6cddc",
+      "Even-Skills-promote-creative-workflow-v0.1.0-r1-preview.json": "20767b5ece99ee8eb3f07d71ad8da79c14a92e23e146558fe7359c7f958fc96a"
+    }
+  },
+  "codex-design-visuals": {
+    "source": "083e532225e308493756f450edd740663bbf1f7f",
+    "version": "0.10.0",
+    "revision": 1,
+    "count": 44,
+    "paths": "49f178f1b3183cffc7ae561994bd8457a7fc11005768b584af692bb8612dacb1",
+    "artifacts": {
+      "Even-Skills-codex-design-visuals-v0.10.0-r1-preview.zip": "8c941c95c69333aa8f43dc2082a90062c90f99ca09fa2da2e617a19c8125a03f",
+      "Even-Skills-codex-design-visuals-v0.10.0-r1-preview.sha256": "092311b265a87f7364b7a1cee732e2de2f8561af7db25281c9a9dd86e37b0941",
+      "Even-Skills-codex-design-visuals-v0.10.0-r1-preview.json": "5d9d50d743c431a439d31d0b2dcb04b535129507a692a530be0d8e786f34cf2c"
+    }
+  },
+  "codex-design-workflows": {
+    "source": "083e532225e308493756f450edd740663bbf1f7f",
+    "version": "0.1.5",
+    "revision": 2,
+    "count": 15,
+    "paths": "8439ed592e5dcba90d575c3433513bc81c940c167e92ddd328a81ce4f1199f74",
+    "artifacts": {
+      "Even-Skills-codex-design-workflows-v0.1.5-r2-preview.zip": "803b3f6ee9904704b3a40ba4321d495993d0795e8bc28f363e7c59a127487f78",
+      "Even-Skills-codex-design-workflows-v0.1.5-r2-preview.sha256": "aab326ed6f03de432d401e7d7cbf575acfd44c11cc6bfc11270d1e1b73e3acfd",
+      "Even-Skills-codex-design-workflows-v0.1.5-r2-preview.json": "8eb5504d9a3ce2c92b22274e99f8283914811a8ab36a16a2adc26ba10748502a"
+    }
+  },
+  "skill-pilots": {
+    "source": "b70bb54c281afb86903c75eda92da0bebac83d7e",
+    "version": "0.1.0",
+    "revision": 1,
+    "count": 26,
+    "paths": "65eafe392bdb1a29b7bad4870df9a2b6e7f95d66aee228802132b3eaf2e1b30f",
+    "artifacts": {
+      "Even-Skills-skill-pilots-v0.1.0-r1-preview.zip": "609eba929bc3239f413e6b2545e9d093936044c48f8de5f24e2d33f92f9eeae8",
+      "Even-Skills-skill-pilots-v0.1.0-r1-preview.sha256": "794df5e96eec3a0efc4f73e1bbae39eea71da5da15f27943a79645f9fe732a97",
+      "Even-Skills-skill-pilots-v0.1.0-r1-preview.json": "6cb62a6005c8dc0c67dae238f73cdc681181fb345aa74167cf96a4031fce4db0"
+    }
+  }
+}

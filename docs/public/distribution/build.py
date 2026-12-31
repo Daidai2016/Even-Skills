@@ -8,6 +8,7 @@ import zipfile
 sys.dont_write_bytecode = True
 sys.path.insert(0, str(Path(__file__).resolve().parent))
 import candidate as kit
+import acceptance
 
 
 def show(entries):
@@ -31,11 +32,14 @@ def parser():
         sub.add_argument("id", help="组件或合集 ID")
         if action == "verify":
             sub.add_argument("path", type=Path, nargs="?", help="可选的 ZIP 文件路径")
+    acceptance.register(commands)
     return cli
 
 
 def execute(args, commit, entries):
     action = args.action
+    if action in {"preflight", "status", "audit", "record", "catalog"}:
+        return acceptance.execute(args, commit, entries)
     if action == "list":
         show(entries)
         return
@@ -73,12 +77,15 @@ def main(argv):
         execute(cli.parse_args(argv), commit, entries)
         return
     show(entries)
-    print("\n1 检查全部候选   2 构建单项   3 构建合集   4 验证 ZIP   5 查看报告   6 输出位置   0 退出")
+    print("\n1 检查全部候选   2 构建单项   3 构建合集   4 验证 ZIP   5 查看报告   6 输出位置\n7 查看验收状态   8 完整审计   9 生成本地目录   0 退出")
     choice = input("输入序号，回车退出 > ").strip()
     if choice in ("", "0"):
         return
     if choice == "6":
         print(kit.local(kit.OUT))
+        return
+    if choice in ("7", "8", "9"):
+        execute(cli.parse_args([{"7": "status", "8": "audit", "9": "catalog"}[choice]]), commit, entries)
         return
     options = {"1": "check", "2": "build", "3": "bundle", "4": "verify", "5": "report"}
     kit.require(choice in options, "序号无效")
