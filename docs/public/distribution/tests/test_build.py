@@ -36,7 +36,7 @@ class Packages(unittest.TestCase):
             meta = json.loads(files["PACKAGE.json"])
             self.assertFalse(meta["publish"])
             self.assertIn(meta["entry"], files)
-            self.assertEqual(meta["sourceCommit"], self.commit)
+            self.assertEqual(meta["sourceCommit"], self.entries[key].get("sourceCommit", self.commit))
             self.assertEqual({line.split("  ", 1)[1]: line[:64] for line in
                               files["checksums.sha256"].decode().splitlines()},
                              {name: kit.sha(value) for name, value in files.items()

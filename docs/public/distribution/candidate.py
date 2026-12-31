@@ -9,7 +9,14 @@ import subprocess
 import tempfile
 import zipfile
 
-VERSION = "1.0.0"
+import profiles
+
+VERSION = "1.1.0"
+# Legacy archives use their original metadata and recipe projection, byte for byte.
+FORMAT1_BUILDER = "1.0.0"
+DECLARATIONS = ("runtime", "requiredDependencies", "optionalDependencies",
+                "permissions", "licenseFiles", "verification")
+V2_FIELDS = {"profile", "sourceCommit", "packageFormat", *DECLARATIONS}
 HERE = Path(__file__).resolve().parent
 ROOT = HERE.parents[2]
 SKILLS = HERE.parent.name == "public"
@@ -93,21 +100,34 @@ def validate_item(item):
     for name, digest in files.items():
         safe_name(name)
         require(re.fullmatch("[a-f0-9]{64}", digest), "缺少文件摘要")
-    entry, doc = item["entry"], item["documentation"]
-    if SKILLS:
-        prefix = f"AI_Skills/{key}/"
-        required = {prefix + "SKILL.md", prefix + "agents/openai.yaml", doc}
-        require(kind == "skill" and entry == prefix + "SKILL.md"
-                and doc == f"docs/public/skills/{key}.md", "只支持独立技能")
-        require(required <= files.keys() and all(
-            re.fullmatch(prefix + r"references/[a-z0-9_-]+\.md", name)
-            for name in files.keys() - required), "技能文件不在允许范围")
-    else:
-        stem = key.replace("-", "_")
-        expected = f"scripts/illustrator/jsx/{stem}_v{item['version']}.jsx"
-        require(entry == expected and doc == f"scripts/illustrator/docs/{key}.md"
-                and item["example"] == f"scripts/illustrator/examples/{key}/README.md"
-                and set(files) == {entry, doc, item["example"]}, "只支持登记的 Illustrator 单文件脚本")
+    profiles.validate(item, require)
+
+
+def validate_declaration(item, bundle):
+    require(re.fullmatch("[0-9a-f]{40}", item["sourceCommit"]), "需要组件来源提交")
+    require(type(item["packageFormat"]) is int and item["packageFormat"] in (1, 2),
+            "包格式不支持")
+    if bundle:
+        require(item["profile"] == "collection", "合集规则无效")
+        return
+    require(re.fullmatch(ID, item["profile"]), "规则名称无效")
+    for field in DECLARATIONS[:-1]:
+        values = item[field]
+        require(isinstance(values, list) and all(isinstance(x, str) and x.strip() for x in values),
+                "依赖或权限字段不完整")
+    require(item["runtime"] and item["permissions"] and item["requiredDependencies"] == item["dependencies"],
+            "缺少运行条件或依赖不一致")
+    require(item["verification"] == {"host": "pending", "review": "pending"}, "验收状态需单独确认")
+    for name in item["licenseFiles"]:
+        safe_name(name)
+
+
+def template(name, digest):
+    safe_name(name)
+    data = local(HERE / "templates" / name).read_bytes().replace(b"\r\n", b"\n")
+    require(sha(data) == digest, "说明模板发生变化，请核对修订号 " + name)
+    text_ok(data)
+    return data
 
 
 def load():
@@ -115,7 +135,8 @@ def load():
     config = json.loads(text_ok(data), object_pairs_hook=unique)
     require(isinstance(config, dict) and isinstance(config["packages"], list) and config["packages"]
             and isinstance(config["bundles"], list), "清单结构无效")
-    require(config["schemaVersion"] == 1 and config["repository"] == REPOSITORY
+    schema = config["schemaVersion"]
+    require(type(schema) is int and schema in (1, 2) and config["repository"] == REPOSITORY
             and re.fullmatch("[0-9a-f]{40}", config["sourceCommit"]), "来源或清单版本无效")
     entries = {}
     for item in config["packages"] + config["bundles"]:
@@ -123,15 +144,23 @@ def load():
         key = item["id"]
         require(re.fullmatch(ID, key) and key not in entries and item["publish"] is False,
                 "组件名无效、重复或开启了发布")
+        if schema == 2:
+            validate_declaration(item, "members" in item)
+        else:
+            require(not V2_FIELDS.intersection(item) and "templates" not in item, "旧版清单含新格式字段")
         entries[key] = item
     for item in config["packages"]:
         require("members" not in item, "单项不允许添加合集成员")
         validate_item(item)
     for bundle in config["bundles"]:
+        require("status" not in bundle and "inputs" not in bundle, "合集不能声明独立来源文件")
         validate_version(bundle)
         members = bundle["members"]
         require(isinstance(members, list) and len(set(members)) == len(members) >= 2
                 and all(entries[k].get("status") == "preview" for k in members), "合集成员无效")
+        if bundle.get("packageFormat", 1) == 1:
+            require(all(entries[k].get("packageFormat", 1) == 1 for k in members),
+                    "新格式组件请使用格式 2 合集")
     return config["sourceCommit"], entries
 
 
@@ -147,6 +176,7 @@ def git(*args, data=None):
 
 def inputs(commit, item):
     """Git reads committed bytes only. An exported tree must match all reviewed hashes."""
+    commit = item.get("sourceCommit", commit)
     expected = item["inputs"]
     results = {}
     if (ROOT / ".git").exists():
@@ -168,7 +198,9 @@ def inputs(commit, item):
         for name in expected:
             path = local(ROOT / name)
             require(path.is_file() and path.stat().st_size <= LIMIT, "源码包缺少文件或文件过大")
-            results[name] = path.read_bytes()
+            data = path.read_bytes()
+            # .gitattributes may have checked out PowerShell with CRLF.
+            results[name] = data.replace(b"\r\n", b"\n") if name.endswith(".ps1") else data
     for name, value in results.items():
         require(sha(value) == expected[name], "来源文件校验失败 " + name)
         text_ok(value)
@@ -186,33 +218,27 @@ def offline(data):
 
 
 def metadata(commit, item, entry):
-    return dict(id=item["id"], type=item.get("type", "bundle"), version=item["version"],
-                revision=item["revision"], sourceRepository=REPOSITORY, sourceCommit=commit,
-                builderVersion=VERSION, recipeSHA256=sha(encode(item)), entry=entry,
-                status="preview", licenseStatus="pending", publish=False)
+    legacy = item.get("packageFormat", 1) == 1
+    recipe = {k: v for k, v in item.items() if k not in V2_FIELDS} if legacy else item
+    result = dict(id=item["id"], type=item.get("type", "bundle"), version=item["version"],
+                  revision=item["revision"], sourceRepository=REPOSITORY,
+                  sourceCommit=item.get("sourceCommit", commit),
+                  builderVersion=FORMAT1_BUILDER if legacy else VERSION,
+                  recipeSHA256=sha(encode(recipe)), entry=entry,
+                  status="preview", licenseStatus="pending", publish=False)
+    if not legacy:
+        result.update({k: item[k] for k in V2_FIELDS if k in item})
+        if "templates" in item:
+            result["templates"] = item["templates"]
+    return result
 
 
 def component(commit, item):
     require(item.get("status") == "preview", item.get("hold") or "暂不支持构建")
     source = inputs(commit, item)
-    key, path = item["id"], item["entry"]
+    path = item["entry"]
     guide = offline(source.pop(item["documentation"]))
-    if SKILLS:
-        entry = f"{key}/SKILL.md"
-        files = {name.removeprefix("AI_Skills/"): data for name, data in source.items()}
-        require(re.search(r"(?m)^name:\s*" + key + r"\s*$", text_ok(files[entry])), "技能 ID 不符")
-        require("allow_implicit_invocation: false" in text_ok(files[f"{key}/agents/openai.yaml"]),
-                "需保留显式调用策略")
-        start = (f"将 `{key}/` 整个目录复制到测试项目支持的技能搜索路径，例如 `.agents/skills/`。"
-                 f"已有同名目录时请停止并另选新项目。刷新会话，核对来源后手动输入 `$"+key+"` 和下方示例。"
-                 "结束试用时只移出本次复制的目录。")
-    else:
-        entry = PurePosixPath(path).name
-        require(source[path].decode("utf-8-sig").startswith("#target illustrator")
-                and not re.search(rb"#include|evalFile\s*\(", source[path]), "脚本宿主或依赖发生变化")
-        files = {entry: source[path], "EXAMPLE.md": offline(source[item["example"]]).encode()}
-        start = ("请先用副本打开测试文件，在 Illustrator 中通过「文件 → 脚本 → 其他脚本」"
-                 f"选择 `{entry}`。先做 [示例](EXAMPLE.md)，检查目标及未选范围，再决定是否另存。")
+    entry, files, start = profiles.assemble(item, source, require, text_ok, offline, template)
     files["CHANGELOG.md"] = (
         f"# {item['name']} · v{item['version']} r{item['revision']}\n\n"
         + item["changes"] + "\n").encode()
@@ -220,7 +246,7 @@ def component(commit, item):
     meta.update(name=item["name"], dependencies=item["dependencies"], inputs=item["inputs"])
     files["PACKAGE.json"] = encode(meta)
     files["THIRD_PARTY.md"] = ("# 来源及使用范围\n\n" + item["notice"] +
-                               f"\n\n源码来自 {REPOSITORY} 的 `{commit}`，原始入口为 `{path}`。\n").encode()
+                               f"\n\n源码来自 {REPOSITORY} 的 `{meta['sourceCommit']}`，原始入口为 `{path}`。\n").encode()
     files["README.md"] = (
         f"# {item['name']} · v{item['version']} r{item['revision']}\n\n"
         "**本地候选，尚未完成独立宿主验收和对外授权核对。请勿转发。**\n\n"
@@ -243,7 +269,10 @@ def assemble(commit, entries, key):
             files[f"{member}/{name}"] = data
         index.append(f"- [{part['name']} v{part['version']}]({member}/README.md)")
     files["README.md"] = ("\n".join(index) + "\n").encode()
-    files["PACKAGE.json"] = encode(dict(metadata(commit, item, "README.md"), members=item["members"]))
+    meta = dict(metadata(commit, item, "README.md"), members=item["members"])
+    if item.get("packageFormat") == 2:
+        meta["memberCommits"] = {key: entries[key]["sourceCommit"] for key in item["members"]}
+    files["PACKAGE.json"] = encode(meta)
     return files
 
 

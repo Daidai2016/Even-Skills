@@ -1,4 +1,4 @@
-# 本地候选包构建工具 · 1.0.0
+# 本地候选包构建工具 · 1.1.0
 
 [下载与试用](../DOWNLOAD.md) · [组件清单](packages.json) · [测试](tests/test_build.py)
 
@@ -28,16 +28,28 @@ python -IB docs/public/distribution/verify.py chinese-lettering
 
 验证需要可信的本仓工具和清单。程序按来源重新组装期望 ZIP，先对比完整字节，再按允许的相对路径解压到临时目录复核。包内 `checksums.sha256` 列出其他文件的摘要，包外校验值覆盖整个 ZIP。校验值不能代替作者签名或授权。
 
+## 版本与兼容
+
+`schemaVersion` 表示清单版本，`packageFormat` 表示包内记录格式，`profile` 选择本仓已有规则。[普通技能](profiles/standard_skill.py)、[Blender](profiles/professional_skill.py) 和[工作流](profiles/workflow_skill.py) 分别限定文件范围。Blender 必须保留许可和 13 份参考资料。工作流只允许指定的校验脚本，以带 BOM 的 UTF-8 和 CRLF 打包。
+
+工具仍可读取第一版清单。第二版将 `sourceCommit` 固定到每个组件和合集，顶层值供兼容旧清单使用。发布状态保持关闭。格式 1 复用原来的摘要规则，`PACKAGE.json` 中的 `builderVersion` 保留 1.0.0，以便重建旧包。运行中的工具版本见 `list`。格式 2 记录本次使用的构建器版本、组件来源、运行依赖、权限、许可及验收状态，合集另列成员各自的来源提交。
+
+## 两个专业技能
+
+- `build even-blender` 生成独立技能、原始许可、拍摄练习和依赖说明。渲染参考里的工作站命令只适用于配套环境。
+- `build promote-creative-workflow` 增加独立的示例项目。示例目录与技能并列，校验操作见包内 `DEPENDENCIES.md`。仅做文字评审无需 Git 或 PowerShell。
+- [专项测试](tests/test_professional.py)在具备 Git for Windows 与 Windows PowerShell 时还会在临时项目实测脚本。测试只运行已复核摘要的脚本，子进程采用 RemoteSigned，不改变系统配置。缺少工具时该测试跳过。组织策略阻止脚本时保留限制，并记录未完成项。
+
 ## 登记与升级
 
-1. 使用稳定的英文 ID。新项目先登记 `blocked`、`hold` 原因和依赖，不配置 `inputs`。所有条目保持 `publish: false`，本工具没有发布或安装命令。
-2. 逐项审核来源、许可、说明、示例与实际依赖。`sourceCommit` 是本仓统一的完整源码提交，当前为 `b70bb54c281afb86903c75eda92da0bebac83d7e`。本地未提交的源码不会进入 Git 构建。缺少该提交时不会联网拉取。
-3. 仅允许独立技能目录中的入口、界面文件及逐个列明的 references 文档，另配该技能的公开说明。共享资源、插件和可执行脚本需要单独设计并测试。逐个将相对路径及源提交中文件原始字节的 SHA-256 写入 `inputs`。禁止通配符、自动递归纳入与私有资源。新文件不会因为放在同一目录就被打包。
-4. 试点填写 `preview`、版本、正整数 `revision`、`notice` 和 `changes`。独立技能候选从 0.1.0 起步。同版本修改说明时递增修订号，修改运行内容时更新组件版本。变更共用提交会改变所有包的出处记录，受影响的单项与合集需要同步复核、升修订号。
-5. 同步维护下载页和目录，运行下方测试。先验证独立副本，再登记真实宿主的版本、输入、预期、实际输出和未完成项。授权核对与正式发行另行处理。
+1. 登记稳定 ID、规则、来源提交及包格式。新项目先设为 `blocked`，用 `hold` 说明原因，不配置 `inputs`。保持 `publish: false`，本工具无发布和安装命令。
+2. 明确 `runtime`、必需与可选依赖、`permissions`、`licenseFiles`。兼容字段 `dependencies` 与 `requiredDependencies` 保持一致。宿主和人工验收未完成时 `verification` 保持待验证。
+3. 逐个审核 `inputs` 中的文件路径与 Git 原始字节的 SHA-256。只有指定提交中的文件可进入 Git 构建。源码压缩包使用相同的摘要核对，不会自动拉取依赖。专业包另按 `templates` 中的摘要检查本地说明和练习模板，模板统一按 LF 计算。
+4. 候选条目填写 `preview`、版本、正整数 `revision`、`notice` 与 `changes`。内容或来源变化时复核该组件与引用它的合集，增修订号或升版本。已经存在的异内容同名包会阻止写入。
+5. 在可信的完整源码副本中运行下方命令。[兼容性测试](tests/test_compatibility.py)使用升级前记录的候选包摘要。新增组件应增加对应的正反例，既有基准不得随意重算。
 
 ```sh
-python -IB docs/public/distribution/tests/test_build.py
+python -X utf8 -IB -m unittest discover -s docs/public/distribution/tests
 ```
 
-如遇摘要不匹配，先比对锁定版本与文件换行。若包名冲突，核对历史文件和修订号。不要通过放宽路径、摘要或发布限制来跳过错误。
+摘要不匹配时先核对源码提交、模板与换行。新格式的包用新版本或修订号保存，勿覆盖历史产物。

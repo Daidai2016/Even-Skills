@@ -1,5 +1,5 @@
 {
-  "schemaVersion": 1,
+  "schemaVersion": 2,
   "repository": "Even-Skills",
   "sourceCommit": "b70bb54c281afb86903c75eda92da0bebac83d7e",
   "packages": [
@@ -24,7 +24,27 @@
         "AI_Skills/chinese-lettering/SKILL.md": "5a435544a3b1a4fa5ad4788c910a5efffc6017f62ef7e4cc08f3af27e6c262e4",
         "AI_Skills/chinese-lettering/agents/openai.yaml": "02fee9d5aa7d410f384ce6275345feb29b8a5f20b7fbd0f84974d23585a11a6f"
       },
-      "changes": "首次组装独立试用目录，附本地使用和核对步骤。技能入口、调用策略与源文件保持一致。"
+      "changes": "首次组装独立试用目录，附本地使用和核对步骤。技能入口、调用策略与源文件保持一致。",
+      "sourceCommit": "b70bb54c281afb86903c75eda92da0bebac83d7e",
+      "packageFormat": 1,
+      "profile": "standard-skill",
+      "runtime": [
+        "支持技能的助手"
+      ],
+      "requiredDependencies": [
+        "支持手动调用的技能宿主"
+      ],
+      "optionalDependencies": [
+        "图像生成工具"
+      ],
+      "permissions": [
+        "读取用户指定材料"
+      ],
+      "licenseFiles": [],
+      "verification": {
+        "host": "pending",
+        "review": "pending"
+      }
     },
     {
       "id": "image-prompt-reverse",
@@ -59,39 +79,148 @@
         "AI_Skills/image-prompt-reverse/references/series-consistency.md": "68e8f38272f944fc000d481127bbd92058afe7247268938fd6ac92ead0248c14",
         "AI_Skills/image-prompt-reverse/references/tool-adaptation.md": "e0660fa88e880f7481ff111cf4956048390e03954a7bb865f13e462dac0aa310"
       },
-      "changes": "首次组装独立试用目录，附本地使用和核对步骤。技能入口、调用策略与源文件保持一致。"
+      "changes": "首次组装独立试用目录，附本地使用和核对步骤。技能入口、调用策略与源文件保持一致。",
+      "sourceCommit": "b70bb54c281afb86903c75eda92da0bebac83d7e",
+      "packageFormat": 1,
+      "profile": "standard-skill",
+      "runtime": [
+        "支持技能的助手"
+      ],
+      "requiredDependencies": [
+        "支持手动调用的技能宿主",
+        "读取参考图片的能力"
+      ],
+      "optionalDependencies": [],
+      "permissions": [
+        "读取用户指定材料"
+      ],
+      "licenseFiles": [],
+      "verification": {
+        "host": "pending",
+        "review": "pending"
+      }
     },
     {
       "id": "even-blender",
       "name": "Blender 产品摄影与包装",
       "type": "skill",
-      "version": null,
+      "version": "0.1.0",
       "entry": "AI_Skills/even-blender/SKILL.md",
       "documentation": "docs/public/skills/even-blender.md",
       "dependencies": [
-        "Blender",
-        "场景执行接口"
+        "支持手动调用的技能宿主"
       ],
-      "hold": "需验证独立工程环境并随包保留 MIT 许可。",
-      "status": "blocked",
+      "hold": "",
+      "status": "preview",
       "licenseStatus": "pending",
-      "publish": false
+      "publish": false,
+      "sourceCommit": "5a7e9eacad6acbdb3843844823ae18e6e78ba970",
+      "packageFormat": 2,
+      "profile": "professional-skill",
+      "revision": 1,
+      "notice": "原始 MIT 许可与 blender-skills contributors 署名保留在技能目录。工程、字体、模型及贴图另行核对，未附专用启动器。",
+      "changes": "首次组装独立专业技能包，保留 13 份专题参考、原始许可和手动调用策略，增加茶罐拍摄练习。",
+      "inputs": {
+        "AI_Skills/even-blender/LICENSE.txt": "d81a1f49d3409f77b2ac262bedd30d23508908fbfa392a32b442908fafff5c70",
+        "AI_Skills/even-blender/SKILL.md": "42afddafa4e186098867b77fa8aba236552430bbf4c2368780f41f99159ce545",
+        "AI_Skills/even-blender/agents/openai.yaml": "21b666eda5175e4fe5c4a68fc2006fadff7551a6285ddf9a02a6b510bc2caae3",
+        "AI_Skills/even-blender/references/camera-cinematography.md": "9cee5ff421ff7014280a18d3430233431b4ee7f826ddc69fb016b6e86c6bc1ea",
+        "AI_Skills/even-blender/references/compositing.md": "415260724fb3f4e692a4c5dfd0754459ea7b3f71f46b6defae5ba652bc5d45ae",
+        "AI_Skills/even-blender/references/geometry-nodes.md": "37524517696a943e5a0c1d2e6bd0d5bdae08b04c124ae7fa11e78ac610ca20ff",
+        "AI_Skills/even-blender/references/hard-surface.md": "0a3507907058965e2e4a0f35abc2a84ba942563a34d7be115e751ad2a5974b83",
+        "AI_Skills/even-blender/references/lighting.md": "0ec5b63cff8043cb264c111d55b561105ad01fec624ac55fe6e9531144ba8d94",
+        "AI_Skills/even-blender/references/lookdev.md": "336b2385ffff27014a88a244f1ef58bcb7c383884254a4fc2b92ab833346e9a1",
+        "AI_Skills/even-blender/references/materials.md": "fe4406f264e61c0234d30c794e7f9b50e0256e2b5bbaf89cab3316e934b5f3b7",
+        "AI_Skills/even-blender/references/procedural-modeling.md": "e2c53b0b2ad14a3f76164a28f84d7f96927fce6468df028c39797c97070e9647",
+        "AI_Skills/even-blender/references/qa-review.md": "8a30f9f0149a8bf2e18fd1d4609fbdc8f0c846db0f83c80e2180e13b18ac3072",
+        "AI_Skills/even-blender/references/reference-match.md": "35cabf032082fa4252ca5e9fdfff1d9ea4b6c5a104e42c915931fa6535e84b5a",
+        "AI_Skills/even-blender/references/rendering.md": "1180ce528c6a61288d5306c8b3d919ba076f48b843164f4f833b34b5b7cd0ee3",
+        "AI_Skills/even-blender/references/scene-assembly.md": "5024247c5961946c680ea03330fab9c9fb57b5d6aa6e99b3b67fee52222e280c",
+        "AI_Skills/even-blender/references/uv-workflow.md": "dcd5588efcce0fba784a1a97fd10016a337181e1fe7841fe0663f35206b27938",
+        "docs/public/skills/even-blender.md": "5757b077b26c37e21ea111ee677c524a76c3b230b4785991f801163ecead16fc"
+      },
+      "templates": {
+        "blender-dependencies.md": "42c78829ac6ecc42a95ffa61016738efa39fc75984452003a6cf205d4594b1ad",
+        "blender-examples.md": "bec0e6571f012beded76e58e2963b93e7d75aec94e4b64d7848ee3eeca4d4bb4"
+      },
+      "runtime": [
+        "支持技能的助手"
+      ],
+      "requiredDependencies": [
+        "支持手动调用的技能宿主"
+      ],
+      "optionalDependencies": [
+        "Blender（实际场景操作）",
+        "场景执行接口",
+        "项目授权素材"
+      ],
+      "permissions": [
+        "读取用户提供的产品资料",
+        "在另获确认的工程副本上操作及另存预览"
+      ],
+      "licenseFiles": [
+        "LICENSE.txt"
+      ],
+      "verification": {
+        "host": "pending",
+        "review": "pending"
+      }
     },
     {
       "id": "promote-creative-workflow",
       "name": "创意实验评审",
       "type": "skill",
-      "version": null,
+      "version": "0.1.0",
       "entry": "AI_Skills/promote-creative-workflow/SKILL.md",
       "documentation": "docs/public/skills/promote-creative-workflow.md",
       "dependencies": [
-        "Git",
-        "PowerShell"
+        "支持手动调用的技能宿主"
       ],
-      "hold": "项目校验依赖规定目录，插件入口另行验证。",
-      "status": "blocked",
+      "hold": "",
+      "status": "preview",
       "licenseStatus": "pending",
-      "publish": false
+      "publish": false,
+      "sourceCommit": "5a7e9eacad6acbdb3843844823ae18e6e78ba970",
+      "packageFormat": 2,
+      "profile": "workflow-skill",
+      "revision": 1,
+      "notice": "技能与校验脚本的对外授权仍待核实。此包只用于本地评审和结构试验，不含正式插件。",
+      "changes": "首次组装独立工作流技能包，附结构校验脚本和三份虚构示例。校验脚本保留 UTF-8 BOM，使用 Windows CRLF 换行。",
+      "inputs": {
+        "AI_Skills/promote-creative-workflow/SKILL.md": "a1fc85af036a49e3ed49880d440d4e6b1f664feb19aef2aeb2129ff483c73d37",
+        "AI_Skills/promote-creative-workflow/agents/openai.yaml": "86dbb8a52c4bef256fafc6c34a6b81d8b50cda962774d7bc1bae9e57795eabae",
+        "AI_Skills/promote-creative-workflow/references/AIGC_CREATIVE_RULES.md": "2375d7aba550ac3bad91a16b62e0cca343b40952b680bb072f613998b5a18053",
+        "AI_Skills/promote-creative-workflow/references/creative_capability_promotion.md": "4b6be950ce86e3016595de2b1754b385255552da7d3c0376b15c51b2808ee926",
+        "AI_Skills/promote-creative-workflow/references/quality-gates.md": "f4fdb3a5232ffb234058f0786cd68e3a8fbc36571f8f243fa4de4129fc7db9ff",
+        "AI_Skills/promote-creative-workflow/scripts/validate-promotion.ps1": "57db60666e03f19b0f104d786d8f285abe252b7ed58aefed9d05631bfef3afa5",
+        "docs/public/skills/promote-creative-workflow.md": "e2f09f940e1eef38d77e399e9c66fe6a0dda54e0e4a196aa26c47a1601332fdd"
+      },
+      "templates": {
+        "workflow-dependencies.md": "004d03a5093004f5e8d36ac48c6de9bc72804ce16c9b8cc210cbd6d86f3e35be",
+        "workflow-examples.md": "c07e154eb3fb4b43a663b3e6f4fd39943b785d78a0be0ae636e18d7a16519884",
+        "experiment.md": "f317cc537fec6ca4279de80ecce92268fbcfba08de621aaa30c587ce66535b6a",
+        "prompt.md": "753e98afc740b7e9c932d18a173e6a99696dc5588fd77051148d9ecbf369554a",
+        "workflow.md": "36278c534afec8eba6d3c9d074d676ef874d7d5a631ec2c23f6b3b7d43382f14"
+      },
+      "runtime": [
+        "支持技能的助手"
+      ],
+      "requiredDependencies": [
+        "支持手动调用的技能宿主"
+      ],
+      "optionalDependencies": [
+        "Git for Windows（提供 git.exe）",
+        "Windows PowerShell（结构校验）"
+      ],
+      "permissions": [
+        "读取实验与候选记录",
+        "可选脚本只读检查指定 Git 项目内文件"
+      ],
+      "licenseFiles": [],
+      "verification": {
+        "host": "pending",
+        "review": "pending"
+      }
     },
     {
       "id": "photo-story",
@@ -108,7 +237,26 @@
       "notice": "",
       "status": "blocked",
       "licenseStatus": "pending",
-      "publish": false
+      "publish": false,
+      "sourceCommit": "5a7e9eacad6acbdb3843844823ae18e6e78ba970",
+      "packageFormat": 2,
+      "profile": "plugin",
+      "runtime": [
+        "支持技能的助手"
+      ],
+      "requiredDependencies": [
+        "完整视觉插件",
+        "图像编辑能力"
+      ],
+      "optionalDependencies": [],
+      "permissions": [
+        "读取用户指定材料"
+      ],
+      "licenseFiles": [],
+      "verification": {
+        "host": "pending",
+        "review": "pending"
+      }
     },
     {
       "id": "video-depth-pose",
@@ -124,7 +272,28 @@
       "hold": "需验证模型路径、依赖和授权。",
       "status": "blocked",
       "licenseStatus": "pending",
-      "publish": false
+      "publish": false,
+      "sourceCommit": "5a7e9eacad6acbdb3843844823ae18e6e78ba970",
+      "packageFormat": 2,
+      "profile": "video-tool",
+      "runtime": [
+        "支持技能的助手"
+      ],
+      "requiredDependencies": [
+        "Python",
+        "深度及姿态模型"
+      ],
+      "optionalDependencies": [
+        "FFmpeg"
+      ],
+      "permissions": [
+        "本地视频处理与文件写入"
+      ],
+      "licenseFiles": [],
+      "verification": {
+        "host": "pending",
+        "review": "pending"
+      }
     },
     {
       "id": "xianxia-visual-director",
@@ -140,7 +309,25 @@
       "notice": "",
       "status": "blocked",
       "licenseStatus": "pending",
-      "publish": false
+      "publish": false,
+      "sourceCommit": "5a7e9eacad6acbdb3843844823ae18e6e78ba970",
+      "packageFormat": 2,
+      "profile": "third-party",
+      "runtime": [
+        "支持技能的助手"
+      ],
+      "requiredDependencies": [
+        "技能宿主"
+      ],
+      "optionalDependencies": [],
+      "permissions": [
+        "读取用户指定材料"
+      ],
+      "licenseFiles": [],
+      "verification": {
+        "host": "pending",
+        "review": "pending"
+      }
     }
   ],
   "bundles": [
@@ -152,7 +339,10 @@
         "chinese-lettering",
         "image-prompt-reverse"
       ],
-      "publish": false
+      "publish": false,
+      "sourceCommit": "b70bb54c281afb86903c75eda92da0bebac83d7e",
+      "profile": "collection",
+      "packageFormat": 1
     }
   ]
 }
