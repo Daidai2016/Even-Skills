@@ -2,7 +2,7 @@
 
 [首页](../../README.md) · [全部技能](CATALOG.md) · [安装说明](INSTALL.md) · [构建与校验](distribution/README.md)
 
-目前提供源码与本地候选构建。没有发布预构建 ZIP。四个本地候选均为 v0.1.0 r1，尚待授权核对及独立宿主验收。
+目前提供源码与本地候选构建。没有发布预构建 ZIP。四个独立技能候选均为 v0.1.0 r1，尚待授权核对及独立宿主验收。
 
 | 任务 | 源码 | 本地构建 ID | 所需条件 |
 | --- | --- | --- | --- |
@@ -26,12 +26,25 @@ python -IB docs/public/distribution/verify.py chinese-lettering
 
 ## 专业技能试用
 
-两个新增候选需单独构建。解压后先看 `DEPENDENCIES.md` 和 `EXAMPLES.md`。Blender 包附原始 MIT 许可及 13 份专题资料，工作站的专用启动器不随包提供。创意实验评审包内的 `example-project/` 用于复测项目结构，复制技能时请将它留在外层。脚本只检查章节和目录，安装或调用技能不会自动运行它。
+两个专业技能需单独构建。解压后先看 `DEPENDENCIES.md` 和 `EXAMPLES.md`。Blender 包附原始 MIT 许可及 13 份专题资料，工作站的专用启动器不随包提供。创意实验评审包内的 `example-project/` 用于复测项目结构，复制技能时请将它留在外层。脚本只检查章节和目录，安装或调用技能不会自动运行它。
+
+## 构建完整插件
+
+[视觉插件](plugins/README.md) 0.10.0 随附照片转绘与全部共享资料。工作流插件 0.1.5 附评审技能与原始校验脚本。视觉插件为 r1，工作流插件为 r2，均为本地候选，待宿主和授权验收。
+
+```sh
+python -IB docs/public/distribution/build.py build codex-design-visuals
+python -IB docs/public/distribution/verify.py codex-design-visuals
+python -IB docs/public/distribution/build.py build codex-design-workflows
+python -IB docs/public/distribution/verify.py codex-design-workflows
+```
+
+解压后先读 `INSTALL.md`。只在独立环境加载内层插件目录，保留隐藏清单。不要按单个技能的复制流程安装插件。工作流插件与独立评审技能请二选一。
 
 ## 暂缓打包
 
 - [视频转换](skills/video-depth-pose.md)仍需验证外部执行环境、模型或接口。
-- [照片转绘](skills/photo-story.md)需完整共享资料，[工作流插件](plugins/README.md)仍需单独验证安装，独立技能包不包含插件。
+- [照片转绘](skills/photo-story.md)随视觉插件提供，暂不拆分为普通技能。
 - [东方仙侠视觉导演](skills/xianxia-visual-director.md)待确认来源授权。
 
 详见[来源与许可](THIRD_PARTY.md)。

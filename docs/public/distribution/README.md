@@ -1,4 +1,4 @@
-# 本地候选包构建工具 · 1.1.0
+# 本地候选包构建工具 · 1.2.0
 
 [下载与试用](../DOWNLOAD.md) · [组件清单](packages.json) · [测试](tests/test_build.py)
 
@@ -30,15 +30,25 @@ python -IB docs/public/distribution/verify.py chinese-lettering
 
 ## 版本与兼容
 
-`schemaVersion` 表示清单版本，`packageFormat` 表示包内记录格式，`profile` 选择本仓已有规则。[普通技能](profiles/standard_skill.py)、[Blender](profiles/professional_skill.py) 和[工作流](profiles/workflow_skill.py) 分别限定文件范围。Blender 必须保留许可和 13 份参考资料。工作流只允许指定的校验脚本，以带 BOM 的 UTF-8 和 CRLF 打包。
+`schemaVersion` 表示清单版本，`packageFormat` 表示包内记录格式，`profile` 选择本仓已有规则。[普通技能](profiles/standard_skill.py)、[Blender](profiles/professional_skill.py) 和[工作流](profiles/workflow_skill.py) 分别限定文件范围。Blender 必须保留许可和 13 份参考资料。独立工作流技能只允许指定的校验脚本，以带 BOM 的 UTF-8 和 CRLF 打包。
 
-工具仍可读取第一版清单。第二版将 `sourceCommit` 固定到每个组件和合集，顶层值供兼容旧清单使用。发布状态保持关闭。格式 1 复用原来的摘要规则，`PACKAGE.json` 中的 `builderVersion` 保留 1.0.0，以便重建旧包。运行中的工具版本见 `list`。格式 2 记录本次使用的构建器版本、组件来源、运行依赖、权限、许可及验收状态，合集另列成员各自的来源提交。
+工具仍可读取第一版清单。第二版将 `sourceCommit` 固定到每个组件和合集，顶层值供兼容旧清单使用。发布状态保持关闭。格式 1 复用原来的摘要规则，`PACKAGE.json` 中的 `builderVersion` 保留 1.0.0，以便重建旧包。运行中的工具版本见 `list`。格式 2 的 `builderVersion` 标记产物使用的规则。早期格式 2 条目沿用 1.1.0，新条目明确填写 `buildRules` 为 1.2.0。仅升级工具不会改变旧版 ZIP。合集另列各成员的来源提交。
+
+使用 1.2.0 规则时同时登记 `sourceVersion`、`riskLevel`、`sideEffects`、`sharedDependencies` 和 `conflicts`。这类候选只开放单项构建。`verification` 中的结构、模拟、宿主和人工验收分别留待记录，测试通过不会改写清单或授权发布。
 
 ## 两个专业技能
 
 - `build even-blender` 生成独立技能、原始许可、拍摄练习和依赖说明。渲染参考里的工作站命令只适用于配套环境。
 - `build promote-creative-workflow` 增加独立的示例项目。示例目录与技能并列，校验操作见包内 `DEPENDENCIES.md`。仅做文字评审无需 Git 或 PowerShell。
 - [专项测试](tests/test_professional.py)在具备 Git for Windows 与 Windows PowerShell 时还会在临时项目实测脚本。测试只运行已复核摘要的脚本，子进程采用 RemoteSigned，不改变系统配置。缺少工具时该测试跳过。组织策略阻止脚本时保留限制，并记录未完成项。
+
+## 两种插件
+
+[插件规则](profiles/plugin.py)只允许[照片转绘](profiles/visual_plugin.py)与[创意评审](profiles/workflow_plugin.py)。每项从锁定的 Git 对象组装清单和完整插件文件。无 Git 时要保留隐藏目录和原始源码。插件内 PowerShell 与独立技能包均按 Windows 规则保留 UTF-8 BOM 并输出 CRLF，清单输入摘要仍按 Git 原始 LF 核对。插件外的安装指南、依赖与练习按 `templates` 的摘要校验，`documentation` 指向生成的 `INSTALL.md`。
+
+只允许已登记的 `.codex-plugin/plugin.json`。Markdown 中跨目录的相对引用只能留在当前插件内。视觉资料中指定位置的两条外部阅读链接按完整地址核对，不联网。参阅[结构及移除测试](tests/test_plugins.py)和[路径测试](tests/test_plugin_paths.py)。
+
+模板中仅在解压后存在的链接，以行内代码展示完整 Markdown 链接语法。构建时去掉这一对反引号，按 LF 计算生成内容的 SHA-256，并在归档前检查链接目标。普通文件名和命令仍保留为行内代码。
 
 ## 登记与升级
 

@@ -11,12 +11,16 @@ import zipfile
 
 import profiles
 
-VERSION = "1.1.0"
+VERSION = "1.2.0"
+# The CLI version must never change an existing archive or its recipe digest.
+FORMAT2_DEFAULT = "1.1.0"
+RISK_FIELDS = ("sideEffects", "sharedDependencies", "conflicts")
+REVIEW_FIELDS = {"buildRules", "riskLevel", "sourceVersion", *RISK_FIELDS}
 # Legacy archives use their original metadata and recipe projection, byte for byte.
 FORMAT1_BUILDER = "1.0.0"
 DECLARATIONS = ("runtime", "requiredDependencies", "optionalDependencies",
                 "permissions", "licenseFiles", "verification")
-V2_FIELDS = {"profile", "sourceCommit", "packageFormat", *DECLARATIONS}
+V2_FIELDS = {*REVIEW_FIELDS, "profile", "sourceCommit", "packageFormat", *DECLARATIONS}
 HERE = Path(__file__).resolve().parent
 ROOT = HERE.parents[2]
 SKILLS = HERE.parent.name == "public"
@@ -82,6 +86,12 @@ def validate_version(item):
     require(type(item["revision"]) is int and item["revision"] > 0, "修订号须为正整数")
 
 
+def package_path(name, source=False):
+    # Hidden manifests are exact, profile-owned exceptions, never general path segments.
+    if not profiles.is_manifest(name, source):
+        safe_name(name)
+
+
 def validate_item(item):
     key = item["id"]
     kind = item["type"]
@@ -89,7 +99,7 @@ def validate_item(item):
     require(item["licenseStatus"] == "pending" and item["name"] and
             isinstance(item["dependencies"], list) and item["dependencies"], "缺少依赖或授权信息")
     for field in ("entry", "documentation"):
-        safe_name(item[field])
+        package_path(item[field], source=True)
     if item["status"] == "blocked":
         require(item["hold"] and "inputs" not in item, "暂缓项需写明原因且不能配置打包文件")
         return
@@ -98,7 +108,7 @@ def validate_item(item):
     files = item["inputs"]
     require(isinstance(files, dict) and len(files) == len(set(f.lower() for f in files)), "重复路径")
     for name, digest in files.items():
-        safe_name(name)
+        package_path(name, source=True)
         require(re.fullmatch("[a-f0-9]{64}", digest), "缺少文件摘要")
     profiles.validate(item, require)
 
@@ -108,6 +118,7 @@ def validate_declaration(item, bundle):
     require(type(item["packageFormat"]) is int and item["packageFormat"] in (1, 2),
             "包格式不支持")
     if bundle:
+        require(not REVIEW_FIELDS.intersection(item), "风险说明应在各组件内登记")
         require(item["profile"] == "collection", "合集规则无效")
         return
     require(re.fullmatch(ID, item["profile"]), "规则名称无效")
@@ -117,7 +128,17 @@ def validate_declaration(item, bundle):
                 "依赖或权限字段不完整")
     require(item["runtime"] and item["permissions"] and item["requiredDependencies"] == item["dependencies"],
             "缺少运行条件或依赖不一致")
-    require(item["verification"] == {"host": "pending", "review": "pending"}, "验收状态需单独确认")
+    checks = {"host": "pending", "review": "pending"}
+    if REVIEW_FIELDS.intersection(item):
+        require(item["packageFormat"] == 2 and item["buildRules"] == "1.2.0"
+                and item["sourceVersion"] == item["version"], "构建规则或源版本不匹配")
+        require(item["riskLevel"] in ("medium", "high", "critical"), "风险等级无效")
+        for field in RISK_FIELDS:
+            require(isinstance(item[field], list)
+                    and all(isinstance(x, str) and x.strip() for x in item[field]), "风险字段无效")
+        require(item["sideEffects"] and item["conflicts"], "缺少操作影响或冲突说明")
+        checks.update(structure="pending", simulation="pending")
+    require(item["verification"] == checks, "验收状态需单独确认")
     for name in item["licenseFiles"]:
         safe_name(name)
 
@@ -125,6 +146,9 @@ def validate_declaration(item, bundle):
 def template(name, digest):
     safe_name(name)
     data = local(HERE / "templates" / name).read_bytes().replace(b"\r\n", b"\n")
+    # ZIP-only links are shown as literal Markdown in the source tree.
+    # Hash the rendered bytes, then check their targets in the finished archive.
+    data = re.sub(rb"`(\[[^\]\n`]+\]\([^()\n`]+\))`", rb"\1", data)
     require(sha(data) == digest, "说明模板发生变化，请核对修订号 " + name)
     text_ok(data)
     return data
@@ -158,6 +182,8 @@ def load():
         members = bundle["members"]
         require(isinstance(members, list) and len(set(members)) == len(members) >= 2
                 and all(entries[k].get("status") == "preview" for k in members), "合集成员无效")
+        require(not any("buildRules" in entries[k] for k in members),
+                "插件和 Photoshop 候选仅开放单独构建")
         if bundle.get("packageFormat", 1) == 1:
             require(all(entries[k].get("packageFormat", 1) == 1 for k in members),
                     "新格式组件请使用格式 2 合集")
@@ -223,7 +249,7 @@ def metadata(commit, item, entry):
     result = dict(id=item["id"], type=item.get("type", "bundle"), version=item["version"],
                   revision=item["revision"], sourceRepository=REPOSITORY,
                   sourceCommit=item.get("sourceCommit", commit),
-                  builderVersion=FORMAT1_BUILDER if legacy else VERSION,
+                  builderVersion=FORMAT1_BUILDER if legacy else item.get("buildRules", FORMAT2_DEFAULT),
                   recipeSHA256=sha(encode(recipe)), entry=entry,
                   status="preview", licenseStatus="pending", publish=False)
     if not legacy:
@@ -237,7 +263,8 @@ def component(commit, item):
     require(item.get("status") == "preview", item.get("hold") or "暂不支持构建")
     source = inputs(commit, item)
     path = item["entry"]
-    guide = offline(source.pop(item["documentation"]))
+    # Plugins carry a dedicated install guide and follow the Windows script policy.
+    guide = "" if item["type"] == "plugin" else offline(source.pop(item["documentation"]))
     entry, files, start = profiles.assemble(item, source, require, text_ok, offline, template)
     files["CHANGELOG.md"] = (
         f"# {item['name']} · v{item['version']} r{item['revision']}\n\n"
@@ -280,14 +307,16 @@ def check_files(files):
     require(len(files) == len({n.lower() for n in files}), "包内路径冲突")
     require(sum(map(len, files.values())) <= LIMIT, "分发包超出大小限制")
     for name, data in files.items():
-        safe_name(name)
+        package_path(name)
         text = text_ok(data)
         if name.endswith(".md"):
             require(text.count("](") == len(LINK.findall(text)), "链接格式异常")
             for link in LINK.finditer(text):
+                if profiles.check_link(name, link[2], files, require, safe_name):
+                    continue
                 target = link[2].partition("#")[0]
                 if target:
-                    safe_name(target)
+                    package_path(target)
                     rel = (PurePosixPath(name).parent / target).as_posix()
                     require(rel in files, f"包内链接缺少目标 {rel}")
 
@@ -317,7 +346,7 @@ def inspect_archive(payload, folder, files):
         require(package.namelist() == [f"{folder}/{n}" for n in sorted(files)], "包内文件表不一致")
         with tempfile.TemporaryDirectory(prefix="even-check-") as tmp:
             for name, data in files.items():
-                safe_name(name)
+                package_path(name)
                 info = package.getinfo(folder + "/" + name)
                 require(info.file_size == len(data) and info.external_attr >> 16 == 0o100644
                         and info.compress_type == zipfile.ZIP_STORED, "压缩包成员异常")

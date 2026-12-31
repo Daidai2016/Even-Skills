@@ -1,11 +1,15 @@
 """Local allowlist. No module names or output paths are loaded from JSON."""
-from . import standard_skill, professional_skill, workflow_skill
+from . import standard_skill, professional_skill, workflow_skill, plugin
+from .plugin import is_manifest, check_link
 
 SPECIAL = {"professional-skill": professional_skill, "workflow-skill": workflow_skill}
 DEFAULT = "standard-skill"
 
 
 def validate(item, require):
+    if item["type"] == "plugin":
+        return plugin.validate(item, require)
+    require(item["id"] not in plugin.TYPES and "buildRules" not in item, "不能变更组件类型")
     extras = standard_skill.validate(item, require)
     profile = item.get("profile", DEFAULT)
     if profile == DEFAULT:
@@ -20,6 +24,8 @@ def validate(item, require):
 
 
 def assemble(item, source, require, text_ok, offline, template):
+    if item["type"] == "plugin":
+        return plugin.assemble(item, source, require, text_ok, template)
     entry, files, start = standard_skill.assemble(item, source, require, text_ok)
     module = SPECIAL.get(item.get("profile"))
     if module:

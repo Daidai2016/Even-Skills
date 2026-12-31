@@ -2,14 +2,14 @@
 
 [首页](../../README.md) · [下载与本地试用](DOWNLOAD.md) · [安装指南](INSTALL.md) · [插件结构](plugins/README.md) · [来源与许可](THIRD_PARTY.md)
 
-本页按源码中的七个入口列出。工作流同时提供技能和插件入口，只计一次。插件与独立技能分别标注版本。可在[下载页](DOWNLOAD.md)查看四个独立候选包的构建方式。
+本页按源码中的七个入口列出。工作流同时提供技能和插件入口，只计一次。插件与独立技能分别标注版本。可在[下载页](DOWNLOAD.md)查看四个独立技能候选包和两个插件候选包的构建方式。
 
 | 技能 ID 与用法 | 获取范围 | 主要依赖或限制 | 独立验收 |
 | --- | --- | --- | --- |
 | [chinese-lettering](skills/chinese-lettering.md) | [完整目录](../../AI_Skills/chinese-lettering/) | 文字方案可先试，出图另需图像工具 | 待验证 |
 | [image-prompt-reverse](skills/image-prompt-reverse.md) | [完整目录](../../AI_Skills/image-prompt-reverse/) | 读图能力，保留 references | 待验证 |
 | [xianxia-visual-director](skills/xianxia-visual-director.md) | [内层目录](../../AI_Skills/xianxia-visual-director-main/xianxia-visual-director/) | 来源说明未附开源许可，暂列展示 | 待核权 |
-| [photo-story](skills/photo-story.md) | [入口](../../AI_Skills/Graphic_Design/skills/photo-story/)与[共享资料](../../AI_Skills/Graphic_Design/references/) | 视觉插件 0.10.0，尚无独立安装包 | 待打包验证 |
+| [photo-story](skills/photo-story.md) | [入口](../../AI_Skills/Graphic_Design/skills/photo-story/)与[共享资料](../../AI_Skills/Graphic_Design/references/) | 视觉插件 0.10.0，含共享资料 | 宿主待验证 |
 | [even-blender](skills/even-blender.md) | [完整目录](../../AI_Skills/even-blender/) | 独立候选 v0.1.0，渲染环境另备 | 宿主待验证 |
 | [video-depth-pose](skills/video-depth-pose.md) | [完整目录](../../AI_Skills/video-depth-pose/) | Python、两组权重，保留声音另需 FFmpeg | 待验证 |
 | [promote-creative-workflow](skills/promote-creative-workflow.md) | [完整目录](../../AI_Skills/promote-creative-workflow/) | 独立候选 v0.1.0，插件 0.1.5 另行验证 | 宿主待验证 |

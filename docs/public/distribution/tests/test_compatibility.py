@@ -33,6 +33,18 @@ class Compatibility(unittest.TestCase):
                 archive = kit.archive(self.commit, self.entries, name)
                 self.assertEqual(kit.sha(archive[1]), digest)
 
+    def test_cli_upgrade_does_not_rewrite_existing_archives(self):
+        with patch.object(kit, "VERSION", "9.9.9"):
+            for key, digest in {
+                "chinese-lettering": "9a040a9432dded99cd8dc67f66f7f4c652590306db52727942d959d22837531b",
+                "image-prompt-reverse": "e48b7a1fc816efd9cd17ee2ad9bdee894f6d03288bb873f1266ffd6f25fe641f",
+                "even-blender": "71d7fe152a175528057dd258b7b3c30dfff90d82260768f0b0f5ce5f09f7d716",
+                "promote-creative-workflow": "0c474ee61c2f56bda2b415f45d4fada782c70425aa895ec85b33cb17b6ff0e91",
+                "skill-pilots": "609eba929bc3239f413e6b2545e9d093936044c48f8de5f24e2d33f92f9eeae8"
+            }.items():
+                with self.subTest(key=key):
+                    self.assertEqual(kit.sha(kit.archive(self.commit, self.entries, key)[1]), digest)
+
     def test_read_v1_without_new_fields(self):
         config = {"repository": kit.REPOSITORY, "sourceCommit": self.commit,
                   "schemaVersion": 1, "packages": [], "bundles": []}
