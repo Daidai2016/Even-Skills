@@ -1,0 +1,7 @@
+interface:
+  display_name: "大画面制作与交付预检"
+  short_description: "核对画板比例、订单尺寸、图像有效分辨率和交付风险"
+  default_prompt: "请使用 $large-format-preflight 核对我提供的订单和画板数据，列出尺寸差异、证据不足的项目与交付前操作。"
+
+policy:
+  allow_implicit_invocation: false
