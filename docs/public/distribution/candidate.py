@@ -11,7 +11,14 @@ import zipfile
 
 import profiles
 
-VERSION = "1.3.0"
+VERSION = "1.4.0"
+# New rules cannot silently reclassify an existing candidate.
+LEGACY_IDS = frozenset({
+    "chinese-lettering", "image-prompt-reverse", "even-blender", "promote-creative-workflow",
+    "photo-story", "video-depth-pose", "xianxia-visual-director", "codex-design-visuals",
+    "codex-design-workflows", "artboard-rename", "western-text-format", "large-format-single",
+    "large-format-batch", "skill-pilots", "illustrator",
+})
 # The CLI version must never change an existing archive or its recipe digest.
 FORMAT2_DEFAULT = "1.1.0"
 RISK_FIELDS = ("sideEffects", "sharedDependencies", "conflicts")
@@ -60,9 +67,19 @@ def safe_name(name):
                 "路径含特殊字符、保留名或越界")
 
 
+def extended(path):
+    """Use Windows verbatim paths for deep, already validated local output directories."""
+    name = str(path)
+    if os.name != "nt" or name.startswith("\\\\?\\"):
+        return path
+    if name.startswith("\\\\"):
+        return Path("\\\\?\\UNC\\" + name[2:])
+    return Path("\\\\?\\" + name)
+
+
 def local(path):
-    require(path.is_relative_to(ROOT) and path.resolve() == path
-            and not path.is_symlink(), "路径越界或存在链接")
+    require((path.is_relative_to(ROOT) or path.is_relative_to(extended(ROOT)))
+            and ".." not in path.parts and path.resolve() == path and not path.is_symlink(), "路径越界或存在链接")
     return path
 
 
@@ -132,7 +149,11 @@ def validate_declaration(item, bundle):
             "缺少运行条件或依赖不一致")
     checks = {"host": "pending", "review": "pending"}
     if REVIEW_FIELDS.intersection(item):
-        if item.get("buildRules") == "1.3.0":
+        if item.get("buildRules") == "1.4.0":
+            require(item["id"] not in LEGACY_IDS and item["profile"] == (
+                "standard-skill" if SKILLS else "illustrator")
+                and not set(RUNTIME_FIELDS).intersection(item), "新规则仅供新增普通组件")
+        elif item.get("buildRules") == "1.3.0":
             require(SKILLS and item["id"] == "video-depth-pose" and item["profile"] == "video-tool",
                     "此规则只开放独立视频工具")
             for key in RUNTIME_FIELDS[:3]:
@@ -143,7 +164,7 @@ def validate_declaration(item, bundle):
                     "运行策略不符")
         else:
             require(not set(RUNTIME_FIELDS).intersection(item), "旧配方不能混入新规则")
-        require(item["packageFormat"] == 2 and item["buildRules"] in ("1.2.0", "1.3.0")
+        require(item["packageFormat"] == 2 and item["buildRules"] in ("1.2.0", "1.3.0", "1.4.0")
                 and item["sourceVersion"] == item["version"], "构建规则或源版本不匹配")
         require(item["riskLevel"] in ("medium", "high", "critical"), "风险等级无效")
         for field in RISK_FIELDS:

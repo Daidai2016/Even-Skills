@@ -1,0 +1,30 @@
+{
+  "chinese-lettering": [
+    "中文标题字设计",
+    "用虚构活动标题，请助手说明字形结构与排版方案。"
+  ],
+  "image-prompt-reverse": [
+    "参考图分析",
+    "用自制图，核对构图、光线和提示词是否对应。"
+  ],
+  "even-blender": [
+    "Blender 产品场景指导",
+    "按 EXAMPLES.md 练习茶罐布光，在工程副本中核对反射。"
+  ],
+  "promote-creative-workflow": [
+    "创意实验复盘",
+    "用 EXAMPLES.md 的虚构记录区分可复用规则和偶然结果。"
+  ],
+  "video-depth-pose": [
+    "离线视频深度与姿态转换",
+    "参照 EXAMPLES.md 先检查模型，再处理自制短片。核对帧数和输出目录。"
+  ],
+  "codex-design-visuals": [
+    "多技能视觉设计",
+    "按 EXAMPLES.md 在测试项目手动调用一个入口，检查共享资料引用。"
+  ],
+  "codex-design-workflows": [
+    "工作流插件试用",
+    "按 EXAMPLES.md 输入虚构实验，核查可选脚本的只读结果。"
+  ]
+}

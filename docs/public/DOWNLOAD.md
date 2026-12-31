@@ -2,6 +2,8 @@
 
 [首页](../../README.md) · [全部技能](CATALOG.md) · [安装说明](INSTALL.md) · [构建与校验](distribution/README.md)
 
+如需在隔离环境核验候选，参阅[本地交付预演](distribution/REHEARSAL.md)。`prepare` 生成带校验器与说明的本地副本。当前没有对外发布的分发包。
+
 目前提供源码与本地候选构建。没有发布预构建 ZIP。五个独立技能候选均为 v0.1.0 r1，尚待授权核对及独立宿主验收。
 
 | 任务 | 源码 | 本地构建 ID | 所需条件 |

@@ -9,6 +9,7 @@ sys.dont_write_bytecode = True
 sys.path.insert(0, str(Path(__file__).resolve().parent))
 import candidate as kit
 import acceptance
+import rehearsal
 
 
 def show(entries):
@@ -33,10 +34,13 @@ def parser():
         if action == "verify":
             sub.add_argument("path", type=Path, nargs="?", help="可选的 ZIP 文件路径")
     acceptance.register(commands)
+    rehearsal.register(commands)
     return cli
 
 
 def execute(args, commit, entries):
+    if rehearsal.execute(args, commit, entries):
+        return
     action = args.action
     if action in {"preflight", "status", "audit", "record", "catalog"}:
         return acceptance.execute(args, commit, entries)
@@ -103,7 +107,7 @@ def run(argv):
         main(argv)
     except (KeyboardInterrupt, EOFError):
         sys.exit("已取消")
-    except (OSError, KeyError, TypeError, ValueError, subprocess.SubprocessError, zipfile.BadZipFile) as exc:
+    except (OSError, KeyError, TypeError, AttributeError, RecursionError, ValueError, subprocess.SubprocessError, zipfile.BadZipFile) as exc:
         sys.exit("未完成：" + str(exc))
 
 

@@ -1,0 +1,55 @@
+{
+  "schemaVersion": 1,
+  "identity": [
+    "repository",
+    "componentId",
+    "version",
+    "revision",
+    "sourceCommit",
+    "recipeSHA256",
+    "zipSHA256"
+  ],
+  "record": [
+    "identity",
+    "stage",
+    "result",
+    "evidence",
+    "testedAt"
+  ],
+  "stages": [
+    "structure",
+    "simulation",
+    "host",
+    "manualReview",
+    "licenseReview"
+  ],
+  "results": [
+    "passed",
+    "failed",
+    "pending"
+  ],
+  "evidence": [
+    "identity",
+    "stage",
+    "result",
+    "testedAt",
+    "evidence",
+    "recordSHA256",
+    "policySHA256",
+    "requirementsSHA256",
+    "summary",
+    "attachments",
+    "schemaVersion"
+  ],
+  "states": [
+    "draft",
+    "blocked",
+    "buildable",
+    "verified",
+    "testing",
+    "review-required",
+    "ready-for-review",
+    "superseded"
+  ],
+  "publish": false
+}

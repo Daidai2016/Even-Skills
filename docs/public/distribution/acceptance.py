@@ -1,14 +1,13 @@
 """Local evidence only. No installation, network, registry or release operations."""
 from datetime import datetime, timezone
 import json
-import os
 from pathlib import Path
 import re
 import subprocess
 import sys
-import tempfile
 
 import candidate as kit
+from local_output import identifier, refresh
 
 STAGES = ("structure", "simulation", "host", "manualReview", "licenseReview")
 LABELS = {"current": "有效", "blocked": "受限", "missing": "未构建", "partial": "缺件",
@@ -25,12 +24,14 @@ def binding(item, candidate=None):
 
 def directory(identity):
     kit.require(re.fullmatch(kit.ID, identity["componentId"]), "组件名无效")
-    return kit.local(kit.OUT / "validations" / identity["componentId"] / kit.sha(kit.encode(identity)))
+    root = kit.local(kit.OUT / "validations" / identity["componentId"] / kit.sha(kit.encode(identity)))
+    # Leave room for the timestamp, digest and proof attachments without renaming C4 files.
+    return kit.extended(root) if len(str(root)) > 155 else root
 
 
-def read_records(identity):
+def latest_records(identity):
     root = directory(identity)
-    stages = dict.fromkeys(STAGES, "pending")
+    latest = {}
     if root.exists():
         kit.require(root.is_dir(), "验收目录冲突")
         for path in sorted(root.glob("*.json")):
@@ -41,8 +42,18 @@ def read_records(identity):
                         and obj["identity"] == identity and obj["stage"] in STAGES
                         and obj["result"] in RESULTS, "验收记录身份或内容变化")
             datetime.strptime(obj["testedAt"], "%Y-%m-%dT%H:%M:%S.%fZ")
-            stages[obj["stage"]] = obj["result"]
-    return stages
+            kit.require(set(obj) == {"identity", "stage", "result", "evidence", "testedAt"}
+                        and re.fullmatch(r"[a-z][a-z0-9-]{1,47}", obj["evidence"]), "证据编号无效")
+            stage = obj["stage"]
+            kit.require(stage not in latest or latest[stage]["testedAt"] < obj["testedAt"],
+                        "同一阶段出现冲突时间")
+            latest[stage] = dict(obj, recordSHA256=kit.sha(raw))
+    return latest
+
+
+def read_records(identity):
+    latest = latest_records(identity)
+    return {stage: latest.get(stage, {}).get("result", "pending") for stage in STAGES}
 
 
 def record(row, stage, result, evidence):
@@ -50,6 +61,7 @@ def record(row, stage, result, evidence):
     kit.require(row["state"] == "current" or row.get("auditOnly"), "无有效候选或专项检查")
     kit.require(stage in STAGES and result in RESULTS, "验收阶段或结论无效")
     kit.require(re.fullmatch(r"[a-z][a-z0-9-]{1,47}", evidence), "只接受简短脱敏证据编号")
+    identifier(evidence)  # The same value must be usable as a proof directory.
     now = datetime.now(timezone.utc).strftime("%Y-%m-%dT%H:%M:%S.%fZ")
     raw = kit.encode(dict(identity=identity, stage=stage, result=result, evidence=evidence, testedAt=now))
     root = directory(identity)
@@ -92,7 +104,7 @@ def collect(commit, entries):
     for key in entries:
         try:
             rows.append(evaluate(commit, entries, key))
-        except (OSError, ValueError, TypeError, KeyError, subprocess.SubprocessError):
+        except (OSError, ValueError, TypeError, KeyError, AttributeError, RecursionError, subprocess.SubprocessError):
             rows.append(dict(id=key, state="invalid", publish=False, file=None,
                              identity=binding(entries[key]), validation=dict.fromkeys(STAGES, "pending")))
     return rows
@@ -138,26 +150,7 @@ def markdown(data):
 
 def catalog(rows):
     data = dict(repository=kit.REPOSITORY, publish=False, components=rows, history=history(rows))
-    folder = kit.local(kit.OUT / "catalog")
-    folder.mkdir(exist_ok=True, parents=True)
-    payloads = {"index.json": kit.encode(data), "INDEX.md": markdown(data)}
-    stamp = kit.local(folder / ".generated.json")
-    prior = json.loads(stamp.read_bytes()) if stamp.is_file() else {}
-    hashes = {k: kit.sha(v) for k, v in payloads.items()}
-    for name, digest in hashes.items():
-        path = kit.local(folder / name)
-        if path.exists():
-            kit.require(path.is_file() and kit.sha(path.read_bytes()) in (prior.get(name), digest),
-                        "目录有人工修改，保留原件并停止刷新")
-    payloads[stamp.name] = kit.encode(hashes)
-    with tempfile.TemporaryDirectory(dir=folder) as tmp:
-        for name, data in payloads.items():
-            path = kit.local(folder / name)
-            if not path.exists() or path.read_bytes() != data:
-                work = Path(tmp) / name
-                work.write_bytes(data)
-                os.replace(work, path)
-    return folder
+    return refresh(kit.OUT / "catalog", {"index.json": kit.encode(data), "INDEX.md": markdown(data)})
 
 
 def preflight(item, options):

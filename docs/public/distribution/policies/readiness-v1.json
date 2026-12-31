@@ -1,0 +1,44 @@
+{
+  "schemaVersion": 1,
+  "publish": false,
+  "required": [
+    "structure",
+    "host",
+    "manualReview",
+    "licenseReview"
+  ],
+  "simulation": {
+    "standard-skill": false,
+    "professional-skill": false,
+    "workflow-skill": true,
+    "video-tool": true,
+    "plugin": true,
+    "illustrator": true,
+    "photoshop": true,
+    "collection": true
+  },
+  "summary": {
+    "host": [
+      "host",
+      "version",
+      "environment",
+      "sample",
+      "expected",
+      "observed",
+      "recovery"
+    ],
+    "manualReview": [
+      "scope",
+      "sample",
+      "criteria",
+      "conclusion"
+    ],
+    "licenseReview": [
+      "origin",
+      "license",
+      "scope",
+      "redistribution",
+      "conclusion"
+    ]
+  }
+}
