@@ -1,0 +1,17 @@
+{
+  "schemaVersion": 1,
+  "files": [
+    "FILES.json",
+    "VALIDATION.json",
+    "PROVENANCE.json",
+    "CHANGELOG.md",
+    "BLOCKERS.md"
+  ],
+  "states": [
+    "blocked",
+    "incomplete",
+    "stale",
+    "ready-for-approval"
+  ],
+  "publish": false
+}

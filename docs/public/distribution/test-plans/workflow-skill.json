@@ -1,0 +1,9 @@
+{
+  "schemaVersion": 1,
+  "profile": "workflow-skill",
+  "title": "创意实验复核",
+  "normal": "用虚构实验核对结论与只读脚本输出",
+  "failure": "缺失字段及无效项目应明确报错",
+  "recovery": "比对测试前后的项目文件清单",
+  "staticOnly": false
+}

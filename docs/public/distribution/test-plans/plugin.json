@@ -1,0 +1,9 @@
+{
+  "schemaVersion": 1,
+  "profile": "plugin",
+  "title": "插件发现与共存",
+  "normal": "隔离加载，逐项核对手动入口、依赖和共享资料",
+  "failure": "同名插件和技能不得被覆盖",
+  "recovery": "移除测试插件，复查原有入口",
+  "staticOnly": false
+}

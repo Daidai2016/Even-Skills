@@ -1,0 +1,28 @@
+{
+  "schemaVersion": 1,
+  "required": [
+    "componentId",
+    "origin",
+    "sourceCommit",
+    "author",
+    "license",
+    "licenseFiles",
+    "attribution",
+    "externalResources",
+    "redistribution",
+    "reviewStatus",
+    "recipeSHA256"
+  ],
+  "states": [
+    "pending",
+    "confirmed",
+    "restricted",
+    "prohibited"
+  ],
+  "origins": [
+    "original",
+    "third-party",
+    "mixed",
+    "unverified"
+  ]
+}

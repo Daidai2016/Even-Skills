@@ -1,4 +1,4 @@
-# 本地候选包构建工具 · 1.4.0
+# 本地候选包构建工具 · 1.5.0
 
 [下载与试用](../DOWNLOAD.md) · [组件清单](packages.json) · [测试](tests/test_build.py)
 
@@ -7,6 +7,10 @@
 ## 登记、验收与交付预演
 
 先读[本地预演指南](REHEARSAL.md)。`init` 与 `inspect` 用于新组件草稿，`readiness` 与 `evidence` 核对验收条件，`prepare` 生成本地交付副本，`history` 和 `release-plan` 复核版本、阻断原因和预计文件。所有候选继续关闭发布。
+
+## 专项验收与交付复核
+
+先读[专项验收与证据填写](ACCEPTANCE.md)和[来源、交付与版本复核](GOVERNANCE.md)。`standards`、`risk` 只查询规范和分级。`trial` 只在新目录还原候选。`release-check` 检查人工审批条件，不会对外发布。
 
 ## 最短流程
 

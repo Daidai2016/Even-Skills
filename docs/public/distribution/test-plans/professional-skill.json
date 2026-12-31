@@ -1,0 +1,9 @@
+{
+  "schemaVersion": 1,
+  "profile": "professional-skill",
+  "title": "专业资料与工程操作",
+  "normal": "逐项核对参考资料，在工程副本检查场景和输出",
+  "failure": "缺少资源时停止写入，明确缺项",
+  "recovery": "关闭测试工程，核对原件和另存路径",
+  "staticOnly": false
+}

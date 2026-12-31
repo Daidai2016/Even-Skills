@@ -1,0 +1,9 @@
+{
+  "schemaVersion": 1,
+  "profile": "standard-skill",
+  "title": "手动调用",
+  "normal": "在空白测试项目手动调用，核对引用和结果",
+  "failure": "不点名时不得误触发，缺图时应提示补充",
+  "recovery": "移出测试副本并核对原会话",
+  "staticOnly": false
+}

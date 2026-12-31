@@ -1,0 +1,38 @@
+{
+  "schemaVersion": 2,
+  "publish": false,
+  "stages": [
+    "structure",
+    "host",
+    "manualReview",
+    "licenseReview"
+  ],
+  "levels": {
+    "low": [
+      "normal",
+      "failure",
+      "recovery"
+    ],
+    "medium": [
+      "normal",
+      "failure",
+      "recovery",
+      "isolation"
+    ],
+    "high": [
+      "normal",
+      "failure",
+      "recovery",
+      "isolation",
+      "hostFailure"
+    ],
+    "critical": [
+      "staticOnly"
+    ]
+  },
+  "additional": {
+    "isolation": "对照测试前后的工程、文档、选区或目录，确认未越界修改",
+    "hostFailure": "在专用环境用可丢弃副本验证宿主中断、缺少依赖或写入失败的恢复结果"
+  },
+  "rules": "local-review-only"
+}

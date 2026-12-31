@@ -1,0 +1,96 @@
+"""CLI entry points for offline governance. No installation or publication commands."""
+import candidate as kit
+import comparison
+import provenance
+import readiness
+import release_check
+import snapshot
+import standards
+import test_session
+import trial
+
+ACTIONS = {
+    "standards": "核对工具、规范及策略", "risk": "查看风险和限制",
+    "test-plan": "显示专项验收步骤", "test-session": "新建待填验收任务",
+    "test-status": "查询最近任务状态", "evidence-init": "新建证据摘要模板",
+    "evidence-check": "严格核对专项证据", "evidence-status": "查询专项证据缺口",
+    "provenance": "列出来源，无 ID 时生成本地报告", "license-check": "检查来源与授权缺口",
+    "dependencies": "列出运行和外部依赖", "trial": "在全新目录还原经核对的候选",
+    "snapshot": "保存不可覆盖的本地快照", "snapshot-list": "列出历史快照",
+    "snapshot-check": "复核当前状态与快照", "compare": "比较快照或归档版本",
+    "release-check": "核对人工审批前置条件，不会发布",
+}
+
+
+def register(commands):
+    for action, help_text in ACTIONS.items():
+        sub = commands.add_parser(action, help=help_text)
+        if action != "standards":
+            optional = action in ("risk", "test-status", "evidence-status", "provenance",
+                                  "license-check", "dependencies", "snapshot-list", "release-check")
+            sub.add_argument("id", nargs="?" if optional else None)
+        if action == "evidence-init":
+            sub.add_argument("stage", choices=readiness.PROOF)
+            sub.add_argument("--ref", help="指定新证据编号，缺省使用最新通过记录")
+        elif action == "compare":
+            sub.add_argument("--from", dest="before", required=True)
+            sub.add_argument("--to", dest="after", required=True)
+        elif action == "snapshot-check":
+            sub.add_argument("--snapshot", help="不指定时核对最近快照")
+
+
+def show(data, ok=True):
+    print(kit.encode(data).decode())
+    kit.require(ok, "存在未完成或失效项目，请核对报告")
+
+
+def execute(args, commit, entries, cli):
+    action = args.action
+    key = getattr(args, "id", None)
+    kit.require(key is None or key in entries, "组件未登记")
+    keys = [key] if key else list(entries)
+    if action == "standards":
+        return show(standards.check(entries, cli().distribution_commands))
+    if action == "risk":
+        return show([standards.risk(entries, k) for k in keys])
+    if action == "test-plan":
+        return show(standards.plan(entries, key))
+    if action == "provenance":
+        if key:
+            return show(provenance.assess(entries, key))
+        return print("本地来源报告", provenance.report(entries))
+    if action == "dependencies":
+        sources = [provenance.entry(entries, k) for k in keys]
+        return show([dict(id=s["componentId"], resources=s["externalResources"], **s["dependencies"])
+                     for s in sources])
+    if action == "license-check":
+        results = [provenance.assess(entries, k) for k in keys]
+        return show(results, not any(r["blockers"] for r in results))
+    if action == "compare":
+        return show(comparison.compare(key, args.before, args.after))
+    if action == "snapshot-list":
+        return show([row for k in keys for row in snapshot.inventory(k)])
+    if action in ("release-check", "snapshot", "snapshot-check"):
+        results, details = release_check.collect(commit, entries, key)
+        if action == "release-check":
+            return show([results[k] for k in keys], all(results[k]["state"] == "ready-for-approval" for k in keys))
+        kit.require(key in details, "无法对异常项目建立或校验快照")
+        if action == "snapshot":
+            return print("本地快照", snapshot.save(details[key]))
+        result = snapshot.check(details[key], args.snapshot)
+        return show(result, result["state"] == "current")
+    if action == "trial":
+        selected = {k: i for k, i in entries.items() if k == key or k in entries[key].get("members", [])}
+        by_id = {r["id"]: r for r in readiness.collect(commit, selected)}
+        return print("仅完成本地文件还原，未启动宿主", trial.start(commit, entries, by_id, key))
+    rows = readiness.collect(commit, entries, key)
+    if action == "test-session":
+        return print("待填任务", test_session.start(entries, rows[0]))
+    if action == "test-status":
+        return show([dict(id=r["id"], **test_session.status(entries, r)) for r in rows])
+    if action == "evidence-init":
+        return print("待填摘要", test_session.init_proof(rows[0], args.stage, args.ref))
+    if action in ("evidence-check", "evidence-status"):
+        results = [test_session.evidence_status(r) for r in rows]
+        return show(results, action == "evidence-status" or all(r["state"] == "complete" for r in results))
+    raise ValueError("未知命令")

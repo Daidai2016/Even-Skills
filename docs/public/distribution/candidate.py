@@ -11,7 +11,7 @@ import zipfile
 
 import profiles
 
-VERSION = "1.4.0"
+VERSION = "1.5.0"
 # New rules cannot silently reclassify an existing candidate.
 LEGACY_IDS = frozenset({
     "chinese-lettering", "image-prompt-reverse", "even-blender", "promote-creative-workflow",

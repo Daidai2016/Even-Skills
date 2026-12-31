@@ -1,0 +1,56 @@
+{
+  "schemaVersion": 1,
+  "repository": "Even-Skills",
+  "entries": {
+    "chinese-lettering": {
+      "risk": "low",
+      "reason": "文字指导与字形参考",
+      "plan": "standard-skill"
+    },
+    "image-prompt-reverse": {
+      "risk": "low",
+      "reason": "只读分析授权图片",
+      "plan": "standard-skill"
+    },
+    "even-blender": {
+      "risk": "medium",
+      "reason": "工程操作与另存",
+      "plan": "professional-skill"
+    },
+    "promote-creative-workflow": {
+      "risk": "medium",
+      "reason": "可选项目检查脚本",
+      "plan": "workflow-skill"
+    },
+    "photo-story": {
+      "risk": "medium",
+      "reason": "仅限插件中的照片处理",
+      "plan": "plugin"
+    },
+    "video-depth-pose": {
+      "risk": "high",
+      "reason": "模型推理、缓存与新建输出",
+      "plan": "video-tool"
+    },
+    "xianxia-visual-director": {
+      "risk": "medium",
+      "reason": "第三方素材与调用范围待核",
+      "plan": "standard-skill"
+    },
+    "codex-design-visuals": {
+      "risk": "medium",
+      "reason": "多入口、共享依赖与图像输出",
+      "plan": "plugin"
+    },
+    "codex-design-workflows": {
+      "risk": "medium",
+      "reason": "插件入口与可选脚本",
+      "plan": "plugin"
+    },
+    "skill-pilots": {
+      "risk": "inherit",
+      "reason": "取成员最高风险，检查同名和依赖冲突",
+      "plan": "collection"
+    }
+  }
+}

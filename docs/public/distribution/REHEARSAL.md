@@ -2,7 +2,9 @@
 
 [构建工具](README.md) · [登记规范](contracts/distribution-v2.json) · [验收规范](contracts/validation-v1.json) · [交付规范](contracts/delivery-v1.json) · [送审策略](policies/readiness-v1.json)
 
-工具 1.4.0，仅供本地试验，待验证。所有命令在仓库根目录运行。输出位于 `work/distribution/`，不随源码分享。工具不会安装、联网、创建标签或发布。下文命令使用已有组件演示，草稿另用新 ID。
+工具 1.5.0，仅供本地试验，待验证。所有命令在仓库根目录运行。输出位于 `work/distribution/`，不随源码分享。工具不会安装、联网、创建标签或发布。下文命令使用已有组件演示，草稿另用新 ID。
+
+填表与证据准备见[专项验收](ACCEPTANCE.md)。完整交付校验、固定快照与人工审批前检查见[版本复核](GOVERNANCE.md)。
 
 ## 本地预演
 

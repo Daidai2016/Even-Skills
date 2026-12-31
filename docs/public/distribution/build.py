@@ -10,6 +10,7 @@ sys.path.insert(0, str(Path(__file__).resolve().parent))
 import candidate as kit
 import acceptance
 import rehearsal
+import governance
 
 
 def show(entries):
@@ -35,10 +36,14 @@ def parser():
             sub.add_argument("path", type=Path, nargs="?", help="可选的 ZIP 文件路径")
     acceptance.register(commands)
     rehearsal.register(commands)
+    governance.register(commands)
+    cli.distribution_commands = tuple(commands.choices)
     return cli
 
 
 def execute(args, commit, entries):
+    if args.action in governance.ACTIONS:
+        return governance.execute(args, commit, entries, parser)
     if rehearsal.execute(args, commit, entries):
         return
     action = args.action
@@ -107,7 +112,8 @@ def run(argv):
         main(argv)
     except (KeyboardInterrupt, EOFError):
         sys.exit("已取消")
-    except (OSError, KeyError, TypeError, AttributeError, RecursionError, ValueError, subprocess.SubprocessError, zipfile.BadZipFile) as exc:
+    except (OSError, KeyError, TypeError, AttributeError, RuntimeError, ValueError,
+            subprocess.SubprocessError, zipfile.BadZipFile) as exc:
         sys.exit("未完成：" + str(exc))
 
 

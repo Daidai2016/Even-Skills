@@ -2,6 +2,8 @@
 
 [首页](../../README.md) · [技能目录](CATALOG.md) · [来源与许可](THIRD_PARTY.md)
 
+本地维护者可先按[隔离试用步骤](distribution/GOVERNANCE.md)在新目录还原已核对的文件。`trial` 不会安装、启动宿主或运行组件。
+
 试用本地预演包前，请在空目录按[收件端校验步骤](distribution/REHEARSAL.md)核实独立取得的摘要和包内结构。核对版本、修订号及撤回状态后再解压，保留旧版与原始文件。
 
 ## 先选试用方式

@@ -1,6 +1,6 @@
 {
   "schemaVersion": 2,
-  "toolVersion": "1.4.0",
+  "toolVersion": "1.5.0",
   "packageFormats": [
     1,
     2
@@ -72,6 +72,23 @@
     "readiness",
     "evidence",
     "history",
-    "release-plan"
+    "release-plan",
+    "standards",
+    "risk",
+    "test-plan",
+    "test-session",
+    "test-status",
+    "evidence-init",
+    "evidence-check",
+    "evidence-status",
+    "provenance",
+    "license-check",
+    "dependencies",
+    "trial",
+    "snapshot",
+    "snapshot-list",
+    "snapshot-check",
+    "compare",
+    "release-check"
   ]
 }

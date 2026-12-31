@@ -1,0 +1,9 @@
+{
+  "schemaVersion": 1,
+  "profile": "collection",
+  "title": "合集成员与组合",
+  "normal": "逐个核对版本、来源、入口及成员独立使用结果",
+  "failure": "成员缺失、冲突和交叉引用错误须被识别",
+  "recovery": "隔离移出一项后核对其余成员及原始环境",
+  "staticOnly": false
+}

@@ -2,6 +2,8 @@
 
 [首页](../../README.md) · [技能目录](CATALOG.md)
 
+另见[组件来源清单](distribution/provenance/components.json)、[依赖记录](distribution/provenance/dependencies.json)与[必须保留的声明](distribution/provenance/notices.json)。`license-check` 检查登记缺项，实际许可范围仍须人工核实。
+
 [授权验收记录](distribution/REHEARSAL.md)需分别核对原始来源、许可范围和再分发权。证据仅留在本地，不能随候选包流转。校验通过不授予再分发权。
 
 本页记录当前源码树能确认的来源及缺口。仓库尚未选择统一许可证。使用、修改或再分发前，应核对涉及的具体文件、外部依赖和输入素材。

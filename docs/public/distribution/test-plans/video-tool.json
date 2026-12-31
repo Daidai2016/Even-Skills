@@ -1,0 +1,9 @@
+{
+  "schemaVersion": 1,
+  "profile": "video-tool",
+  "title": "离线视频处理",
+  "normal": "用自备短片和本地模型核对帧数、尺寸和输出",
+  "failure": "缺模型、空输入、非空输出目录均须安全停止",
+  "recovery": "核对源视频、缓存与失败后残留",
+  "staticOnly": false
+}

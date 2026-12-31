@@ -1,0 +1,65 @@
+{
+  "schemaVersion": 1,
+  "repository": "Even-Skills",
+  "entries": {
+    "chinese-lettering": {
+      "retain": [
+        "THIRD_PARTY.md"
+      ],
+      "scope": "原始目录未附单独许可。公开前请核对字形参考来源、作者和使用范围。字体文件不随包提供。"
+    },
+    "image-prompt-reverse": {
+      "retain": [
+        "THIRD_PARTY.md"
+      ],
+      "scope": "原始目录未附单独许可。请核对资料的作者及转载条件，并只使用有权分析的图片。"
+    },
+    "even-blender": {
+      "retain": [
+        "THIRD_PARTY.md",
+        "even-blender/LICENSE.txt"
+      ],
+      "scope": "原始 MIT 许可与 blender-skills contributors 署名保留在技能目录。工程、字体、模型及贴图另行核对，未附专用启动器。"
+    },
+    "promote-creative-workflow": {
+      "retain": [
+        "THIRD_PARTY.md"
+      ],
+      "scope": "技能与校验脚本的对外授权仍待核实。此包只用于本地评审和结构试验，不含正式插件。"
+    },
+    "photo-story": {
+      "retain": [],
+      "scope": "仅随完整视觉插件提供，不支持拆分打包。"
+    },
+    "video-depth-pose": {
+      "retain": [
+        "THIRD_PARTY.md"
+      ],
+      "scope": "程序、第三方依赖、模型和输入视频的使用条件独立核对。本包不附权重或授权素材。版本指独立适配配方，原转换核心按来源提交锁定。"
+    },
+    "xianxia-visual-director": {
+      "retain": [],
+      "scope": "随附说明未给出开源许可，暂缓打包。"
+    },
+    "codex-design-visuals": {
+      "retain": [
+        "THIRD_PARTY.md",
+        "codex-design-visuals/references/routes/photo-story/NOTICE.txt"
+      ],
+      "scope": "照片技法原始署名和 MIT 声明见插件内 references/routes/photo-story/NOTICE.txt。其他文件及输入照片需分别确认授权。"
+    },
+    "codex-design-workflows": {
+      "retain": [
+        "THIRD_PARTY.md"
+      ],
+      "scope": "评审技能与校验脚本保留原始版本。对外分发前需核对插件和脚本授权。"
+    },
+    "skill-pilots": {
+      "retain": [
+        "chinese-lettering/THIRD_PARTY.md",
+        "image-prompt-reverse/THIRD_PARTY.md"
+      ],
+      "scope": "合集必须逐项核对成员来源和再分发范围"
+    }
+  }
+}

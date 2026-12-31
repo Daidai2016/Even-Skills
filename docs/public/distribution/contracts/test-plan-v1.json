@@ -1,0 +1,22 @@
+{
+  "schemaVersion": 1,
+  "required": [
+    "profile",
+    "title",
+    "normal",
+    "failure",
+    "recovery",
+    "staticOnly"
+  ],
+  "results": [
+    "pending",
+    "passed",
+    "failed"
+  ],
+  "environment": [
+    "host",
+    "version",
+    "environment",
+    "sample"
+  ]
+}

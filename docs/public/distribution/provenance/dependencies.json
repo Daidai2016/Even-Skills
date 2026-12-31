@@ -1,0 +1,136 @@
+{
+  "schemaVersion": 1,
+  "repository": "Even-Skills",
+  "entries": {
+    "chinese-lettering": {
+      "runtime": [
+        "支持技能的助手"
+      ],
+      "required": [
+        "支持手动调用的技能宿主"
+      ],
+      "optional": [
+        "图像生成工具"
+      ],
+      "members": [],
+      "shared": []
+    },
+    "image-prompt-reverse": {
+      "runtime": [
+        "支持技能的助手"
+      ],
+      "required": [
+        "支持手动调用的技能宿主",
+        "读取参考图片的能力"
+      ],
+      "optional": [],
+      "members": [],
+      "shared": []
+    },
+    "even-blender": {
+      "runtime": [
+        "支持技能的助手"
+      ],
+      "required": [
+        "支持手动调用的技能宿主"
+      ],
+      "optional": [
+        "Blender（实际场景操作）",
+        "场景执行接口",
+        "项目授权素材"
+      ],
+      "members": [],
+      "shared": []
+    },
+    "promote-creative-workflow": {
+      "runtime": [
+        "支持技能的助手"
+      ],
+      "required": [
+        "支持手动调用的技能宿主"
+      ],
+      "optional": [
+        "Git for Windows（提供 git.exe）",
+        "Windows PowerShell（结构校验）"
+      ],
+      "members": [],
+      "shared": []
+    },
+    "photo-story": {
+      "runtime": [
+        "支持技能的助手"
+      ],
+      "required": [
+        "完整视觉插件",
+        "图像编辑能力"
+      ],
+      "optional": [],
+      "members": [],
+      "shared": []
+    },
+    "video-depth-pose": {
+      "runtime": [
+        "Python 3.10+",
+        "可选技能宿主"
+      ],
+      "required": [
+        "Python 3.10+ 及 requirements.txt 中的发行包",
+        "本地深度模型目录及姿态权重"
+      ],
+      "optional": [
+        "FFmpeg"
+      ],
+      "members": [],
+      "shared": []
+    },
+    "xianxia-visual-director": {
+      "runtime": [
+        "支持技能的助手"
+      ],
+      "required": [
+        "技能宿主"
+      ],
+      "optional": [],
+      "members": [],
+      "shared": []
+    },
+    "codex-design-visuals": {
+      "runtime": [
+        "支持插件的助手"
+      ],
+      "required": [
+        "支持本地插件及手动调用的助手"
+      ],
+      "optional": [
+        "图像编辑能力及经授权的素材"
+      ],
+      "members": [],
+      "shared": [
+        "references/"
+      ]
+    },
+    "codex-design-workflows": {
+      "runtime": [
+        "支持插件的助手"
+      ],
+      "required": [
+        "支持本地插件及手动调用的助手"
+      ],
+      "optional": [
+        "Windows PowerShell、Git 与独立实验项目"
+      ],
+      "members": [],
+      "shared": []
+    },
+    "skill-pilots": {
+      "runtime": [],
+      "required": [],
+      "optional": [],
+      "members": [
+        "chinese-lettering",
+        "image-prompt-reverse"
+      ],
+      "shared": []
+    }
+  }
+}

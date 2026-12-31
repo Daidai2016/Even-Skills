@@ -1,0 +1,16 @@
+{
+  "schemaVersion": 1,
+  "levels": [
+    "low",
+    "medium",
+    "high",
+    "critical"
+  ],
+  "collection": "maximum",
+  "missing": "blocked",
+  "required": [
+    "risk",
+    "reason",
+    "plan"
+  ]
+}

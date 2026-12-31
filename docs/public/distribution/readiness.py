@@ -4,6 +4,7 @@ import re
 
 import acceptance as acc
 import candidate as kit
+import standards
 from local_output import identifier, read_json
 
 POLICY = read_json(kit.HERE / "policies" / "readiness-v1.json")
@@ -152,7 +153,11 @@ def collect(commit, entries, key=None):
         name = row["id"]
         item = entries[name]
         try:
+            assessment = standards.risk(entries, name)
+            row["risk"] = assessment["risk"]
             review(row, item, [done[k] for k in item.get("members", [])])
+            if assessment["restricted"] and not item.get("hold"):
+                row.update(readiness="blocked", blockers=["restricted"], state="blocked")
         except ERRORS:
             row.update(readiness="blocked", blockers=["invalid-record-or-policy"], state="invalid")
         done[name] = row
