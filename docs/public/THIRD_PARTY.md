@@ -1,0 +1,17 @@
+# 来源与许可记录
+
+[首页](../../README.md) · [技能目录](CATALOG.md)
+
+本页记录当前源码树能确认的来源及缺口。仓库尚未选择统一许可证。使用、修改或再分发前，应核对涉及的具体文件、外部依赖和输入素材。
+
+| 组件 | 可核对的依据 | 分享前要做什么 |
+| --- | --- | --- |
+| Blender 产品摄影与包装 | [MIT 许可原文](../../AI_Skills/even-blender/LICENSE.txt)，署名 blender-skills contributors | 保留原版权与许可文本，工程模型、字体及贴图另查 |
+| 照片故事化转绘 | [技法来源与 MIT 声明](../../AI_Skills/Graphic_Design/references/routes/photo-story/NOTICE.txt)，列出 iotate/photo-story 的具体修订及参考文件 | 随相关技法资料保留声明，分别确认照片和其他插件文件的许可 |
+| 东方仙侠视觉导演 | [随附说明](../../AI_Skills/xianxia-visual-director-main/README.md)指向 liyue-aigc/xianxia-visual-director，注明暂未附带开源许可证 | 暂列来源展示，授权范围确认前不纳入独立发行包 |
+| 深度图与骨架转换 | [Python 依赖清单](../../AI_Skills/video-depth-pose/scripts/requirements.txt)，另需深度与姿态模型 | 脚本、依赖、权重和输入视频分别核对，仓库不附权重 |
+| 中文艺术字、图片提示词反推、创意实验评审 | 对应源码目录内未见单独许可文件 | 核对作者、参考来源及授权，界面名称不代表权属 |
+
+## 新增来源如何记录
+
+写明组件、上游作者与项目、取得版本、采用范围、修改内容、许可原文位置和需附带的声明。若资料不足，标明缺口和暂停分发的范围。不要将某一子目录的许可证延伸到全仓。
