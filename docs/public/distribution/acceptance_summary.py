@@ -54,7 +54,16 @@ def save(report):
                    "到期提示": legal["expiry"], "包内声明": legal["packageDeclaration"],
                    "试用": report["trial"], "快照": report["snapshot"], "审批前检查": report["approval"]}),
             "", "## 公开用途结论", "", lines(legal["publicUses"]), ""]
+    if "limited" in legal:
+        limited = legal["limited"]
+        body.extend(["## 限制性授权范围", "", "仅核对使用条件，严格检查和发布审批仍独立执行。", "",
+                     lines({"模型": limited["model"], "范围核对": limited["state"],
+                            "条款摘要": limited["termsSHA256"]}), ""])
+        for use, actions in limited["permissions"].items():
+            body.extend(["### " + use, "", lines(actions), ""])
     issues = ["# 待处理事项", ""] + ["- " + x for x in report["blockers"]]
+    if "limited" in legal:
+        issues.extend("- " + b for b in legal["limited"]["blockers"])
     if legal["needsNewRevision"]:
         issues.append("- 当前候选仍含待核声明，后续调整声明须另建修订。")
     return refresh(standards.output("acceptance-summary", key),

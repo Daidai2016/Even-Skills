@@ -97,6 +97,7 @@ def check(entries, commands):
     import provenance
     import lifecycle
     import rights
+    import rights_profile
     import versions
     import verify_delivery
     dist = config("contracts/distribution-v2", 2)
@@ -110,6 +111,7 @@ def check(entries, commands):
                 and delivery["zip"]["maxBytes"] == verify_delivery.MAX_BYTES
                 and delivery["zip"]["maxPayload"] == kit.LIMIT
                 and dist["packageFormats"] == [1, 2], "工具和分发规范不一致")
+    kit.require(set(rights_profile.contract()["uses"]) == set(rights.USES), "限制性授权用途不完整")
     for name in ("registry/versions", "registry/lifecycle", "provenance/rights",
                  "policies/risk-v1", "provenance/components", "provenance/notices", "provenance/dependencies"):
         kit.require(registry(name).keys() == entries.keys(), "组件登记清单不完整 " + name)
@@ -121,7 +123,11 @@ def check(entries, commands):
         task = plan(entries, key)
         if host_review.enrolled(key):
             host_review.cases(entries, task)
-        rights.policy(key, provenance.entry(entries, key))
+        source = provenance.entry(entries, key)
+        row = rights.policy(key, source)
+        if "profile" in row:
+            model = rights_profile.eligible(entries, key, source)
+            kit.require(row["profile"]["model"] == model, "授权模型与组件不匹配")
         lifecycle.entry(entries, key)
         versions.current(entries, key)
     return dict(repository=kit.REPOSITORY, tool=kit.VERSION, components=len(entries),

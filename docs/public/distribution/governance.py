@@ -6,6 +6,7 @@ import comparison
 import lifecycle
 import registration
 import rights
+import rights_profile
 import versions
 import provenance
 import readiness
@@ -22,6 +23,8 @@ ACTIONS = {
     "versions": "查询已冻结版本", "version-impact": "核对共享来源与关联合集",
     "version-check": "复建全部登记版本并核对当前指针", "version-draft": "生成本地新增版本提案",
     "rebuild": "按历史版本复建，默认仅内存", "rights": "查看逐用途授权分类与缺口",
+    "rights-profile": "只读查看限制性授权范围或示例",
+    "rights-profile-check": "核对限制性授权依据，不替代严格检查或发布审批",
     "rights-init": "创建本地授权核对表", "rights-check": "严格核对授权和证据",
     "standards": "核对工具、规范及策略", "risk": "查看风险和限制",
     "test-plan": "显示专项验收步骤", "test-session": "新建待填验收任务",
@@ -47,6 +50,8 @@ def register(commands):
             sub.add_argument("--kind", choices=sorted(registration.TYPES))
         elif action == "acceptance-summary":
             sub.add_argument("--save", action="store_true", help="刷新本机汇总文件")
+        elif action == "rights-profile":
+            sub.add_argument("--example", action="store_true", help="演示模型，不读取本地结论")
         elif action == "rights":
             sub.add_argument("--against", help="与本机另一份授权记录比较，须指定组件")
         elif action == "rebuild":
@@ -96,6 +101,9 @@ def execute(args, commit, entries, cli):
         if args.save:
             acceptance_summary.save(report)
         return show(report)
+    if action in ("rights-profile", "rights-profile-check"):
+        profile = rights_profile.report(entries, key, getattr(args, "example", False))
+        return show(profile, action == "rights-profile" or profile["state"] == "scope-verified")
     if action == "rights-init":
         return print("本地授权核对表", rights.init(entries, key))
     if action in ("rights", "rights-check"):

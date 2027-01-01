@@ -1,0 +1,81 @@
+{
+  "schemaVersion": 1,
+  "publish": false,
+  "scope": "independent",
+  "origin": "original",
+  "issuerChecks": [
+    "ownership",
+    "humanContribution",
+    "aiTerms",
+    "thirdPartyMaterials",
+    "attribution",
+    "sourcePublication",
+    "documentationPublication",
+    "packagePublication"
+  ],
+  "uses": {
+    "code": [
+      "personalUse",
+      "personalModification",
+      "teamUse"
+    ],
+    "documentation": [
+      "readDocumentation",
+      "internalTraining",
+      "adaptDocumentation",
+      "publicReprint",
+      "reusableTemplates"
+    ],
+    "commercialUse": [
+      "paidProjects",
+      "clientDeliverables",
+      "clientReports",
+      "paidChecks",
+      "onlineService",
+      "paidIntegration"
+    ],
+    "sourceRedistribution": [
+      "forwardOriginal"
+    ],
+    "modifiedRedistribution": [
+      "forwardModified"
+    ],
+    "packageRedistribution": [
+      "forwardPackage",
+      "mirror",
+      "bundle"
+    ]
+  },
+  "models": {
+    "personal-projects": {
+      "component": "standard-skill",
+      "allowed": [
+        "personalUse",
+        "personalModification",
+        "readDocumentation",
+        "paidProjects",
+        "clientDeliverables",
+        "clientReports"
+      ],
+      "withCreditAndSource": [
+        "internalTraining",
+        "adaptDocumentation"
+      ]
+    },
+    "personal-noncommercial": {
+      "component": "illustrator",
+      "allowed": [
+        "personalUse",
+        "personalModification",
+        "readDocumentation"
+      ],
+      "withCreditAndSource": []
+    }
+  },
+  "otherwise": "separate-permission",
+  "channel": "original-repository",
+  "fee": "free",
+  "shareLink": true,
+  "legacyCheck": "unchanged",
+  "approval": false
+}

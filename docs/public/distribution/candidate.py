@@ -12,7 +12,7 @@ import zipfile
 
 import profiles
 
-VERSION = "1.7.0"
+VERSION = "1.8.0"
 TEMPLATE_COMMIT = ContextVar("template_commit", default=None)
 # New rules cannot silently reclassify an existing candidate.
 LEGACY_IDS = frozenset({

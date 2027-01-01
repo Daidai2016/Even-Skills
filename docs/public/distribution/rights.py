@@ -5,6 +5,7 @@ import re
 import candidate as kit
 from local_output import create, identifier, read_json
 import standards
+import rights_profile
 
 USES = ("code", "documentation", "commercialUse", "sourceRedistribution",
         "modifiedRedistribution", "packageRedistribution")
@@ -19,11 +20,14 @@ def validate(uses):
 
 def policy(key, source):
     row = standards.registry("provenance/rights")[identifier(key)]
-    kit.require(set(row) == {"origin", "sourceCommit", "recipeSHA256", "scope", "reviewFocus", "reviewRef", "uses"}
+    required = {"origin", "sourceCommit", "recipeSHA256", "scope", "reviewFocus", "reviewRef", "uses"}
+    kit.require(set(row) in (required, required | {"profile"})
                 and all(row[n] == source[n] for n in ("origin", "sourceCommit", "recipeSHA256"))
                 and all(isinstance(row[n], str) and row[n].strip() for n in ("scope", "reviewFocus"))
                 and re.fullmatch(r"r[1-9][0-9]{0,8}", row["reviewRef"]), "授权分类与来源不符")
     validate(row["uses"])
+    if "profile" in row:
+        rights_profile.validate(row["profile"], row["uses"], STATES)
     return row
 
 
@@ -48,6 +52,10 @@ def init(entries, key):
     row = policy(key, source)
     form = dict(identity=identity(entries, key, source, row), reviewedOn=None, expiresOn=None,
                 uses=dict.fromkeys(USES, "pending"), evidence={})
+    if "profile" in row:
+        kit.require(row["profile"]["model"] == rights_profile.eligible(entries, key, source),
+                    "授权模型与组件不符")
+        form["profile"] = None
     guide = kit.local(kit.HERE / "templates" / "rights-review.md").read_bytes()
     kit.text_ok(guide)
     root = create(folder(key, row), {"REVIEW.json": kit.encode(form), "CHECKLIST.md": guide,
@@ -62,11 +70,14 @@ def day(value):
     return date.fromisoformat(value)
 
 
-def review(root, expected):
+def review(root, expected, profile=None):
     if not root.exists():
         return "missing", None, []
     form = read_json(root / "REVIEW.json")
-    kit.require(set(form) == {"identity", "reviewedOn", "expiresOn", "uses", "evidence"},
+    fields = {"identity", "reviewedOn", "expiresOn", "uses", "evidence"}
+    if profile is not None:
+        fields.add("profile")
+    kit.require(set(form) == fields,
                 "授权核对字段无效")
     validate(form["uses"])
     limits = ["local-" + k + "-" + v for k, v in form["uses"].items() if v in ("restricted", "prohibited")]
@@ -82,19 +93,25 @@ def review(root, expected):
     proof = kit.local(root / "evidence")
     kit.require(isinstance(files, dict) and 0 < len(files) <= 32
                 and {p.name for p in proof.iterdir()} == set(files), "证据清单不完整")
+    evidence = {}
     for name, digest in files.items():
         kit.safe_name(name)
         kit.require("/" not in name and re.fullmatch("[0-9a-f]{64}", digest), "证据引用无效")
         path = kit.local(proof / name)
-        kit.require(path.is_file() and 0 < path.stat().st_size <= kit.LIMIT
-                    and kit.sha(path.read_bytes()) == digest, "授权依据缺失或变化")
+        kit.require(path.is_file() and 0 < path.stat().st_size <= kit.LIMIT, "授权依据缺失或变化")
+        raw = path.read_bytes()
+        kit.require(kit.sha(raw) == digest, "授权依据缺失或变化")
+        if profile is not None:
+            evidence[name] = rights_profile.evidence_key(name, raw)
+    if profile is not None:
+        rights_profile.verify_local(profile, form, evidence)
     hashes = {}
     for name, title in NOTES.items():
         path = kit.local(root / name)
         kit.require(path.is_file() and 0 < path.stat().st_size <= 65536, "来源或结论缺失")
         raw = path.read_bytes()
-        kit.require(raw.decode("utf-8-sig").replace("\r\n", "\n").strip().removeprefix(title.strip()).strip(),
-                    "来源与结论未填写")
+        note = raw.decode("utf-8-sig").replace("\r\n", "\n").strip().removeprefix(title.strip()).strip()
+        kit.require(note and (profile is None or rights_profile.meaningful(note)), "来源与结论未填写")
         hashes[name] = kit.sha(raw)
     limits.extend("local-" + k + "-pending" for k, v in form["uses"].items() if v == "pending")
     return "reviewed", kit.sha(kit.encode([form, hashes])), limits
@@ -104,7 +121,7 @@ def assess(entries, key, source):
     row = policy(key, source)
     expected = identity(entries, key, source, row)
     try:
-        state, digest, limits = review(folder(key, row), expected)
+        state, digest, limits = review(folder(key, row), expected, row.get("profile"))
     except standards.ERRORS:
         state, digest, limits = "invalid", None, []
     issues = ["rights-" + k + "-" + v for k, v in row["uses"].items() if v != "confirmed"]
@@ -116,7 +133,10 @@ def assess(entries, key, source):
     active = (source["reviewStatus"] != "pending" or source["redistribution"] != "pending"
               or any(v != "pending" for v in row["uses"].values()) or limits or state not in ("missing", "pending"))
     summary = dict(basis=expected["basisSHA256"], evidence=digest, state=state) if active else None
-    return dict(id=key, **row, localState=state, blockers=issues, summary=summary, publish=False)
+    result = dict(id=key, **row, localState=state, blockers=issues, summary=summary, publish=False)
+    if "profile" in row:
+        result["limited"] = rights_profile.assess(entries, key, source, row, state, digest)
+    return result
 
 
 def status(entries, key):
@@ -144,7 +164,12 @@ def local_decision(key, ref):
     expiry = form["expiresOn"]
     remaining = (day(expiry) - date.today()).days if expiry is not None else None
     return dict(uses=form["uses"], expiresOn=expiry, daysLeft=remaining,
-                basis=bound["basisSHA256"], source=bound["sourceCommit"], recipe=bound["recipeSHA256"])
+                basis=bound["basisSHA256"], source=bound["sourceCommit"], recipe=bound["recipeSHA256"],
+                profile=kit.sha(kit.encode(form.get("profile"))))
+
+
+def declaration(item):
+    return "pending" if item.get("licenseStatus", "pending") == "pending" else "check-notice"
 
 
 def overview(entries, key, against=None):
@@ -161,7 +186,7 @@ def overview(entries, key, against=None):
                 prior = local_decision(key, against)
                 kit.require(prior and against != ref, "缺少另一份授权记录")
                 changes = dict(uses=[k for k in USES if local["uses"][k] != prior["uses"][k]],
-                               changed=[k for k in ("basis", "source", "recipe", "expiresOn")
+                               changed=[k for k in ("basis", "source", "recipe", "expiresOn", "profile")
                                         if local[k] != prior[k]])
         except standards.ERRORS:
             if against is not None:
@@ -171,10 +196,16 @@ def overview(entries, key, against=None):
     elif against is not None:
         raise ValueError("当前授权记录缺失或无效")
     item = entries[key]
-    pending = item.get("licenseStatus", "pending") == "pending"
-    return dict(id=key, reviewRef=ref, publicUses=report["uses"], localState=report["localState"],
-                differences=different, expiresOn=expiry, daysLeft=days,
-                expiry="unspecified" if days is None else "expired" if days < 0 else "due-soon" if days <= 30 else "current",
-                against=against, changes=changes, blockers=report["blockers"],
-                packageDeclaration="pending" if pending else "check-notice",
-                needsNewRevision=pending and not report["blockers"], publish=False)
+    pending = declaration(item) == "pending"
+    period = "unspecified" if days is None else "expired" if days < 0 else "due-soon" if days <= 30 else "current"
+    result = dict(id=key, reviewRef=ref, publicUses=report["uses"], localState=report["localState"],
+                  differences=different, expiresOn=expiry, daysLeft=days, expiry=period,
+                  against=against, changes=changes, blockers=report["blockers"],
+                  packageDeclaration=declaration(item),
+                  needsNewRevision=pending and not report["blockers"], publish=False)
+    if "limited" in report:
+        result["limited"] = report["limited"]
+        if result["limited"]["validUntil"] == "perpetual" and report["localState"] == "reviewed":
+            result["expiry"] = "perpetual"
+        result["needsNewRevision"] = pending
+    return result
