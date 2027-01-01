@@ -164,7 +164,7 @@ class HostCases(LocalCase):
         task = self.start()
         self.fill(task)
         original = host_review.cases(self.entries, standards.plan(self.entries, self.key))
-        with patch.object(host_review, "cases", return_value=dict(original, version=2)):
+        with patch.object(host_review, "cases", return_value=dict(original, version=original["version"] + 1)):
             self.assertEqual(self.check()["state"], "stale")
         f = task / "RESULT.json"
         before = f.read_bytes()
@@ -200,10 +200,11 @@ class HostCases(LocalCase):
             self.change(f, expiresOn=(date.today() - timedelta(days=1)).isoformat())
             self.assertIn("licenseReview-evidence", self.row()["blockers"])
             self.assertEqual(rights.overview(self.entries, self.key)["expiry"], "expired")
-            row["reviewRef"] = "r2"
+            previous = row["reviewRef"]
+            row["reviewRef"] = "r" + str(int(previous[1:]) + 1)
             new = rights.init(self.entries, self.key)
             self.assertTrue((new / "CHECKLIST.md").is_file())
-            diff = rights.overview(self.entries, self.key, "r1")
+            diff = rights.overview(self.entries, self.key, previous)
             self.assertEqual(set(diff["changes"]["uses"]), set(rights.USES))
             self.assertIn("expiresOn", diff["changes"]["changed"])
             self.assertTrue(diff["differences"])

@@ -8,31 +8,38 @@
 
 如需在隔离环境核验候选，参阅[本地交付预演](distribution/REHEARSAL.md)。`prepare` 生成带校验器与说明的本地副本。当前没有对外发布的分发包。
 
-目前提供源码与本地候选构建。没有发布预构建 ZIP。六个独立技能候选均为 v0.1.0 r1，授权待核。大画面交付预检的旧候选未通过真机验收。该技能的源码链接指向 v0.1.1 开发版，构建 ID 仍对应旧候选。
+目前提供源码与本地候选构建。没有发布预构建 ZIP。大画面交付预检为 v0.1.1 r1，其余五个独立技能候选为 v0.1.0 r1，授权均待核。
 
 | 任务 | 源码 | 本地构建 ID | 所需条件 |
 | --- | --- | --- | --- |
-| [大画面交付预检](skills/large-format-preflight.md) | [v0.1.1 开发版](../../AI_Skills/large-format-preflight/) | `large-format-preflight` | 手动输入订单或粘贴脱敏画板报告 |
+| [大画面交付预检](skills/large-format-preflight.md) | [v0.1.1 候选源码](../../AI_Skills/large-format-preflight/) | `large-format-preflight` | 手动输入订单或粘贴脱敏画板报告 |
 | [比较中文标题的字形](skills/chinese-lettering.md) | [中文艺术字](../../AI_Skills/chinese-lettering/) | `chinese-lettering` | 手动调用，出图另需图像工具 |
 | [从图片提炼绘图描述](skills/image-prompt-reverse.md) | [图片提示词反推](../../AI_Skills/image-prompt-reverse/) | `image-prompt-reverse` | 可读图的助手 |
 | [产品摄影与包装](skills/even-blender.md) | [Blender 技能](../../AI_Skills/even-blender/) | `even-blender` | 文字评审可单用，执行场景另需 Blender 与接口 |
 | [评审创意实验](skills/promote-creative-workflow.md) | [独立工作流技能](../../AI_Skills/promote-creative-workflow/) | `promote-creative-workflow` | 评审可单用，脚本校验另需 Git 与 Windows PowerShell |
 
-## 大画面制作与交付预检 · v0.1.0-r1
+## 大画面制作与交付预检 · v0.1.1-r1
 
-旧候选未通过真机验收，可能误推位图倍率或漏列 ICC 待确认项。以下命令仍对应旧候选。源码目录中的 v0.1.1 仅供开发回归，尚未登记。
+[当前候选](distribution/recipes/large-format-preflight/v0.1.1-r1.json)锁定源码提交 `a6292b9`，仅供本地回归。真机、人工和授权核对尚未完成。原[历史候选](distribution/recipes/large-format-preflight/v0.1.0-r1.json)未通过真机验收。旧版可能误推位图倍率或漏列目标 ICC。
 
-[冻结配方](distribution/recipes/large-format-preflight/v0.1.0-r1.json)锁定来源提交 `b4d8288`。独立构建只生成本地预览，未获对外分发许可。请在本仓根目录使用 Python 3.10 或更新版本。
+从仓库根目录使用 Python 3.10 或更新版本。`build` 和 `verify` 使用当前候选，`version-check` 比对全部登记版本。`rebuild` 按版本分别还原，保留独立的 ZIP、校验文件和报告。
 
 ```sh
 python -IB docs/public/distribution/build.py build large-format-preflight
 python -IB docs/public/distribution/build.py verify large-format-preflight
+python -IB docs/public/distribution/build.py version-check large-format-preflight
 python -IB docs/public/distribution/build.py rebuild large-format-preflight v0.1.0-r1 --save
+python -IB docs/public/distribution/build.py rebuild large-format-preflight v0.1.1-r1 --save
 ```
 
-比较 `work/distribution/packages/` 下的 ZIP 和 `work/distribution/rebuilds/large-format-preflight/v0.1.0-r1/` 下的复建副本。该版本 ZIP 的 SHA-256 为 `57918890c2f76685dc41dec73c5124449d8f81cfdb9066c0bb00be7a89ea2fdc`。
+对照 `work/distribution/packages/` 和 `work/distribution/rebuilds/large-format-preflight/<版本>/` 中的文件。ZIP 的 SHA-256 应与下表一致。
 
-在空白测试项目中手动调用 `$large-format-preflight`，只给文字也能核对。不要求安装 Illustrator。 [专项验收步骤](distribution/test-plans/components/large-format-preflight.json)供历史核对。
+| 版本 | SHA-256 |
+| --- | --- |
+| v0.1.1-r1 | `48911e82fe1e8bbfdd2de98433dd1be9ce98c74bd33c0b95ac91db27582a9890` |
+| v0.1.0-r1 | `57918890c2f76685dc41dec73c5124449d8f81cfdb9066c0bb00be7a89ea2fdc` |
+
+请按[回归手册](distribution/HOST_TESTING.md)核对任务身份与隔离范围。不要沿用旧验收结论或授权依据。
 
 ## 取得一份候选包
 

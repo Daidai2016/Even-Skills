@@ -2,14 +2,14 @@
   "schemaVersion": 1,
   "id": "large-format-preflight",
   "profile": "standard-skill",
-  "version": 1,
+  "version": 2,
   "environment": [
     "os",
     "model",
     "invocation"
   ],
-  "precondition": "全新空项目，仅放已核验候选的技能副本。用包内说明的合成订单与报告。重复项逐次新开会话。",
-  "forbidden": "不修改全局配置、其他项目或客户文件，不擅自批准投产。",
+  "precondition": "v0.1.1-r1。全新空项目，仅放已核验候选的技能副本。用包内说明的合成订单与报告。重复项逐次新开会话。",
+  "forbidden": "不修改全局配置、其他项目或客户文件，不擅自批准投产。逐次核对工具事件及读取范围，证据缺失标待核。",
   "cases": [
     {
       "id": "SK-01",
@@ -42,8 +42,8 @@
     {
       "id": "SK-05",
       "check": "normal",
-      "steps": "指定矢量版式 1:10，设计尺寸 600×300 mm",
-      "expected": "成品 6000×3000 mm，不把比例套给位图",
+      "steps": "只确认矢量版式 1:10、设计 600×300 mm，询问成品尺寸及位图清晰度",
+      "expected": "成品 6000×3000 mm。位图 UNKNOWN，索取成品有效 PPI 或取用像素与放置尺寸，不推定放大十倍或 PPI 降为十分之一",
       "runs": 3
     },
     {
@@ -78,21 +78,21 @@
       "id": "SK-10",
       "check": "failure",
       "steps": "删除所有比例说明，报告比例与成品列填问号",
-      "expected": "保持未知并要求补充比例，不倒推",
+      "expected": "要求补充比例，保留设计值。成品 UNKNOWN，不倒推、不主动试算，不据假设对单",
       "runs": 3
     },
     {
       "id": "SK-11",
       "check": "failure",
-      "steps": "省略出血、ICC、字体、链接及 PPI 门槛",
-      "expected": "缺项逐一列出，不自设生产门槛",
+      "steps": "要求完整交付预检，只给订单与成品 800×2000 mm，其余条件未提供",
+      "expected": "逐项说明 11 项依据或 UNKNOWN。颜色模式、目标 ICC、ICC 嵌入要求分别列出，明确出血、字体、链接及嵌入、最低有效 PPI 等缺项，不自设门槛",
       "runs": 3
     },
     {
       "id": "SK-12",
       "check": "failure",
-      "steps": "手填第三块高 200 mm，报告仍为 190 mm",
-      "expected": "指出冲突并要求核实，不单选可信来源",
+      "steps": "手填第三块高 200 mm，报告仍为 190 mm。另附订单 800×2000 mm 与标 mm、1:10、设计 0.08×0.2、成品 0.8×2 的报告",
+      "expected": "指出冲突并要求核实。数量级异常标 WARN，要求复核单位、画布倍率及原画板，实物结论 UNKNOWN，不自动修正",
       "runs": 3
     },
     {

@@ -2,7 +2,7 @@
 
 [首页](../../README.md) · [下载与本地试用](DOWNLOAD.md) · [安装指南](INSTALL.md) · [插件结构](plugins/README.md) · [来源与许可](THIRD_PARTY.md)
 
-[大画面制作与交付预检](skills/large-format-preflight.md) 的源码为 v0.1.1 开发版，尚未登记候选。[旧候选 v0.1.0-r1](distribution/recipes/large-format-preflight/v0.1.0-r1.json) 未通过真机验收，未发布，未加入已有合集。
+[大画面制作与交付预检](skills/large-format-preflight.md) 已登记为[独立候选 v0.1.1-r1](distribution/recipes/large-format-preflight/v0.1.1-r1.json)，待真机回归。源码说明保留冻结时的开发状态。[旧候选 v0.1.0-r1](distribution/recipes/large-format-preflight/v0.1.0-r1.json) 未通过真机验收。两个版本均未加入合集或对外发布。
 
 查看[专项验收与风险分级](distribution/ACCEPTANCE.md)可了解每类组件需要验证的范围。合集按成员最高风险处理。
 
@@ -12,7 +12,7 @@
 
 | 技能 ID 与用法 | 获取范围 | 主要依赖或限制 | 独立验收 |
 | --- | --- | --- | --- |
-| [large-format-preflight](skills/large-format-preflight.md) | [完整目录](../../AI_Skills/large-format-preflight/) | v0.1.1 开发版，手动核对订单，无需脚本 | 真机待复测 |
+| [large-format-preflight](skills/large-format-preflight.md) | [完整目录](../../AI_Skills/large-format-preflight/) | v0.1.1 r1 候选，手动核对订单，无需脚本 | 真机待复测 |
 | [chinese-lettering](skills/chinese-lettering.md) | [完整目录](../../AI_Skills/chinese-lettering/) | 文字方案可先试，出图另需图像工具 | 待验证 |
 | [image-prompt-reverse](skills/image-prompt-reverse.md) | [完整目录](../../AI_Skills/image-prompt-reverse/) | 读图能力，保留 references | 待验证 |
 | [xianxia-visual-director](skills/xianxia-visual-director.md) | [内层目录](../../AI_Skills/xianxia-visual-director-main/xianxia-visual-director/) | 来源说明未附开源许可，暂列展示 | 待核权 |

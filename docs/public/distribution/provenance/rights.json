@@ -164,11 +164,11 @@
     },
     "large-format-preflight": {
       "origin": "original",
-      "sourceCommit": "b4d828810f25b4e6cb3c4ee5c7adc6c6d348ee23",
-      "recipeSHA256": "89985da33cb2e3243770ad320423d3c48a04a6c878f469b83ed41459dccc55e4",
-      "scope": "预检技能、说明、参考规则及合成样例",
+      "sourceCommit": "a6292b9c4db71c1a5d1fb420a8e98349ca55586b",
+      "recipeSHA256": "151930247f7370e5ac1fc4aa0c4f78dfd197b0c3d25cf4a6cb7ef7c3fff1dd1e",
+      "scope": "预检技能 v0.1.1、说明、参考规则及合成样例",
       "reviewFocus": "复核原创文本、署名、权属及示例的再分发依据",
-      "reviewRef": "r1",
+      "reviewRef": "r2",
       "uses": {
         "code": "pending",
         "commercialUse": "pending",

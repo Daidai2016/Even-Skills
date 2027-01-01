@@ -3,7 +3,7 @@
   "acceptance_summary.py": "26423763046619f0982b95fe44a9e41880434cdd96a6254414796661d90c5e0d",
   "templates/host-review.md": "46a1b9679546a1d4d906580dfcd7904bab3ceefeb478c1200f37832dc4987b89",
   "templates/rights-review.md": "02f4cd03a9e3b4638bc3bcf4277469045c0f7f39bb547d4a5e4f4ac691c35aa2",
-  "tests/test_host_review.py": "c9d1e152fd6c99e73983dd4e5c240cadd7e6e22258144dff6faaffa8ca306a38",
+  "tests/test_host_review.py": "2a3fae4b45ebe49c574d1f1ab466b875031e1fb94d62580486231e25dc9e11f3",
   "lifecycle.py": "d4134813fd6206287dc9f460f1a73bc1ce1d3521ae6db68b213fea89ddc79676",
   "versions.py": "206c82009664a913da608feb6ebe47ed03c480a42cfcaab387651ffe55df2ba9",
   "rights.py": "907b42292ad7b27cd4281696440c318fbe33177472d16e84074f66df9fadc74a",

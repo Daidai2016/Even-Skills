@@ -547,7 +547,7 @@
     {
       "id": "large-format-preflight",
       "name": "大画面制作与交付预检",
-      "version": "0.1.0",
+      "version": "0.1.1",
       "revision": 1,
       "entry": "AI_Skills/large-format-preflight/SKILL.md",
       "runtime": [
@@ -578,17 +578,17 @@
         "在测试项目里试用",
         "可选的画板报告"
       ],
-      "sourceCommit": "b4d828810f25b4e6cb3c4ee5c7adc6c6d348ee23",
-      "sourceVersion": "0.1.0",
+      "sourceCommit": "a6292b9c4db71c1a5d1fb420a8e98349ca55586b",
+      "sourceVersion": "0.1.1",
       "buildRules": "1.4.0",
       "inputs": {
-        "AI_Skills/large-format-preflight/SKILL.md": "799d1eef2cc68fc27756a90dd65a31103a10945772d39c55f93e98489e1b393e",
+        "AI_Skills/large-format-preflight/SKILL.md": "7a07820b6c99179f59e4701101129dfc77409472c72a7616170b5c40908abae8",
         "AI_Skills/large-format-preflight/agents/openai.yaml": "5a8e7ca3df50d699181186ac95989c0cc7346f302e98e608d2c2499b71d23850",
-        "docs/public/skills/large-format-preflight.md": "a514506ac3e7721ad9b34668aa6e024b3ad3f4986caae6bcc23fffd9110a2a3b",
-        "AI_Skills/large-format-preflight/references/production-checklist.md": "8e28fc378ad1fd54dc7ba01513a4ddc55ece16f2760e9f6fda9bc06363fdb80f",
-        "AI_Skills/large-format-preflight/references/report-template.md": "4ee9a5218c272451a7b345f75a41b93ec8a96805fdf262a5d42dc2533cca18dd",
-        "AI_Skills/large-format-preflight/references/resolution.md": "33ab3d420e5a720b64d5ff1e77b5e149ce05011a12b061b2ef04f78c6747bc05",
-        "AI_Skills/large-format-preflight/references/size-and-scale.md": "f5960bf149315052d33357c519a9ec644d03b00e99375b968f40481a42a4e349"
+        "docs/public/skills/large-format-preflight.md": "c809259781a407279716e2054bdf22f3f59e72a9fe3e6a51df361615530e90dc",
+        "AI_Skills/large-format-preflight/references/production-checklist.md": "7a9373e46f2ebe7315034d2eeb8183a3dcb4d64a322bf87cbc2209d3328a9eb6",
+        "AI_Skills/large-format-preflight/references/report-template.md": "569ed8add8874f8772ef7e1daf40fdd2f4a6301477b456dac2dbd176af15f02c",
+        "AI_Skills/large-format-preflight/references/resolution.md": "19837d95cef2a8274e2f7f9fed0f1e37452f924dadfe6234ee39e505c17f88e0",
+        "AI_Skills/large-format-preflight/references/size-and-scale.md": "66f1cea4ac63f857dbf328467db6ee2d1f8631cc58b896b63a7c8d97fc40ae66"
       },
       "requiredDependencies": [
         "支持手动调用的技能宿主"
@@ -603,7 +603,7 @@
       "status": "preview",
       "hold": "",
       "notice": "本仓独立编写的预检规则与合成示例。订单、图片、字体和供应商规格由使用者自行取得授权，不随包提供。公开署名、权利归属与再分发范围待核，请勿转发。",
-      "changes": "首次独立候选。支持手填订单、画板报告、尺寸偏差和有效 PPI 核对。仅显式调用。"
+      "changes": "区分版式比例与位图倍率，分列颜色模式、目标 ICC 和嵌入要求。比例未知不主动试算，异常数量级须核实。待真机回归。"
     }
   ],
   "bundles": [

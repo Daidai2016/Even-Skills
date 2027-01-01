@@ -1,8 +1,9 @@
-"""First independent production-preflight revision. No host or external repository."""
+"""Original and regression candidates. No host or external repository."""
 from unittest.mock import patch
 
 from c6_support import LocalCase, kit
 import delivery
+import host_review
 import lifecycle
 import provenance
 import release_check
@@ -17,6 +18,39 @@ class IndependentCandidate(LocalCase):
     ref = "v0.1.0-r1"
     sha256 = "57918890c2f76685dc41dec73c5124449d8f81cfdb9066c0bb00be7a89ea2fdc"
     source = "b4d828810f25b4e6cb3c4ee5c7adc6c6d348ee23"
+
+    def test_regression_candidate_and_original_are_separate(self):
+        key = self.key_id
+        current = "v0.1.1-r1"
+        row = versions.current(self.entries, key)
+        self.assertEqual(row["candidate"], current)
+        self.assertIsNone(row["stable"])
+        self.assertIsNone(row["rollback"])
+        self.assertEqual(set(row["history"]), {self.ref, current})
+        name, payload, files = versions.rebuild(key, current)
+        self.assertEqual(kit.sha(payload), "48911e82fe1e8bbfdd2de98433dd1be9ce98c74bd33c0b95ac91db27582a9890")
+        meta = verify_delivery.inspect(payload, name)
+        self.assertEqual(meta["sourceCommit"], "a6292b9c4db71c1a5d1fb420a8e98349ca55586b")
+        self.assertEqual(meta["entry"], "large-format-preflight/SKILL.md")
+        self.assertEqual(meta["licenseStatus"], "pending")
+        self.assertFalse(meta["publish"])
+        self.assertEqual(meta["recipeSHA256"], row["history"][current]["recipeSHA256"])
+        self.assertNotEqual(meta["recipeSHA256"], row["history"][self.ref]["recipeSHA256"])
+        self.assertIn("目标 ICC", files["README.md"].decode())
+        self.assertIn("版式比例不能推定位图放大倍数", files[meta["entry"]].decode())
+        self.assertIn("ICC 嵌入要求", files["large-format-preflight/references/report-template.md"].decode())
+        self.assertEqual(kit.sha(versions.rebuild(key, self.ref)[1]), self.sha256)
+
+    def test_regression_cases_and_rights_are_bound_to_new_input(self):
+        key = self.key_id
+        cases = host_review.cases(self.entries, standards.plan(self.entries, key))
+        self.assertEqual(cases["version"], 2)
+        self.assertEqual((len(cases["cases"]), len(host_review.runs(cases))), (16, 34))
+        self.assertIn("目标 ICC", cases["cases"][10]["expected"])
+        review = standards.registry("provenance/rights")[key]
+        self.assertEqual(review["reviewRef"], "r2")
+        self.assertEqual(set(review["uses"].values()), {"pending"})
+        self.assertEqual(review["recipeSHA256"], kit.sha(kit.encode(self.entries[key])))
 
     def test_first_revision_rebuilds_from_frozen_inputs(self):
         commit, entries = versions.frozen(self.key_id, self.ref)

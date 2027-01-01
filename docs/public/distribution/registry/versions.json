@@ -162,7 +162,7 @@
       }
     },
     "large-format-preflight": {
-      "candidate": "v0.1.0-r1",
+      "candidate": "v0.1.1-r1",
       "stable": null,
       "rollback": null,
       "history": {
@@ -176,6 +176,17 @@
           "recipeSHA256": "89985da33cb2e3243770ad320423d3c48a04a6c878f469b83ed41459dccc55e4",
           "sourceCommit": "b4d828810f25b4e6cb3c4ee5c7adc6c6d348ee23",
           "templateCommit": "b4d828810f25b4e6cb3c4ee5c7adc6c6d348ee23"
+        },
+        "v0.1.1-r1": {
+          "artifacts": {
+            "Even-Skills-large-format-preflight-v0.1.1-r1-preview.json": "380a6ca6721f29fcebd05ca2758518275b6ecf742bc64fb438328aad991c69fb",
+            "Even-Skills-large-format-preflight-v0.1.1-r1-preview.sha256": "7700f6dea4d17938d69ce81b4f8fead9d3799965c869668b1bf44ea50dcc9cd7",
+            "Even-Skills-large-format-preflight-v0.1.1-r1-preview.zip": "48911e82fe1e8bbfdd2de98433dd1be9ce98c74bd33c0b95ac91db27582a9890"
+          },
+          "members": {},
+          "recipeSHA256": "151930247f7370e5ac1fc4aa0c4f78dfd197b0c3d25cf4a6cb7ef7c3fff1dd1e",
+          "sourceCommit": "a6292b9c4db71c1a5d1fb420a8e98349ca55586b",
+          "templateCommit": "a6292b9c4db71c1a5d1fb420a8e98349ca55586b"
         }
       }
     }
