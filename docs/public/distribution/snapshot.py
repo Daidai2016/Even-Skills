@@ -83,7 +83,7 @@ def check(data, name=None):
             return dict(state="missing")
         name = found[0].name
     head, _ = load(key, name)
-    kit.require(head["tool"] in ("1.5.0", kit.VERSION), "不支持的快照工具版本")
+    kit.require(head["tool"] in ("1.5.0", "1.6.0", kit.VERSION), "不支持的快照工具版本")
     live = encode(data, head["snapshot"], head["tool"])
     current = kit.sha(live["SNAPSHOT.json"]) == name.rsplit("-", 1)[1]
     return dict(name=name, state="current" if current else "stale")

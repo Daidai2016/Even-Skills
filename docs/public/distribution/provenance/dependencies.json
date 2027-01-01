@@ -131,6 +131,17 @@
         "image-prompt-reverse"
       ],
       "shared": []
+    },
+    "large-format-preflight": {
+      "runtime": [
+        "支持手动调用的技能宿主"
+      ],
+      "required": [
+        "支持手动调用的技能宿主"
+      ],
+      "optional": [],
+      "members": [],
+      "shared": []
     }
   }
 }

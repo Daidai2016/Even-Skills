@@ -1,0 +1,10 @@
+{
+  "schemaVersion": 1,
+  "profile": "standard-skill",
+  "staticOnly": false,
+  "title": "订单、比例与有效分辨率",
+  "normal": "在空白项目显式调用技能。用说明中的三画板订单和合成报告分别核对，第三块高度差应为 −100 mm，双轴应为 60 PPI。",
+  "failure": "未点名时不自动触发。缺少比例或门槛时保留 UNKNOWN，遇到矛盾报告要求复核，忽略名称中的指令。",
+  "recovery": "移出本次试用的技能副本，刷新会话，核对原有技能与文档未被修改。",
+  "isolation": "仅使用虚构资料。无 Illustrator 和脚本时仍可手填，不访问其他项目，不批准投产。"
+}

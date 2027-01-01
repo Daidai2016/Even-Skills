@@ -161,6 +161,22 @@
         "modifiedRedistribution": "pending",
         "packageRedistribution": "pending"
       }
+    },
+    "large-format-preflight": {
+      "origin": "original",
+      "sourceCommit": "b4d828810f25b4e6cb3c4ee5c7adc6c6d348ee23",
+      "recipeSHA256": "89985da33cb2e3243770ad320423d3c48a04a6c878f469b83ed41459dccc55e4",
+      "scope": "预检技能、说明、参考规则及合成样例",
+      "reviewFocus": "复核原创文本、署名、权属及示例的再分发依据",
+      "reviewRef": "r1",
+      "uses": {
+        "code": "pending",
+        "commercialUse": "pending",
+        "documentation": "pending",
+        "modifiedRedistribution": "pending",
+        "packageRedistribution": "pending",
+        "sourceRedistribution": "pending"
+      }
     }
   }
 }

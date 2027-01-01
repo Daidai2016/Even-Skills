@@ -160,6 +160,24 @@
           }
         }
       }
+    },
+    "large-format-preflight": {
+      "candidate": "v0.1.0-r1",
+      "stable": null,
+      "rollback": null,
+      "history": {
+        "v0.1.0-r1": {
+          "artifacts": {
+            "Even-Skills-large-format-preflight-v0.1.0-r1-preview.json": "8ed1643aaa7947fdb1d3a0857d6b501f728d44ac69384001f70d0549b2bb81ce",
+            "Even-Skills-large-format-preflight-v0.1.0-r1-preview.sha256": "cabc7ede7045a755a412f3199356690504cfb4cc817a4a6b7a4affd0c7f18c81",
+            "Even-Skills-large-format-preflight-v0.1.0-r1-preview.zip": "57918890c2f76685dc41dec73c5124449d8f81cfdb9066c0bb00be7a89ea2fdc"
+          },
+          "members": {},
+          "recipeSHA256": "89985da33cb2e3243770ad320423d3c48a04a6c878f469b83ed41459dccc55e4",
+          "sourceCommit": "b4d828810f25b4e6cb3c4ee5c7adc6c6d348ee23",
+          "templateCommit": "b4d828810f25b4e6cb3c4ee5c7adc6c6d348ee23"
+        }
+      }
     }
   }
 }

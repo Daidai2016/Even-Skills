@@ -543,6 +543,67 @@
         "workflow-plugin-dependencies.md": "393a334b9c500fceb82c8fa10af40eec96a03a0c24f922a226f72a2786b58a08",
         "workflow-plugin-examples.md": "17fd61dd57feb7ef3f5b7f2cb0e6fe68a8e2242dbf51617055da4d90e28da927"
       }
+    },
+    {
+      "id": "large-format-preflight",
+      "name": "大画面制作与交付预检",
+      "version": "0.1.0",
+      "revision": 1,
+      "entry": "AI_Skills/large-format-preflight/SKILL.md",
+      "runtime": [
+        "支持手动调用的技能宿主"
+      ],
+      "permissions": [
+        "仅读取用户主动提供的文字、报告或图片"
+      ],
+      "dependencies": [
+        "支持手动调用的技能宿主"
+      ],
+      "licenseFiles": [],
+      "riskLevel": "medium",
+      "sideEffects": [
+        "仅生成会话文本，不修改原件"
+      ],
+      "conflicts": [
+        "客户隐私、订单冲突与证据不足"
+      ],
+      "sharedDependencies": [],
+      "packageFormat": 2,
+      "licenseStatus": "pending",
+      "publish": false,
+      "type": "skill",
+      "profile": "standard-skill",
+      "documentation": "docs/public/skills/large-format-preflight.md",
+      "guideSections": [
+        "在测试项目里试用",
+        "可选的画板报告"
+      ],
+      "sourceCommit": "b4d828810f25b4e6cb3c4ee5c7adc6c6d348ee23",
+      "sourceVersion": "0.1.0",
+      "buildRules": "1.4.0",
+      "inputs": {
+        "AI_Skills/large-format-preflight/SKILL.md": "799d1eef2cc68fc27756a90dd65a31103a10945772d39c55f93e98489e1b393e",
+        "AI_Skills/large-format-preflight/agents/openai.yaml": "5a8e7ca3df50d699181186ac95989c0cc7346f302e98e608d2c2499b71d23850",
+        "docs/public/skills/large-format-preflight.md": "a514506ac3e7721ad9b34668aa6e024b3ad3f4986caae6bcc23fffd9110a2a3b",
+        "AI_Skills/large-format-preflight/references/production-checklist.md": "8e28fc378ad1fd54dc7ba01513a4ddc55ece16f2760e9f6fda9bc06363fdb80f",
+        "AI_Skills/large-format-preflight/references/report-template.md": "4ee9a5218c272451a7b345f75a41b93ec8a96805fdf262a5d42dc2533cca18dd",
+        "AI_Skills/large-format-preflight/references/resolution.md": "33ab3d420e5a720b64d5ff1e77b5e149ce05011a12b061b2ef04f78c6747bc05",
+        "AI_Skills/large-format-preflight/references/size-and-scale.md": "f5960bf149315052d33357c519a9ec644d03b00e99375b968f40481a42a4e349"
+      },
+      "requiredDependencies": [
+        "支持手动调用的技能宿主"
+      ],
+      "optionalDependencies": [],
+      "verification": {
+        "host": "pending",
+        "review": "pending",
+        "structure": "pending",
+        "simulation": "pending"
+      },
+      "status": "preview",
+      "hold": "",
+      "notice": "本仓独立编写的预检规则与合成示例。订单、图片、字体和供应商规格由使用者自行取得授权，不随包提供。公开署名、权利归属与再分发范围待核，请勿转发。",
+      "changes": "首次独立候选。支持手填订单、画板报告、尺寸偏差和有效 PPI 核对。仅显式调用。"
     }
   ],
   "bundles": [

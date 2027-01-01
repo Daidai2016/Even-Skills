@@ -1,0 +1,103 @@
+"""First independent production-preflight revision. No host or external repository."""
+from unittest.mock import patch
+
+from c6_support import LocalCase, kit
+import delivery
+import lifecycle
+import provenance
+import release_check
+import standards
+import verify_delivery
+import verify_handoff
+import versions
+
+
+class IndependentCandidate(LocalCase):
+    key_id = "large-format-preflight"
+    ref = "v0.1.0-r1"
+    sha256 = "57918890c2f76685dc41dec73c5124449d8f81cfdb9066c0bb00be7a89ea2fdc"
+    source = "b4d828810f25b4e6cb3c4ee5c7adc6c6d348ee23"
+
+    def test_first_revision_rebuilds_from_frozen_inputs(self):
+        commit, entries = versions.frozen(self.key_id, self.ref)
+        self.assertEqual(commit, self.source)
+        self.assertEqual(set(entries), {self.key_id})
+        name, payload, files = versions.rebuild(self.key_id, self.ref)
+        self.assertEqual(kit.sha(payload), self.sha256)
+        meta = verify_delivery.inspect(payload, name)
+        self.assertEqual((meta["packageFormat"], meta["builderVersion"]), (2, "1.4.0"))
+        self.assertFalse(meta["publish"])
+        self.assertEqual(meta["licenseStatus"], "pending")
+        self.assertEqual(meta["recipeSHA256"], kit.sha(kit.encode(entries[self.key_id])))
+        self.assertEqual(set(files), {"README.md", "PACKAGE.json", "CHANGELOG.md", "THIRD_PARTY.md",
+                                      "checksums.sha256", "large-format-preflight/SKILL.md",
+                                      "large-format-preflight/agents/openai.yaml",
+                                      "large-format-preflight/references/production-checklist.md",
+                                      "large-format-preflight/references/report-template.md",
+                                      "large-format-preflight/references/resolution.md",
+                                      "large-format-preflight/references/size-and-scale.md"})
+        self.assertNotIn("未登记", files["README.md"].decode())
+        self.assertNotIn("开发验证", files["README.md"].decode())
+        self.assertNotIn("开发与验收", files["README.md"].decode())
+        self.assertIn("ARTBOARD-AUDIT/1", (files["README.md"] + files.get("EXAMPLE.md", b"")).decode())
+
+    def test_guide_rejects_wrong_sections_and_unapproved_rules(self):
+        item = versions.recipe(self.key_id, self.ref)[0]
+        data = "## Use\n\n练习\n\n## Tests\n\n开发\n".encode()
+        for titles in ([], ["missing"], ["Use", "Use"], [""]):
+            with self.subTest(titles=titles), self.assertRaises(ValueError):
+                kit.offline_guide(dict(item, guideSections=titles), data)
+        version = dict(item, guideSections=["Use"])
+        for bad in (data + b"\n## Use\n\nagain", b"## Use\n\n## Tests\n\nx"):
+            with self.assertRaises(ValueError):
+                kit.offline_guide(version, bad)
+        with self.assertRaises(ValueError):
+            kit.offline_guide(dict(version, buildRules="1.2.0"), data)
+
+    def test_guide_keeps_fenced_headings_literal(self):
+        item = dict(versions.recipe(self.key_id, self.ref)[0], guideSections=["Use"])
+        for marker in (b"~~~", b"````"):
+            sample = marker + b"text\n## Use\n### Example\n```\n" + marker
+            data = b"## Use\n\n" + sample + b"\n### More\nKeep\n  ## Tests\nSkip"
+            self.assertEqual(kit.offline_guide(item, data, nested=True),
+                             "### Use\n\n" + sample.decode() + "\n#### More\nKeep")
+            for bad in (sample, b"## Use\n" + marker + b"\nexample"):
+                with self.assertRaises(ValueError):
+                    kit.offline_guide(item, bad)
+
+    def test_source_export_rebuild_and_tamper(self):
+        commit, entries = versions.frozen(self.key_id, self.ref)
+        item = entries[self.key_id]
+        root = kit.OUT / "source-copy"
+        for path, raw in kit.inputs(commit, item).items():
+            copy = root / path
+            copy.parent.mkdir(parents=True, exist_ok=True)
+            copy.write_bytes(raw)
+        with patch.object(kit, "ROOT", root), patch.object(kit, "git", side_effect=AssertionError):
+            self.assertEqual(kit.sha(kit.archive(commit, entries, self.key_id)[1]), self.sha256)
+            (root / item["entry"]).write_bytes(b"changed")
+            with self.assertRaises(ValueError):
+                kit.archive(commit, entries, self.key_id)
+
+    def test_plan_and_handoff_are_component_specific(self):
+        key = self.key_id
+        plan = standards.plan(self.entries, key)
+        self.assertEqual(plan["risk"], "medium")
+        self.assertEqual(set(plan["checks"]), {"normal", "failure", "recovery", "isolation"})
+        self.assertIn("60 PPI", plan["checks"]["normal"])
+        self.assertNotIn("撤销后", plan["checks"]["recovery"])
+        self.assertNotIn("缺图时", plan["checks"]["failure"])
+        self.save(key)
+        folder = delivery.prepare(self.commit, self.entries, key)
+        checked = verify_handoff.verify(folder, kit.sha((folder / "DELIVERY.json").read_bytes()))
+        self.assertEqual(checked["id"], key)
+        self.assertFalse(checked["publish"])
+
+    def test_isolation_and_approval(self):
+        key = self.key_id
+        self.assertEqual(lifecycle.entry(self.entries, key)["scope"], "independent")
+        self.assertNotIn(key, self.entries[self.bundle]["members"])
+        self.assertFalse(provenance.assess(self.entries, key)["publish"])
+        result = release_check.collect(self.commit, self.entries, key)[0][key]
+        self.assertFalse(result["publish"])
+        self.assertNotEqual(result["state"], "ready-for-approval")

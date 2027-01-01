@@ -1,6 +1,6 @@
 # Even-Skills
 
-从一张参考图提炼提示词，为中文标题选字形，或把一次创意实验整理成可以复测的流程。这里收录七个技能的源码、参考资料和试用示例。
+从一张参考图提炼提示词，为中文标题选字形，或把一次创意实验整理成可以复测的流程。这里收录八个技能的源码、参考资料和试用示例。
 
 **[下载与本地试用](docs/public/DOWNLOAD.md) · [浏览全部技能](docs/public/CATALOG.md) · [获取与安装](docs/public/INSTALL.md) · [查看示例](docs/public/examples/README.md)**
 
@@ -8,6 +8,7 @@
 
 | 想做什么 | 先看这里 | 需要准备 |
 | --- | --- | --- |
+| 核对展板订单、画板尺寸与有效 PPI | [大画面制作与交付预检](docs/public/skills/large-format-preflight.md) | 脱敏文字或画板报告，手动调用 |
 | 比较中文标题的三种字形 | [白无常中文艺术字](docs/public/skills/chinese-lettering.md) | 原文、载体与阅读距离 |
 | 把画面拆成可复用的绘图描述 | [图片提示词反推](docs/public/skills/image-prompt-reverse.md) | 参考图、可读图的助手 |
 | 设计仙侠场景的镜头和尺度 | [东方仙侠视觉导演](docs/public/skills/xianxia-visual-director.md) | 场景构想，先核对来源与许可 |

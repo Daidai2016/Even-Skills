@@ -1,4 +1,4 @@
-# 本地候选包构建工具 · 1.6.0
+# 本地候选包构建工具 · 1.6.1
 
 [下载与试用](../DOWNLOAD.md) · [组件清单](packages.json) · [测试](tests/test_build.py)
 
@@ -86,6 +86,12 @@ python -IB docs/public/distribution/build.py catalog
 ## 视频技能
 
 [适配规则](profiles/video_tool.py)只在构建时从审核过的提交抽取转换核心，匹配原文摘要和代码段后组装两个受保护的命令行入口、技能说明和依赖文件。源文件漂移时停下复核。构建规则 1.3.0 为此项登记运行条件、外部资源、环境检查、离线策略、空目录输出和验收范围。只单独构建。权重、素材与运行缓存均不进包。详见[试样与使用条件](../skills/video-depth-pose.md)。
+
+## 新增单项的说明和验收
+
+[大画面制作与交付预检 v0.1.0-r1](recipes/large-format-preflight/v0.1.0-r1.json) 使用包格式 2、构建规则 1.4.0，限单独构建。`guideSections` 指定锁定源码说明中需要保留的二级标题，构建时只提取这些使用章节，并将入口路径改为包内路径。标题缺失、重复或为空时停止。不要直接编辑旧配方或改写归档输入文件。
+
+1.4.0 单项在 `test-plans/components/<id>.json` 登记专项步骤，保留原宿主类型和风险分级。用 `test-plan large-format-preflight` 核对[本项计划](test-plans/components/large-format-preflight.json)，用 `version-check large-format-preflight` 核对历史产物。工具补丁不改变旧包的构建规则。
 
 ## 登记与升级
 

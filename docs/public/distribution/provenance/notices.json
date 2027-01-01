@@ -60,6 +60,12 @@
         "image-prompt-reverse/THIRD_PARTY.md"
       ],
       "scope": "合集必须逐项核对成员来源和再分发范围"
+    },
+    "large-format-preflight": {
+      "retain": [
+        "THIRD_PARTY.md"
+      ],
+      "scope": "本仓独立编写的预检规则与合成示例。订单、图片、字体和供应商规格由使用者自行取得授权，不随包提供。公开署名、权利归属与再分发范围待核，请勿转发。"
     }
   }
 }

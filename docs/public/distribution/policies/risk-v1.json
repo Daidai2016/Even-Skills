@@ -51,6 +51,11 @@
       "risk": "inherit",
       "reason": "取成员最高风险，检查同名和依赖冲突",
       "plan": "collection"
+    },
+    "large-format-preflight": {
+      "risk": "medium",
+      "reason": "依赖用户提供的订单和像素依据。须核对资料脱敏、比例来源、缺项及误判风险。",
+      "plan": "standard-skill"
     }
   }
 }

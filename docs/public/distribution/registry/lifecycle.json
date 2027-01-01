@@ -65,6 +65,12 @@
       "state": "candidate",
       "kind": "collection",
       "related": []
+    },
+    "large-format-preflight": {
+      "scope": "independent",
+      "state": "candidate",
+      "kind": "standard-skill",
+      "related": []
     }
   }
 }

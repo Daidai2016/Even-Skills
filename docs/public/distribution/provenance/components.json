@@ -158,6 +158,21 @@
       ],
       "redistribution": "pending",
       "reviewStatus": "pending"
+    },
+    "large-format-preflight": {
+      "componentId": "large-format-preflight",
+      "origin": "original",
+      "sourceCommit": "b4d828810f25b4e6cb3c4ee5c7adc6c6d348ee23",
+      "recipeSHA256": "89985da33cb2e3243770ad320423d3c48a04a6c878f469b83ed41459dccc55e4",
+      "author": "待核",
+      "license": "待核",
+      "licenseFiles": [],
+      "attribution": "本仓独立编写的预检规则与合成示例。订单、图片、字体和供应商规格由使用者自行取得授权，不随包提供。公开署名、权利归属与再分发范围待核，请勿转发。",
+      "externalResources": [
+        "用户订单、图像与供应商规格"
+      ],
+      "redistribution": "pending",
+      "reviewStatus": "pending"
     }
   }
 }

@@ -10,6 +10,7 @@
 
 | 组件 | 可核对的依据 | 分享前要做什么 |
 | --- | --- | --- |
+| [大画面制作与交付预检](skills/large-format-preflight.md) | 本仓原创规则与合成样例，公开署名及权属待核 | 订单和图片另核，商用与再分发均待确认 |
 | Blender 产品摄影与包装 | [MIT 许可原文](../../AI_Skills/even-blender/LICENSE.txt)，署名 blender-skills contributors | 保留原版权与许可文本，工程模型、字体及贴图另查 |
 | 照片故事化转绘 | [技法来源与 MIT 声明](../../AI_Skills/Graphic_Design/references/routes/photo-story/NOTICE.txt)，列出 iotate/photo-story 的具体修订及参考文件 | 随相关技法资料保留声明，分别确认照片和其他插件文件的许可 |
 | 东方仙侠视觉导演 | [随附说明](../../AI_Skills/xianxia-visual-director-main/README.md)指向 liyue-aigc/xianxia-visual-director，注明暂未附带开源许可证 | 暂列来源展示，授权范围确认前不纳入独立发行包 |

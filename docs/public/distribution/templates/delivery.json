@@ -26,5 +26,9 @@
   "codex-design-workflows": [
     "工作流插件试用",
     "按 EXAMPLES.md 输入虚构实验，核查可选脚本的只读结果。"
+  ],
+  "large-format-preflight": [
+    "大画面交付预检",
+    "按 README.md 输入三块画板的订单，核对第三块高度差和双轴有效 PPI。"
   ]
 }

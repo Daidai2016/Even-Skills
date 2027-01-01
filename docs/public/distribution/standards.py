@@ -56,7 +56,9 @@ def plan(entries, key):
     info = risk(entries, key)
     rules = config("policies/acceptance-v2", 2)
     contract = config("contracts/test-plan-v1")
-    template = config("test-plans/" + info["plan"])
+    # New single-component recipes need their own host and recovery checks.
+    name = "components/" + key if item.get("buildRules") == "1.4.0" else info["plan"]
+    template = config("test-plans/" + name)
     kit.require(set(contract["required"]) <= template.keys() and template["profile"] == info["plan"]
                 and template["staticOnly"] is (info["plan"] == "photoshop-batch")
                 and rules["publish"] is False and rules["stages"] == ["structure", *readiness.PROOF],

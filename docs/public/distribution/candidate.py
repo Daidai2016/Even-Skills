@@ -12,7 +12,7 @@ import zipfile
 
 import profiles
 
-VERSION = "1.6.0"
+VERSION = "1.6.1"
 TEMPLATE_COMMIT = ContextVar("template_commit", default=None)
 # New rules cannot silently reclassify an existing candidate.
 LEGACY_IDS = frozenset({
@@ -322,13 +322,59 @@ def metadata(commit, item, entry):
     return result
 
 
+def offline_guide(item, data, *, nested=False):
+    """Pick reviewed usage sections from a pinned source guide, excluding development notes."""
+    guide = offline(data)
+    if "guideSections" not in item:
+        return re.sub(r"(?m)^#", "##", guide) if nested else guide
+    titles = item["guideSections"]
+    require(item.get("buildRules") == "1.4.0" and isinstance(titles, list) and titles
+            and all(isinstance(t, str) and t.strip() for t in titles) and len(set(titles)) == len(titles),
+            "离线说明章节配置无效")
+    sections = {}
+    current = None
+    fence = None
+    prefix = "#" if nested else ""
+    for line in guide.splitlines():
+        # A sample may contain Markdown headings, even the selected title itself.
+        if fence:
+            if current is not None:
+                current.append(line)
+            closing = re.fullmatch(r" {0,3}(`+|~+)[ \t]*", line)
+            if closing and closing[1].startswith(fence):
+                fence = None
+            continue
+        marker = re.fullmatch(r" {0,3}(`{3,}|~{3,})(.*)", line)
+        if marker and (marker[1][0] == "~" or "`" not in marker[2]):
+            fence = marker[1]
+        heading = re.fullmatch(r" {0,3}(#{1,2})(?:[ \t]+(.*))?", line)
+        if heading:
+            current = None
+            if heading[1] == "##":
+                title = re.sub(r"[ \t]+#+[ \t]*$", "", heading[2] or "").strip()
+                current = []
+                sections.setdefault(title, []).append(current)
+        elif current is not None:
+            current.append(re.sub(r"^( {0,3})(#{3,6})(?=[ \t]|$)", r"\1" + prefix + r"\2", line))
+    require(fence is None, "说明代码块未闭合")
+    blocks = []
+    for title in titles:
+        matches = sections.get(title, [])
+        body = "\n".join(matches[0]).strip() if len(matches) == 1 else ""
+        require(body, "说明章节缺失、重复或为空")
+        blocks.append(prefix + "## " + title + "\n\n" + body)
+    old = item["entry"] if item["type"] == "jsx" else "AI_Skills/" + item["id"] + "/"
+    new = PurePosixPath(old).name if item["type"] == "jsx" else item["id"] + "/"
+    return "\n\n".join(blocks).replace("`" + old + "`", "`" + new + "`")
+
+
 def component(commit, item):
     require(item.get("status") == "preview", item.get("hold") or "暂不支持构建")
     source = inputs(commit, item)
     path = item["entry"]
     # Plugins carry a dedicated install guide and follow the Windows script policy.
     dedicated = item["type"] == "plugin" or item.get("profile") == "video-tool"
-    guide = "" if dedicated else offline(source.pop(item["documentation"]))
+    guide = "" if dedicated else offline_guide(item, source.pop(item["documentation"]), nested=True)
     entry, files, start = profiles.assemble(item, source, require, text_ok, offline, template)
     files["CHANGELOG.md"] = (
         f"# {item['name']} · v{item['version']} r{item['revision']}\n\n"
@@ -343,7 +389,7 @@ def component(commit, item):
         "**本地候选，尚未完成独立宿主验收和对外授权核对。请勿转发。**\n\n"
         f"[查看入口]({entry}) · [来源与使用范围](THIRD_PARTY.md) · [修订记录](CHANGELOG.md) · [构建记录](PACKAGE.json)\n\n"
         f"## 试用条件\n\n{'、'.join(item['dependencies'])}。\n\n{start}\n\n"
-        + re.sub(r"(?m)^#", "##", guide)).encode()
+        + guide).encode()
     return files
 
 

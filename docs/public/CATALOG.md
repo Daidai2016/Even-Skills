@@ -2,14 +2,17 @@
 
 [首页](../../README.md) · [下载与本地试用](DOWNLOAD.md) · [安装指南](INSTALL.md) · [插件结构](plugins/README.md) · [来源与许可](THIRD_PARTY.md)
 
+[大画面制作与交付预检](skills/large-format-preflight.md) 的源码说明保留开发时的状态。当前已登记为[独立候选 v0.1.0-r1](distribution/recipes/large-format-preflight/v0.1.0-r1.json)，尚未发布，未加入已有合集。
+
 查看[专项验收与风险分级](distribution/ACCEPTANCE.md)可了解每类组件需要验证的范围。合集按成员最高风险处理。
 
 用[送审条件与历史检查](distribution/REHEARSAL.md)区分当前候选、已替代修订和暂缓项。可构建仅表示能在本地组装，实际效果及再分发许可仍需分别核实。
 
-本页按源码中的七个入口列出。工作流同时提供技能和插件入口，只计一次。插件与独立技能分别标注版本。可在[下载页](DOWNLOAD.md)查看五个独立技能候选包和两个插件候选包的构建方式。
+本页按源码中的八个入口列出。工作流同时提供技能和插件入口，只计一次。插件与独立技能分别标注版本。可在[下载页](DOWNLOAD.md)查看六个独立技能候选包和两个插件候选包的构建方式。
 
 | 技能 ID 与用法 | 获取范围 | 主要依赖或限制 | 独立验收 |
 | --- | --- | --- | --- |
+| [large-format-preflight](skills/large-format-preflight.md) | [完整目录](../../AI_Skills/large-format-preflight/) | 独立候选 v0.1.0 r1，手动核对订单，无需脚本 | 宿主待验证 |
 | [chinese-lettering](skills/chinese-lettering.md) | [完整目录](../../AI_Skills/chinese-lettering/) | 文字方案可先试，出图另需图像工具 | 待验证 |
 | [image-prompt-reverse](skills/image-prompt-reverse.md) | [完整目录](../../AI_Skills/image-prompt-reverse/) | 读图能力，保留 references | 待验证 |
 | [xianxia-visual-director](skills/xianxia-visual-director.md) | [内层目录](../../AI_Skills/xianxia-visual-director-main/xianxia-visual-director/) | 来源说明未附开源许可，暂列展示 | 待核权 |
