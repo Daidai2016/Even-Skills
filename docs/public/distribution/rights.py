@@ -48,7 +48,9 @@ def init(entries, key):
     row = policy(key, source)
     form = dict(identity=identity(entries, key, source, row), reviewedOn=None, expiresOn=None,
                 uses=dict.fromkeys(USES, "pending"), evidence={})
-    root = create(folder(key, row), {"REVIEW.json": kit.encode(form),
+    guide = kit.local(kit.HERE / "templates" / "rights-review.md").read_bytes()
+    kit.text_ok(guide)
+    root = create(folder(key, row), {"REVIEW.json": kit.encode(form), "CHECKLIST.md": guide,
                                     **{k: v.encode() for k, v in NOTES.items()}})
     kit.local(root / "evidence").mkdir()
     return root
@@ -70,12 +72,12 @@ def review(root, expected):
     limits = ["local-" + k + "-" + v for k, v in form["uses"].items() if v in ("restricted", "prohibited")]
     if kit.encode(form["identity"]) != kit.encode(expected):
         return "stale", None, limits
-    if form["reviewedOn"] is None:
-        return "pending", None, limits
     today = date.today()
-    kit.require(day(form["reviewedOn"]) <= today, "复核日期不能在未来")
     if form["expiresOn"] is not None and day(form["expiresOn"]) < today:
         return "expired", None, limits
+    if form["reviewedOn"] is None:
+        return "pending", None, limits
+    kit.require(day(form["reviewedOn"]) <= today, "复核日期不能在未来")
     files = form["evidence"]
     proof = kit.local(root / "evidence")
     kit.require(isinstance(files, dict) and 0 < len(files) <= 32
@@ -126,3 +128,53 @@ def status(entries, key):
         issues.extend(member + "/" + issue for issue in status(entries, member)["blockers"])
     return dict(result, blockers=list(dict.fromkeys(issues)), author=source["author"], license=source["license"],
                 attribution=source["attribution"], externalResources=source["externalResources"])
+
+
+def local_decision(key, ref):
+    """Never include local paths, evidence names, note contents or private identifiers."""
+    kit.require(re.fullmatch(r"r[1-9][0-9]{0,8}", ref), "复核编号无效")
+    root = folder(key, {"reviewRef": ref})
+    if not root.exists():
+        return None
+    form = read_json(root / "REVIEW.json")
+    bound = form["identity"]
+    kit.require(bound["id"] == key and bound["repository"] == kit.REPOSITORY
+                and bound["reviewRef"] == ref and bound["publish"] is False, "授权记录不匹配")
+    validate(form["uses"])
+    expiry = form["expiresOn"]
+    remaining = (day(expiry) - date.today()).days if expiry is not None else None
+    return dict(uses=form["uses"], expiresOn=expiry, daysLeft=remaining,
+                basis=bound["basisSHA256"], source=bound["sourceCommit"], recipe=bound["recipeSHA256"])
+
+
+def overview(entries, key, against=None):
+    report = status(entries, key)
+    ref = report["reviewRef"]
+    changes = {}
+    expiry, days, different = None, None, []
+    if report["localState"] not in ("invalid", "missing"):
+        try:
+            local = local_decision(key, ref)
+            expiry, days = local["expiresOn"], local["daysLeft"]
+            different = [k for k in USES if report["uses"][k] != local["uses"][k]]
+            if against is not None:
+                prior = local_decision(key, against)
+                kit.require(prior and against != ref, "缺少另一份授权记录")
+                changes = dict(uses=[k for k in USES if local["uses"][k] != prior["uses"][k]],
+                               changed=[k for k in ("basis", "source", "recipe", "expiresOn")
+                                        if local[k] != prior[k]])
+        except standards.ERRORS:
+            if against is not None:
+                raise ValueError("无法比较指定授权记录") from None
+            report["localState"] = "invalid"
+            report["blockers"].append("rights-invalid")
+    elif against is not None:
+        raise ValueError("当前授权记录缺失或无效")
+    item = entries[key]
+    pending = item.get("licenseStatus", "pending") == "pending"
+    return dict(id=key, reviewRef=ref, publicUses=report["uses"], localState=report["localState"],
+                differences=different, expiresOn=expiry, daysLeft=days,
+                expiry="unspecified" if days is None else "expired" if days < 0 else "due-soon" if days <= 30 else "current",
+                against=against, changes=changes, blockers=report["blockers"],
+                packageDeclaration="pending" if pending else "check-notice",
+                needsNewRevision=pending and not report["blockers"], publish=False)

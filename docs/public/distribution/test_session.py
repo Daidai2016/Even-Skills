@@ -4,6 +4,7 @@ import re
 import secrets
 
 import acceptance
+import host_review
 import candidate as kit
 from local_output import create, identifier, read_json
 import readiness
@@ -52,7 +53,15 @@ def start(entries, row):
     plan = standards.plan(entries, row["id"])
     kit.require(not plan["restricted"] and row["state"] == "current" and not row["withdrawn"],
                 "需要有效且允许试用的候选")
-    folder = create(location(row) / new_id(), forms(row, plan))
+    task = new_id()
+    files = forms(row, plan)
+    if host_review.enrolled(row["id"]):
+        data = host_review.cases(entries, plan)
+        files.update(host_review.forms(data, task))
+        result = kit.encode(dict(binding(row, plan), caseSHA256=kit.sha(kit.encode(data)),
+                                 task=task, results=dict.fromkeys(plan["checks"], "pending")))
+        files["RESULT.json"] = result
+    folder = create(location(row) / task, files)
     kit.local(folder / "evidence").mkdir()
     return folder
 
@@ -70,10 +79,21 @@ def status(entries, row):
     if result["policySHA256"] != plan["policySHA256"]:
         return dict(state="stale")
     expected = forms(row, plan)
-    for name, data in expected.items():
+    bound = binding(row, plan)
+    detailed = host_review.enrolled(row["id"])
+    data = None
+    if detailed and "caseSHA256" in result:
+        data = host_review.cases(entries, plan)
+        bound.update(caseSHA256=kit.sha(kit.encode(data)), task=path.name)
+        if result["caseSHA256"] != bound["caseSHA256"] or result["task"] != path.name:
+            return dict(state="stale")
+        expected.update(host_review.forms(data, path.name))
+    elif detailed and ((path / "CASE_RESULTS.json").exists() or (path / "REVIEW.md").exists()):
+        return dict(state="stale")
+    for name, content in expected.items():
         if name.endswith(".md"):
             f = kit.local(path / name)
-            kit.require(f.is_file() and f.stat().st_size == len(data) and f.read_bytes() == data,
+            kit.require(f.is_file() and f.stat().st_size == len(content) and f.read_bytes() == content,
                         "验收步骤已改变")
     env = read_json(path / "ENVIRONMENT.json", 4096)
     checks = result["results"]
@@ -83,13 +103,18 @@ def status(entries, row):
                 and set(env) == set(spec["environment"])
                 and all(re.fullmatch(r"[a-z0-9][a-z0-9.-]{0,47}", v) for v in env.values()),
                 "验收结果或环境编号无效")
-    if kit.encode(result) != kit.encode(dict(binding(row, plan), results=checks)):
+    if kit.encode(result) != kit.encode(dict(bound, results=checks)):
         return dict(state="stale")
     state = "complete"
     if "failed" in checks.values():
         state = "failed"
     elif set(checks.values()) != {"passed"} or any(v in ("pending", "failed", "unknown") for v in env.values()):
         state = "pending"
+    if data:
+        return host_review.inspect(path, data, env, result, state)
+    # Preserve old pending snapshots, but never promote a legacy four-box task.
+    if detailed and state == "complete":
+        state = "stale"
     return dict(state=state, session=path.name, results=checks,
                 digest=kit.sha(kit.encode([env, result])))
 

@@ -51,5 +51,11 @@
     "ready-for-review",
     "superseded"
   ],
-  "publish": false
+  "publish": false,
+  "optionalRecordFields": [
+    "reviewBinding"
+  ],
+  "optionalEvidenceFields": [
+    "reviewBinding"
+  ]
 }

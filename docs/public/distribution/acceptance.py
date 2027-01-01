@@ -7,6 +7,7 @@ import subprocess
 import sys
 
 import candidate as kit
+import host_review
 from local_output import identifier, refresh
 
 STAGES = ("structure", "simulation", "host", "manualReview", "licenseReview")
@@ -29,9 +30,10 @@ def directory(identity):
     return kit.extended(root) if len(str(root)) > 155 else root
 
 
-def latest_records(identity):
+def latest_records(identity, *, unused_ref=None):
     root = directory(identity)
     latest = {}
+    used = set()
     if root.exists():
         kit.require(root.is_dir(), "验收目录冲突")
         for path in sorted(root.glob("*.json")):
@@ -42,12 +44,20 @@ def latest_records(identity):
                         and obj["identity"] == identity and obj["stage"] in STAGES
                         and obj["result"] in RESULTS, "验收记录身份或内容变化")
             datetime.strptime(obj["testedAt"], "%Y-%m-%dT%H:%M:%S.%fZ")
-            kit.require(set(obj) == {"identity", "stage", "result", "evidence", "testedAt"}
+            fields = {"identity", "stage", "result", "evidence", "testedAt"}
+            kit.require(set(obj) in (fields, fields | {"reviewBinding"})
                         and re.fullmatch(r"[a-z][a-z0-9-]{1,47}", obj["evidence"]), "证据编号无效")
             stage = obj["stage"]
+            ref = obj["evidence"]
+            if "reviewBinding" in obj:
+                kit.require(stage in ("host", "manualReview", "licenseReview") and obj["result"] == "passed"
+                            and isinstance(obj["reviewBinding"], dict) and ref not in used,
+                            "专项证据重复或关联无效")
+            used.add(ref)
             kit.require(stage not in latest or latest[stage]["testedAt"] < obj["testedAt"],
                         "同一阶段出现冲突时间")
             latest[stage] = dict(obj, recordSHA256=kit.sha(raw))
+    kit.require(unused_ref not in used, "证据编号已登记，请为本次复核使用新编号")
     return latest
 
 
@@ -63,7 +73,15 @@ def record(row, stage, result, evidence):
     kit.require(re.fullmatch(r"[a-z][a-z0-9-]{1,47}", evidence), "只接受简短脱敏证据编号")
     identifier(evidence)  # The same value must be usable as a proof directory.
     now = datetime.now(timezone.utc).strftime("%Y-%m-%dT%H:%M:%S.%fZ")
-    raw = kit.encode(dict(identity=identity, stage=stage, result=result, evidence=evidence, testedAt=now))
+    obj = dict(identity=identity, stage=stage, result=result, evidence=evidence, testedAt=now)
+    if result == "passed" and stage in ("host", "manualReview", "licenseReview") and host_review.enrolled(row["id"]):
+        import readiness
+        commit, entries = kit.load()
+        current = readiness.collect(commit, entries, row["id"])[0]
+        kit.require(current["identity"] == identity, "候选已经变化")
+        obj["reviewBinding"] = host_review.link(entries, current, stage)
+        latest_records(identity, unused_ref=evidence)
+    raw = kit.encode(obj)
     root = directory(identity)
     root.mkdir(parents=True, exist_ok=True)
     path = root / (now.replace(":", "") + "-" + kit.sha(raw) + ".json")

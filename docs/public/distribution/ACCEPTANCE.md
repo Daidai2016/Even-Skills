@@ -2,7 +2,9 @@
 
 [构建工具](README.md) · [证据摘要字段](REHEARSAL.md) · [来源、交付与版本](GOVERNANCE.md) · [风险规则](policies/risk-v1.json) · [验收要求](policies/acceptance-v2.json)
 
-工具 1.5.0，待验证，仅供本地使用。以下命令在仓库根目录执行，输出均在 `work/distribution/` 内。用完整候选和授权样例副本，禁止使用客户文件。工具不安装依赖、不调用宿主、不执行包内代码。
+工具 1.7.0，待验证，仅供本地使用。以下命令在仓库根目录执行，输出均在 `work/distribution/` 内。用完整候选和授权样例副本，禁止使用客户文件。工具不安装依赖、不调用宿主、不执行包内代码。
+
+原创候选 `large-format-preflight` 另须按[逐项手册](HOST_TESTING.md)填写新任务并核对[授权依据](RIGHTS.md)。下方通用流程保留给原有组件。
 
 ## 先确定验收范围
 
@@ -38,7 +40,7 @@ python -IB docs/public/distribution/build.py test-status chinese-lettering
 
 1. 阅读 `PLAN.md`、`CHECKLIST.md`、`EXPECTED.md` 和 `RECOVERY.md`。保留这些生成文件原样。按清单逐项核对，结果写入 JSON。启动软件、安装或运行脚本前另行确认。
 2. 在 `ENVIRONMENT.json` 填宿主代号、版本、环境及样例编号。各值使用 1 至 48 位小写字母、数字、点或连字符，首字符为字母或数字。示例编号可用 `lab-a`、`sample-01`。不填用户、路径、设备序列号或密钥。
-3. 只改 `RESULT.json` 的 `results`，逐项填写 `pending`、`passed` 或 `failed`。只记录真实结论。不要改身份、来源、策略或摘要。任务目录的 `evidence/` 可放脱敏工作笔记，工具不会自动收集或提交这些材料。
+3. 只改 `RESULT.json` 的 `results`，逐项填写 `pending`、`passed` 或 `failed`。只记录真实结论。不要改身份、来源、策略或摘要。任务目录的 `evidence/` 可放脱敏工作笔记，通用任务不会自动收集或提交这些材料，逐项任务会校验同名文本附件的摘要。
 4. `pending` 表示未完成，`failed` 阻断审批。`stale` 表示身份或策略已变化，重新生成任务并按差异复验。`complete` 只说明这份表填完且项目通过，仍要分别登记验收结论并绑定证据。
 
 ## 绑定真实证据

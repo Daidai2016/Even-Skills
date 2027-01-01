@@ -1,0 +1,11 @@
+{
+  "schemaVersion": 1,
+  "repository": "Even-Skills",
+  "entries": {
+    "large-format-preflight": {
+      "profile": "standard-skill",
+      "caseCount": 16,
+      "runCount": 34
+    }
+  }
+}

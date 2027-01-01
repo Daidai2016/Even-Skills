@@ -5,6 +5,7 @@ import re
 import acceptance as acc
 import candidate as kit
 import standards
+import host_review
 from local_output import identifier, read_json
 
 POLICY = read_json(kit.HERE / "policies" / "readiness-v1.json")
@@ -45,6 +46,10 @@ def proof_data(identity, record, requirements):
     for value in summary.values():
         kit.require(re.fullmatch(r"[a-z0-9][a-z0-9.-]{0,47}", value)
                     and value not in ("pending", "unknown", "failed"), "只允许已确认的脱敏短编号")
+    if "reviewBinding" in record and stage in ("host", "manualReview"):
+        environment = record["reviewBinding"]["environment"]
+        fields = environment if stage == "host" else ("sample",)
+        kit.require(all(summary[k] == environment[k] for k in fields), "证据与验收环境不符")
     attachments = {}
     paths = list(source.iterdir())
     kit.require(2 <= len(paths) <= 9, "需提供 1 至 8 个脱敏文本附件")
@@ -66,6 +71,9 @@ def evidence(row, stage, record_sha):
     identity = row["identity"]
     record = acc.latest_records(identity)[stage]
     kit.require(record["recordSHA256"] == record_sha, "验收记录已更新，请重新核对")
+    if host_review.enrolled(row["id"]):
+        _, entries = kit.load()
+        kit.require(record.get("reviewBinding") == host_review.link(entries, row, stage), "验收依据不符")
     raw = proof_data(identity, record, row["requirementsSHA256"])
     folder = kit.local(acc.directory(identity) / "evidence")
     folder.mkdir(parents=True, exist_ok=True)
@@ -81,7 +89,7 @@ def has_proof(identity, record, requirements):
     return path.is_file() and path.stat().st_size == len(raw) and path.read_bytes() == raw
 
 
-def review(row, item, members):
+def review(row, item, members, entries=None):
     identity = row["identity"]
     state = row["state"]
     row.update(readiness="blocked", blockers=[], required=[], withdrawn=False, latest={})
@@ -118,6 +126,9 @@ def review(row, item, members):
             issues.append(stage + "-pending")
         elif stage in PROOF:
             try:
+                if host_review.enrolled(row["id"]):
+                    kit.require(record.get("reviewBinding") == host_review.link(entries, row, stage),
+                                "验收任务或授权依据已改变")
                 valid = has_proof(identity, record, row["requirementsSHA256"])
             except ERRORS:
                 valid = False
@@ -155,7 +166,7 @@ def collect(commit, entries, key=None):
         try:
             assessment = standards.risk(entries, name)
             row["risk"] = assessment["risk"]
-            review(row, item, [done[k] for k in item.get("members", [])])
+            review(row, item, [done[k] for k in item.get("members", [])], entries)
             if assessment["restricted"] and not item.get("hold"):
                 row.update(readiness="blocked", blockers=["restricted"], state="blocked")
         except ERRORS:

@@ -1,5 +1,7 @@
 """CLI entry points for offline governance. No installation or publication commands."""
 import candidate as kit
+import acceptance_summary
+import host_review
 import comparison
 import lifecycle
 import registration
@@ -14,6 +16,8 @@ import test_session
 import trial
 
 ACTIONS = {
+    "test-cases": "查看逐项真机案例", "test-review": "核对实测任务及附件",
+    "acceptance-summary": "汇总候选验收与授权状态，默认只读",
     "sandbox": "建立本地空白实验目录", "lifecycle": "查看开发状态及来源范围",
     "versions": "查询已冻结版本", "version-impact": "核对共享来源与关联合集",
     "version-check": "复建全部登记版本并核对当前指针", "version-draft": "生成本地新增版本提案",
@@ -41,6 +45,10 @@ def register(commands):
             sub.add_argument("id", nargs="?" if optional else None)
         if action == "sandbox":
             sub.add_argument("--kind", choices=sorted(registration.TYPES))
+        elif action == "acceptance-summary":
+            sub.add_argument("--save", action="store_true", help="刷新本机汇总文件")
+        elif action == "rights":
+            sub.add_argument("--against", help="与本机另一份授权记录比较，须指定组件")
         elif action == "rebuild":
             sub.add_argument("version")
             sub.add_argument("--save", action="store_true", help="另存至本地 rebuilds 目录")
@@ -80,10 +88,20 @@ def execute(args, commit, entries, cli):
         kit.require(not entries[key].get("hold"), "暂缓组件禁止复建")
         name, data, _ = versions.rebuild(key, args.version, args.save)
         return show(dict(name=name, zipSHA256=kit.sha(data), saved=args.save, publish=False))
+    if action == "test-cases":
+        kit.require(host_review.enrolled(key), "尚无逐项案例，请查看 test-plan")
+        return show(host_review.cases(entries, standards.plan(entries, key)))
+    if action == "acceptance-summary":
+        report = acceptance_summary.summary(commit, entries, key)
+        if args.save:
+            acceptance_summary.save(report)
+        return show(report)
     if action == "rights-init":
         return print("本地授权核对表", rights.init(entries, key))
     if action in ("rights", "rights-check"):
-        rows = [rights.status(entries, k) for k in keys]
+        against = getattr(args, "against", None)
+        kit.require(against is None or key, "比较须指定组件")
+        rows = [dict(rights.status(entries, k), review=rights.overview(entries, k, against)) for k in keys]
         return show(rows, action == "rights" or not any(row["blockers"] for row in rows))
     if action == "standards":
         return show(standards.check(entries, cli().distribution_commands))
@@ -120,6 +138,9 @@ def execute(args, commit, entries, cli):
         by_id = {r["id"]: r for r in readiness.collect(commit, selected)}
         return print("仅完成本地文件还原，未启动宿主", trial.start(commit, entries, by_id, key))
     rows = readiness.collect(commit, entries, key)
+    if action == "test-review":
+        result = acceptance_summary.review(entries, rows[0])
+        return show(result, result["state"] == "complete")
     if action == "test-session":
         return print("待填任务", test_session.start(entries, rows[0]))
     if action == "test-status":

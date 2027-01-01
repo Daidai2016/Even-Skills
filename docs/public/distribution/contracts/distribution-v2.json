@@ -1,6 +1,6 @@
 {
   "schemaVersion": 2,
-  "toolVersion": "1.6.1",
+  "toolVersion": "1.7.0",
   "packageFormats": [
     1,
     2
@@ -99,6 +99,9 @@
     "rebuild",
     "rights",
     "rights-init",
-    "rights-check"
+    "rights-check",
+    "test-cases",
+    "test-review",
+    "acceptance-summary"
   ]
 }

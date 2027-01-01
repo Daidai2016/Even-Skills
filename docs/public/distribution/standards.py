@@ -93,6 +93,7 @@ def output(*parts):
 
 def check(entries, commands):
     import acceptance
+    import host_review
     import provenance
     import lifecycle
     import rights
@@ -112,10 +113,14 @@ def check(entries, commands):
     for name in ("registry/versions", "registry/lifecycle", "provenance/rights",
                  "policies/risk-v1", "provenance/components", "provenance/notices", "provenance/dependencies"):
         kit.require(registry(name).keys() == entries.keys(), "组件登记清单不完整 " + name)
+    enrolled = registry("policies/host-review-v1")
+    kit.require(enrolled and enrolled.keys() <= entries.keys(), "专项案例登记无效")
     for key, item in entries.items():
         fields = "bundleRequired" if "members" in item else "componentRequired"
         kit.require(set(dist[fields]) <= item.keys() and item["publish"] is False, "组件字段缺失")
-        plan(entries, key)
+        task = plan(entries, key)
+        if host_review.enrolled(key):
+            host_review.cases(entries, task)
         rights.policy(key, provenance.entry(entries, key))
         lifecycle.entry(entries, key)
         versions.current(entries, key)
