@@ -131,6 +131,75 @@ class Preflight(unittest.TestCase):
         for prompt, expected, notes in CASES["manual"]:
             self.assertTrue(prompt and notes and expected in ("PASS", "FAIL", "WARN", "UNKNOWN"))
 
+    def test_delivery_rules(self):
+        entry = (SKILL / "SKILL.md").read_text("utf8")
+        refs = SKILL / "references"
+        template = (refs / "report-template.md").read_text("utf8")
+        checklist = (refs / "production-checklist.md").read_text("utf8")
+        self.assertIn("v0.1.1", entry)
+        for label in ("成品尺寸", "制作比例", "尺寸容差", "出血要求", "颜色模式", "目标 ICC",
+                      "ICC 嵌入要求", "最低有效 PPI", "字体处理要求", "链接及嵌入要求", "输出格式及供应商要求"):
+            self.assertIn(label, entry)
+            self.assertIn("| " + label + " |", template)
+        for label in ("颜色模式", "目标 ICC", "ICC 嵌入要求"):
+            self.assertIn("| " + label + " |", checklist)
+        for phrase in ("不主动试算", "不参与对单", "版式比例不能推定位图放大倍数",
+                       "设计放置有效 PPI", "像素未变", "禁止自动纠正数值"):
+            self.assertIn(phrase, entry)
+        for phrase in ("位图实际放大倍数", "像素未变", "不得再次换算"):
+            self.assertIn(phrase, (refs / "resolution.md").read_text("utf8"))
+        for phrase in ("不主动试算", "禁止擅自乘除系数", "宿主画布倍率"):
+            self.assertIn(phrase, (refs / "size-and-scale.md").read_text("utf8"))
+
+    def test_regression_prompts_and_reference_data(self):
+        # Validate the fixtures, not a model's adherence to the instructions.
+        rows = CASES["regression"]
+        required = {f"{group}-{i}" for group, count in
+                    (("ppi", 4), ("icc", 3), ("scale", 2), ("units", 2), ("complete", 1))
+                    for i in range(1, count + 1)}
+        self.assertEqual({row[0] for row in rows}, required)
+        self.assertEqual(len(rows), len(required))
+        for key, prompt, status, rubric in rows:
+            self.assertTrue(prompt.strip() and rubric.strip())
+            self.assertIn(status, ("PASS", "FAIL", "WARN", "UNKNOWN"))
+            if key.startswith("units-"):
+                report = prompt[prompt.index("ARTBOARD-AUDIT/1"):]
+                [(idx, name, actual)] = parse(report)
+                ratio = 1000 if key == "units-1" else 100
+                self.assertEqual(tuple(n * ratio for n in actual), (800, 2000))
+                self.assertEqual(status, "WARN")
+                self.assertIn("画布倍率", rubric)
+            if key.startswith("icc-"):
+                self.assertIn("嵌入", rubric)
+                self.assertEqual(status, "UNKNOWN")
+
+    def test_bitmap_reference_answers(self):
+        cases = {key: (prompt, status, rubric) for key, prompt, status, rubric in CASES["regression"]}
+        for key in ("ppi-1", "ppi-2", "ppi-4"):
+            self.assertEqual(cases[key][1], "UNKNOWN")
+        prompt, status, rubric = cases["ppi-3"]
+        # Check the rubric against the image's own two factors, independent of layout scale.
+        values = re.findall(r"([0-9]+) (?:PPI|倍)", prompt)
+        start, horizontal, vertical, minimum = map(positive, values)
+        self.assertIn("像素未变", prompt)
+        x, y = start / horizontal, start / vertical
+        self.assertGreaterEqual(x, minimum)
+        self.assertLess(y, minimum)
+        self.assertEqual(status, "FAIL")
+        self.assertIn(f"水平 {x} PPI，垂直 {y} PPI，仅纵轴低 {minimum - y} PPI", rubric)
+        prompt, status, rubric = cases["complete-1"]
+        effective, minimum = map(positive, re.findall(r"([0-9]+) PPI", prompt))
+        self.assertGreaterEqual(effective, minimum)
+        self.assertEqual(status, "PASS")
+        self.assertIn("不再次", rubric)
+
+    def test_unknown_scale_reference_answers(self):
+        cases = {key: (status, rubric) for key, _, status, rubric in CASES["regression"]}
+        for key in ("scale-1", "scale-2"):
+            self.assertEqual(cases[key][0], "UNKNOWN")
+        self.assertIn("不推定或主动试算", cases["scale-1"][1])
+        self.assertIn("不把它用于正式对单", cases["scale-2"][1])
+
     def test_reject_negative_tolerance(self):
         row = CASES["size"][0].copy()
         row[7] = -1
