@@ -8,11 +8,11 @@
 
 如需在隔离环境核验候选，参阅[本地交付预演](distribution/REHEARSAL.md)。`prepare` 生成带校验器与说明的本地副本。当前没有对外发布的分发包。
 
-目前提供源码与本地候选构建。没有发布预构建 ZIP。大画面交付预检为 v0.1.1 r1，其余五个独立技能候选为 v0.1.0 r1，授权均待核。
+目前提供源码与本地候选构建。没有发布预构建 ZIP。大画面交付预检的登记版本为 v0.1.1 r1，其余五个独立技能候选为 v0.1.0 r1，授权均待核。
 
 | 任务 | 源码 | 本地构建 ID | 所需条件 |
 | --- | --- | --- | --- |
-| [大画面交付预检](skills/large-format-preflight.md) | [v0.1.1 候选源码](../../AI_Skills/large-format-preflight/) | `large-format-preflight` | 手动输入订单或粘贴脱敏画板报告 |
+| [大画面交付预检](skills/large-format-preflight.md) | [开发目录 v0.1.2（未登记）](../../AI_Skills/large-format-preflight/) | `large-format-preflight` | 手动输入订单或粘贴脱敏画板报告 |
 | [比较中文标题的字形](skills/chinese-lettering.md) | [中文艺术字](../../AI_Skills/chinese-lettering/) | `chinese-lettering` | 手动调用，出图另需图像工具 |
 | [从图片提炼绘图描述](skills/image-prompt-reverse.md) | [图片提示词反推](../../AI_Skills/image-prompt-reverse/) | `image-prompt-reverse` | 可读图的助手 |
 | [产品摄影与包装](skills/even-blender.md) | [Blender 技能](../../AI_Skills/even-blender/) | `even-blender` | 文字评审可单用，执行场景另需 Blender 与接口 |
@@ -20,7 +20,7 @@
 
 ## 大画面制作与交付预检 · v0.1.1-r1
 
-[当前候选](distribution/recipes/large-format-preflight/v0.1.1-r1.json)锁定源码提交 `a6292b9`，仅供本地回归。真机、人工和授权核对尚未完成。原[历史候选](distribution/recipes/large-format-preflight/v0.1.0-r1.json)未通过真机验收。旧版可能误推位图倍率或漏列目标 ICC。
+[当前候选](distribution/recipes/large-format-preflight/v0.1.1-r1.json)锁定源码提交 `a6292b9`，仅供本地回归。该候选已做宿主回归，尚未正式登记人工审核和授权结论。复建请使用冻结记录，当前开发目录已更新。原[历史候选](distribution/recipes/large-format-preflight/v0.1.0-r1.json)未通过真机验收。旧版可能误推位图倍率或漏列目标 ICC。
 
 从仓库根目录使用 Python 3.10 或更新版本。`build` 和 `verify` 使用当前候选，`version-check` 比对全部登记版本。`rebuild` 按版本分别还原，保留独立的 ZIP、校验文件和报告。
 

@@ -136,12 +136,12 @@ class Preflight(unittest.TestCase):
         refs = SKILL / "references"
         template = (refs / "report-template.md").read_text("utf8")
         checklist = (refs / "production-checklist.md").read_text("utf8")
-        self.assertIn("v0.1.1", entry)
+        self.assertIn("v0.1.2", entry)
         for label in ("成品尺寸", "制作比例", "尺寸容差", "出血要求", "颜色模式", "目标 ICC",
-                      "ICC 嵌入要求", "最低有效 PPI", "字体处理要求", "链接及嵌入要求", "输出格式及供应商要求"):
+                      "ICC 嵌入要求", "文件实际嵌入状态", "最低有效 PPI", "字体处理要求", "链接及嵌入要求", "输出格式及供应商要求"):
             self.assertIn(label, entry)
             self.assertIn("| " + label + " |", template)
-        for label in ("颜色模式", "目标 ICC", "ICC 嵌入要求"):
+        for label in ("颜色模式", "目标 ICC", "ICC 嵌入要求", "文件实际嵌入状态"):
             self.assertIn("| " + label + " |", checklist)
         for phrase in ("不主动试算", "不参与对单", "版式比例不能推定位图放大倍数",
                        "设计放置有效 PPI", "像素未变", "禁止自动纠正数值"):
@@ -229,6 +229,79 @@ class Preflight(unittest.TestCase):
         text = REPORTS[0]["tsv"]
         for newline in ("\r\n", "\r"):
             self.assertEqual(parse(text), parse(text.replace("\n", newline) + newline))
+
+
+class DeliveryExamples(unittest.TestCase):
+    @classmethod
+    def setUpClass(cls):
+        cls.guide = (HERE.parents[1] / "skills/large-format-preflight.md").read_text("utf8")
+        cls.template = (SKILL / "references/report-template.md").read_text("utf8")
+        cls.inputs = re.findall(r"```text\n(.*?)\n```", cls.guide, re.S)
+
+    def test_standalone_prompt(self):
+        self.assertEqual(len(self.inputs), 2)
+        for prompt in self.inputs:
+            self.assertEqual(prompt.splitlines()[0], "$large-format-preflight")
+        context, report = self.inputs[1].split("\nARTBOARD-AUDIT/1\n")
+        self.assertIn("订单净尺寸以 mm", context)
+        self.assertIn("制作单确认", context)
+        self.assertIn("1:10", context)
+        self.assertIn("单独粘贴报告时应追问订单和容差", self.guide)
+        self.assertEqual("ARTBOARD-AUDIT/1\n" + report, REPORTS[0]["tsv"])
+
+    def test_printed_rows_match_order_and_report(self):
+        order = self.inputs[1].split("\nARTBOARD-AUDIT/1")[0]
+        targets = re.findall(r"^(\d+) (\S+) (\d+) × (\d+)$", order, re.M)
+        limit = positive(re.search(r"±(\d+) mm", order)[1])
+        self.assertEqual(limit, 2)
+        block = self.template.split("## 2.")[1].split("## 3.")[0]
+        header, _, *rows = [line.strip("| ").split(" | ") for line in block.splitlines()
+                            if line.startswith("|")]
+        self.assertEqual([header[i] for i in (2, 4, 5, 6, 7)],
+                         [f"{key} (mm)" for key in ("设计宽高", "成品宽高", "订单宽高", "Δ宽", "Δ高")])
+        sample = REPORTS[0]["tsv"]
+        self.assertEqual(len(rows), 3)
+        for data, board, goal, line in zip(rows, parse(sample), targets, sample.splitlines()[5:], strict=True):
+            number, name, final = board
+            self.assertEqual((str(number), name), goal[:2])
+            width, height = map(positive, goal[2:])
+            dx, dy = final[0] - width, final[1] - height
+            verdict = "不符合 FAIL" if max(abs(dx), abs(dy)) > limit else "符合 PASS"
+            design = " × ".join(line.split("\t")[2:4])
+            self.assertEqual(data, [str(number), name, design, "1:10", f"{final[0]} × {final[1]}",
+                                    f"{width} × {height}", str(dx).replace("-", "−"),
+                                    str(dy).replace("-", "−"), verdict])
+
+    def test_uncertainty_in_summary_and_close(self):
+        intro, body = self.template.split("## 2.")
+        for section in (intro, body.split("## 5.")[1]):
+            self.assertIn("仅供预检，未经签样或投产批准", section)
+            self.assertIn("冲突", section)
+        for phrase in ("按画板对应净尺寸核算，出血口径待确认", "容差未提供，是否超差待确认",
+                       "按报告核算", "原始画板高度待核实", "正式对单待确认", "假设试算"):
+            self.assertIn(phrase, intro)
+        rule = (SKILL / "references/size-and-scale.md").read_text("utf8")
+        for source in (rule, body, self.guide):
+            self.assertIn("重新检查，查看并手动复制报告，按原编号复核", source)
+            self.assertNotIn("重新导出", source)
+        self.assertIn("按来源分行", rule)
+        for h, ratio, tolerance, expected in [(190, "1:10", None, "UNKNOWN"), (190, "?", 2, "UNKNOWN"),
+                                              (190, "1:10", 2, "FAIL"), (200, "1:10", 2, "PASS")]:
+            actual, _ = check_size(["来源核对", 80, h, "mm", ratio, 800, 2000, tolerance, expected])
+            self.assertEqual(actual, expected)
+
+    def test_groups_and_evidence(self):
+        for text in (self.template, (SKILL / "references/production-checklist.md").read_text("utf8")):
+            common, special = text.split("通用必查")[1].split("按工艺确认")
+            for item in ("颜色模式", "目标 ICC", "ICC 嵌入要求", "文件实际嵌入状态"):
+                self.assertEqual(common.count(f"| {item} |"), 1)
+            for item in ("待确认", "拼接", "刀模", "白墨"):
+                self.assertIn(item, special)
+
+    def test_trial_boundaries(self):
+        for phrase in ("手动点名", "同名技能", "勿覆盖", "只移出本次", "宿主可能", "未点名",
+                       "全新机器", "v0.1.1-r1", "Windows 11", "v0.1.2", "正式授权待核", "禁止转发"):
+            self.assertIn(phrase, self.guide)
 
 
 def add_case(name, func):
