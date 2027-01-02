@@ -1,5 +1,7 @@
 # 技能目录
 
+[快速上手](QUICKSTART.md) · [图解示例](PREVIEWS.md) · [兼容性](COMPATIBILITY.md) · [使用与授权](../../LICENSE)
+
 [首页](../../README.md) · [下载与本地试用](DOWNLOAD.md) · [安装指南](INSTALL.md) · [插件结构](plugins/README.md) · [来源与许可](THIRD_PARTY.md)
 
 [大画面制作与交付预检](skills/large-format-preflight.md) 已登记[当前候选 v0.1.3-r1](distribution/recipes/large-format-preflight/v0.1.3-r1.json)。已在单一宿主环境完成回归，已知输出限制见[维护清单](MAINTENANCE.md)。[历史候选 v0.1.2-r1](distribution/recipes/large-format-preflight/v0.1.2-r1.json)真机回归未通过，独立复制表格可能丢失单位。[历史候选 v0.1.1-r1](distribution/recipes/large-format-preflight/v0.1.1-r1.json) 已做该版真机回归，正式审核和授权待核。[旧候选 v0.1.0-r1](distribution/recipes/large-format-preflight/v0.1.0-r1.json) 未通过真机验收。四个修订均未加入合集或对外发布。

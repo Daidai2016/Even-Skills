@@ -1,0 +1,21 @@
+Even-Skills 使用与授权范围
+
+首页（README.md） · 逐项来源与许可（docs/public/THIRD_PARTY.md） · 组件来源清单（docs/public/distribution/provenance/components.json）
+
+本仓库没有统一的开源许可证。本页汇总已记录的授权范围，不新增、撤销或替代任何文件的许可。公开下载入口仅说明源码的获取方式。
+
+如何判断某个文件能否使用
+
+情况　核对方法
+文件或目录附有许可　先确认许可覆盖的文件，再按原文核对使用、修改、署名和分发条件。
+未注明许可或标为待核　本仓未确认个人试用、商业项目、修改和转发的统一权限。需要相关许可时，请先向权利人确认具体用途。
+标为内部验收或暂缓　此处没有提供对外发行授权。校验值、构建成功和测试记录只说明对应的技术状态。
+
+本仓需要单独核对的内容
+
+- Blender 相关文件请按原始 MIT 文本（AI_Skills/even-blender/LICENSE.txt）确认适用范围，并保留声明。
+- 照片转绘的技法来源和许可（AI_Skills/Graphic_Design/references/routes/photo-story/NOTICE.txt）只针对其中列明的材料。插件其他内容需逐项核对。
+- 东方仙侠视觉导演来源说明（AI_Skills/xianxia-visual-director-main/README.md）未附开源许可，仅列为展示。大画面交付预检候选仅供内部验收。
+- 中文艺术字、图片提示词反推和创意实验评审尚待核实。视频转换程序、依赖、模型权重和输入素材分别核对。
+
+如需核对权限，请提供组件名、文件路径、版本、使用场景，以及是否修改、交付源码或再次分发。可以通过 Issues（https://github.com/Daidai2016/Even-Skills/issues） 询问公开的来源信息。请勿上传客户资料或授权凭证。

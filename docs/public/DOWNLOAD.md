@@ -1,6 +1,36 @@
 # 技能下载与本地试用
 
-[首页](../../README.md) · [全部技能](CATALOG.md) · [安装说明](INSTALL.md) · [构建与校验](distribution/README.md)
+[首页](../../README.md) · [快速上手](QUICKSTART.md) · [图解示例](PREVIEWS.md) · [兼容性](COMPATIBILITY.md) · [常见问题](FAQ.md)
+
+**[下载全部源码 ZIP](https://github.com/Daidai2016/Even-Skills/archive/refs/heads/main.zip)**　[查看技能目录](CATALOG.md) · [详细安装说明](INSTALL.md) · [使用与授权](../../LICENSE)
+
+此链接下载 GitHub 上 `main` 分支的源码，内容会随提交更新。需要复现特定版本时请记录提交号。当前没有已发布的独立 ZIP。下方的示意图和练习可直接阅读。
+
+## 只取一个技能
+
+解压源码 ZIP，按下表找到所需目录。目录链接用于浏览文件。独立技能要保留整个文件夹及内部结构，插件和视频工具另有要求。只查看或复制允许使用的源码无需运行构建命令。
+
+| 名称与用法 | 源码或配套说明 | 需要准备什么 |
+| --- | --- | --- |
+| [白无常中文艺术字](skills/chinese-lettering.md) | [中文艺术字目录](../../AI_Skills/chinese-lettering/) | 文字方案可先读，出图另需绘图工具 |
+| [图片提示词反推](skills/image-prompt-reverse.md) | [图片反推目录](../../AI_Skills/image-prompt-reverse/) | 需读图能力，保留 references |
+| [大画面制作与交付预检](skills/large-format-preflight.md) | [预检目录](../../AI_Skills/large-format-preflight/) | v0.1.3-r1 仅内部验收，手动调用 |
+| [Blender 产品摄影与包装](skills/even-blender.md) | [产品摄影目录](../../AI_Skills/even-blender/) | 文字评审可单用，渲染另备 Blender 和接口 |
+| [照片故事化转绘](skills/photo-story.md) | [视觉插件说明](plugins/README.md) | 依赖完整视觉插件和图像编辑能力 |
+| [东方仙侠视觉导演](skills/xianxia-visual-director.md) | [来源说明](../../AI_Skills/xianxia-visual-director-main/README.md) | 仅展示，许可待核，暂不打包 |
+| [视频深度图与骨架转换](skills/video-depth-pose.md) | [视频工具目录](../../AI_Skills/video-depth-pose/) | 另备 Python、依赖和两组模型权重 |
+| [创意实验评审](skills/promote-creative-workflow.md) | [评审目录](../../AI_Skills/promote-creative-workflow/) | 文字评审可单用，勿与同名插件重复加载 |
+
+**插件单独处理。** 源码 ZIP 中的 `plugins/` 只有清单。照片转绘需要视觉插件的共享资料，创意实验评审可选独立技能或工作流插件。请查看[插件结构](plugins/README.md)和[安装说明](INSTALL.md)。视频转换不附模型或权重。
+
+## 本地构建和版本校验
+
+[候选 ZIP 校验值](SHA256SUMS.txt)只适用于按[登记版本](distribution/registry/versions.json)构建的同名文件，不适用于 GitHub 源码 ZIP 或单个源码文件。构建成功不代表获得发布许可。
+
+<details>
+<summary>展开维护者说明、构建命令与历史版本</summary>
+
+当前候选可用完整、未经改动的源码构建。复建历史版本时，当前源码 ZIP 可能缺少旧文件，请用包含锁定提交的完整 Git 克隆。参阅[构建与校验](distribution/README.md)。
 
 日常开发先看[维护清单](MAINTENANCE.md)。需要准备分发时，再查[开发隔离、历史复建和授权范围](distribution/DEVELOPMENT.md)。
 
@@ -94,3 +124,5 @@ python -IB docs/public/distribution/verify.py video-depth-pose
 - [东方仙侠视觉导演](skills/xianxia-visual-director.md)待确认来源授权。
 
 详见[来源与许可](THIRD_PARTY.md)。
+
+</details>

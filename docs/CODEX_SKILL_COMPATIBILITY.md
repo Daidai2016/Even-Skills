@@ -1,6 +1,8 @@
 # Codex 技能兼容与验收
 
-适用于 GPT-6.3 Astra 及后续会话。按实际工具、权限和已选技能来源判断，不按模型名称分支。通用约束在[个人规则模板](../../Even-Platform/tools/templates/codex_global_AGENTS.md)的「Even 技能兼容规则」段，仅选中适用入口后按完整 ID 查同目录 [even-compat.md](../../Even-Platform/tools/templates/even-compat.md) 的一行。部署后两文件同在个人目录，无需客户项目跨仓查文档。触发资格仍由[来源策略](SKILL_TRIGGER_POLICY.md)决定。
+仅供维护者核对工作站配置。公开源码不含下述私有平台模板，单项使用请看[快速上手](public/QUICKSTART.md)。
+
+适用于 GPT-6.3 Astra 及后续会话。按实际工具、权限和已选技能来源判断，不按模型名称分支。通用约束在私有维护平台的个人规则模板 `codex_global_AGENTS.md`的「Even 技能兼容规则」段，仅选中适用入口后按完整 ID 查同目录 `even-compat.md` 的一行。部署后两文件同在个人目录，无需客户项目跨仓查文档。触发资格仍由[来源策略](SKILL_TRIGGER_POLICY.md)决定。
 
 ## 维护与验证
 
