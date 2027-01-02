@@ -12,7 +12,7 @@ import zipfile
 
 import profiles
 
-VERSION = "1.9.0"
+VERSION = "1.9.1"
 TEMPLATE_COMMIT = ContextVar("template_commit", default=None)
 # New rules cannot silently reclassify an existing candidate.
 LEGACY_IDS = frozenset({
@@ -144,7 +144,7 @@ def validate_declaration(item, bundle):
         require(not bundle, "正式格式不接受合集")
         release_policy.recipe(item)
     else:
-        require("release" not in item and item.get("status") != "release-candidate", "预览配方不能声明发布")
+        require(not {"release", "releaseDocuments"}.intersection(item) and item.get("status") != "release-candidate", "预览配方不能声明发布")
     if bundle:
         require(not REVIEW_FIELDS.intersection(item), "风险说明应在各组件内登记")
         require(item["profile"] == "collection", "合集规则无效")
@@ -241,7 +241,7 @@ def parse(config):
         if schema == 2:
             validate_declaration(item, "members" in item)
         else:
-            require(not (V2_FIELDS | {"templates", "release"}).intersection(item)
+            require(not (V2_FIELDS | {"templates", "release", "releaseDocuments"}).intersection(item)
                     and item.get("status") != "release-candidate", "旧版清单含新格式字段")
         entries[key] = item
     for item in config["packages"]:
@@ -400,6 +400,9 @@ def component(commit, item):
         files.update(release_policy.documents(item))
         banner = ("**限制性授权。请核对原仓库发布清单，未获批准的副本仅供内部核验。**\n\n"
                   "[授权条款](LICENSE.txt) · [署名与声明](NOTICE.txt)")
+        if item.get("releaseDocuments") == "recipe-sha256":
+            guide = release_policy.usage(item, guide)
+            banner += "\n\n" + item["notice"]
     files["README.md"] = (
         f"# {item['name']} · v{item['version']} r{item['revision']}\n\n"
         f"{banner}\n\n"

@@ -2,7 +2,7 @@
 
 [首页](../../README.md) · [下载与本地试用](DOWNLOAD.md) · [安装指南](INSTALL.md) · [插件结构](plugins/README.md) · [来源与许可](THIRD_PARTY.md)
 
-[大画面制作与交付预检](skills/large-format-preflight.md) 的[当前候选 v0.1.2-r1](distribution/recipes/large-format-preflight/v0.1.2-r1.json) 在真机回归中出现差异表表头缺单位的问题，未通过。开发目录已更新至 v0.1.3，尚未登记，待真机验证。[历史候选 v0.1.1-r1](distribution/recipes/large-format-preflight/v0.1.1-r1.json) 已做该版真机回归，正式审核和授权待核。[旧候选 v0.1.0-r1](distribution/recipes/large-format-preflight/v0.1.0-r1.json) 未通过真机验收。三个版本均未加入合集或对外发布。
+[大画面制作与交付预检](skills/large-format-preflight.md) 已登记[当前候选 v0.1.3-r1](distribution/recipes/large-format-preflight/v0.1.3-r1.json)。差异表的五个尺寸和差值列均带 (mm)，须重新验证 SK-M09。[历史候选 v0.1.2-r1](distribution/recipes/large-format-preflight/v0.1.2-r1.json)真机回归未通过，独立复制表格可能丢失单位。[历史候选 v0.1.1-r1](distribution/recipes/large-format-preflight/v0.1.1-r1.json) 已做该版真机回归，正式审核和授权待核。[旧候选 v0.1.0-r1](distribution/recipes/large-format-preflight/v0.1.0-r1.json) 未通过真机验收。四个修订均未加入合集或对外发布。
 
 查看[专项验收与风险分级](distribution/ACCEPTANCE.md)可了解每类组件需要验证的范围。合集按成员最高风险处理。
 
@@ -12,7 +12,7 @@
 
 | 技能 ID 与用法 | 获取范围 | 主要依赖或限制 | 独立验收 |
 | --- | --- | --- | --- |
-| [large-format-preflight](skills/large-format-preflight.md) | [完整目录](../../AI_Skills/large-format-preflight/) | v0.1.3 开发版，仅手动调用，脚本可选 | v0.1.2-r1 未通过真机回归 |
+| [large-format-preflight](skills/large-format-preflight.md) | [完整目录](../../AI_Skills/large-format-preflight/) | v0.1.3-r1 仅手动调用，脚本可选 | 待真机回归及正式授权 |
 | [chinese-lettering](skills/chinese-lettering.md) | [完整目录](../../AI_Skills/chinese-lettering/) | 文字方案可先试，出图另需图像工具 | 待验证 |
 | [image-prompt-reverse](skills/image-prompt-reverse.md) | [完整目录](../../AI_Skills/image-prompt-reverse/) | 读图能力，保留 references | 待验证 |
 | [xianxia-visual-director](skills/xianxia-visual-director.md) | [内层目录](../../AI_Skills/xianxia-visual-director-main/xianxia-visual-director/) | 来源说明未附开源许可，暂列展示 | 待核权 |

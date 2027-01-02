@@ -7,6 +7,7 @@ import host_review
 import lifecycle
 import provenance
 import release_check
+import release_policy
 import standards
 import verify_delivery
 import verify_handoff
@@ -24,15 +25,15 @@ class IndependentCandidate(LocalCase):
         current = "v0.1.2-r1"
         previous = "v0.1.1-r1"
         row = versions.current(self.entries, key)
-        self.assertEqual(row["candidate"], current)
+        self.assertEqual(row["candidate"], "v0.1.3-r1")
         self.assertIsNone(row["stable"])
         self.assertIsNone(row["rollback"])
-        self.assertEqual(set(row["history"]), {self.ref, previous, current})
+        self.assertEqual(set(row["history"]), {self.ref, previous, current, "v0.1.3-r1"})
         prior_name, prior_zip, _ = versions.rebuild(key, previous)
         self.assertEqual(kit.sha(prior_zip), "48911e82fe1e8bbfdd2de98433dd1be9ce98c74bd33c0b95ac91db27582a9890")
         self.assertEqual(verify_delivery.inspect(prior_zip, prior_name)["sourceCommit"],
                          "a6292b9c4db71c1a5d1fb420a8e98349ca55586b")
-        self.assertEqual(len({pin["recipeSHA256"] for pin in row["history"].values()}), 3)
+        self.assertEqual(len({pin["recipeSHA256"] for pin in row["history"].values()}), 4)
         name, payload, files = versions.rebuild(key, current)
         self.assertEqual(kit.sha(payload), "b03c54f5aaa930689646b771da10f9cbef0632759498e9d3f98440e1324c90aa")
         meta = verify_delivery.inspect(payload, name)
@@ -55,16 +56,97 @@ class IndependentCandidate(LocalCase):
     def test_regression_cases_and_rights_are_bound_to_new_input(self):
         key = self.key_id
         cases = host_review.cases(self.entries, standards.plan(self.entries, key))
-        self.assertEqual(cases["version"], 3)
+        self.assertEqual(cases["version"], 4)
         self.assertEqual((len(cases["cases"]), len(host_review.runs(cases))), (16, 34))
         self.assertIn("文件实际嵌入状态", cases["cases"][10]["expected"])
         self.assertIn("目标 ICC", cases["cases"][10]["expected"])
         review = standards.registry("provenance/rights")[key]
-        self.assertEqual(review["reviewRef"], "r3")
+        self.assertEqual(review["reviewRef"], "r4")
         self.assertEqual(len(review["uses"]), 6)
         self.assertEqual(review["sourceCommit"], self.entries[key]["sourceCommit"])
         self.assertEqual(set(review["uses"].values()), {"pending"})
         self.assertEqual(review["recipeSHA256"], kit.sha(kit.encode(self.entries[key])))
+
+    def test_formal_candidate_and_pending_publication(self):
+        key = self.key_id
+        item = self.entries[key]
+        name, raw, files = versions.rebuild(key, "v0.1.3-r1")
+        self.assertEqual(kit.sha(raw), "e25a746417a0fd6bcfaac58907cb2a959dc6a8111bf3f0d6851fe3951abc3620")
+        meta = verify_delivery.inspect(raw, name)
+        self.assertEqual((meta["packageFormat"], meta["status"]), (3, "release-candidate"))
+        self.assertFalse(meta["publish"])
+        self.assertEqual(meta["sourceCommit"], "2ed3373d4c837e036c1f6905629b65ac123d393c")
+        self.assertEqual(meta["release"]["model"], "personal-projects")
+        self.assertEqual(kit.sha(files[meta["entry"]]), item["inputs"][item["entry"]])
+        self.assertNotIn("未登记", files["README.md"].decode())
+        self.assertIn("Even", files["NOTICE.txt"].decode())
+        self.assertEqual(kit.sha(files["LICENSE.txt"]), meta["release"]["termsSHA256"])
+        self.assertEqual(kit.sha(files["NOTICE.txt"]), meta["release"]["noticeSHA256"])
+        with self.assertRaises(ValueError):
+            release_policy.assess(self.entries, key)
+        self.save(key)
+        report = release_check.collect(self.commit, self.entries, key, release_policy.POLICY)[0][key]
+        self.assertEqual(report["state"], "blocked")
+        self.assertFalse(report["publish"])
+
+    def test_recipe_documents_are_pinned_and_approval_requires_git(self):
+        item = self.entries[self.key_id]
+        changed = dict(item, release=dict(item["release"], termsSHA256="0" * 64))
+        with self.assertRaises(ValueError):
+            release_policy.documents(changed)
+        root = kit.OUT / "export"
+        here = root / kit.HERE.relative_to(kit.ROOT)
+        docs = release_policy.documents(item)
+        (here / "contracts").mkdir(parents=True)
+        for name in ("release-policy-v1.json", "release-approval-v1.json"):
+            (here / "contracts" / name).write_bytes((kit.HERE / "contracts" / name).read_bytes())
+        for name, raw in docs.items():
+            target = here / "licenses" / self.key_id / item["release"]["termsVersion"] / name
+            target.parent.mkdir(parents=True, exist_ok=True)
+            target.write_bytes(raw)
+        with patch.object(kit, "ROOT", root), patch.object(kit, "HERE", here):
+            self.assertEqual(release_policy.documents(item), docs)
+            with self.assertRaises(ValueError):
+                release_policy.documents(item, committed=True)
+            target.write_bytes(b"changed")
+            with self.assertRaises(ValueError):
+                release_policy.documents(item)
+
+    def test_committed_documents_must_match_recipe_and_source_bytes(self):
+        item = self.entries[self.key_id]
+        docs = release_policy.documents(item)
+        base = kit.HERE.relative_to(kit.ROOT).as_posix()
+        ref = versions.label(item)
+        recipe = f"{base}/recipes/{self.key_id}/{ref}.json"
+        prefix = f"{base}/licenses/{self.key_id}/{item['release']['termsVersion']}/"
+        blobs = {recipe: kit.encode(item), **{prefix + k: v for k, v in docs.items()}}
+
+        def check_tree(files):
+            # Use the real object parser with a disposable tree and a single HEAD lookup.
+            objects = {name: ("%040x" % i).encode() for i, name in enumerate(files, 1)}
+
+            def git(*args, data=None):
+                if args[0] == "ls-tree":
+                    self.assertEqual(args[:4], ("ls-tree", "-rz", "HEAD", "--"))
+                    self.assertEqual(set(args[4:]), set(blobs))
+                    return b"".join(b"100644 blob " + oid + b"\t" + n.encode() + b"\0"
+                                    for n, oid in objects.items())
+                self.assertEqual(args, ("cat-file", "--batch"))
+                self.assertEqual(data, b"".join(oid + b"\n" for oid in objects.values()))
+                return b"".join(oid + b" blob %d\n" % len(files[n]) + files[n] + b"\n"
+                                for n, oid in objects.items())
+
+            with patch.object(kit, "git", side_effect=git) as read:
+                result = release_policy.documents(item, committed=True)
+                self.assertEqual(read.call_count, 2)
+                return result
+
+        self.assertEqual(check_tree(blobs), docs)
+        for path in blobs:
+            with self.subTest(path=path), self.assertRaises(ValueError):
+                check_tree({**blobs, path: blobs[path] + b" "})
+            with self.subTest(missing=path), self.assertRaises(ValueError):
+                check_tree({k: v for k, v in blobs.items() if k != path})
 
     def test_first_revision_rebuilds_from_frozen_inputs(self):
         commit, entries = versions.frozen(self.key_id, self.ref)

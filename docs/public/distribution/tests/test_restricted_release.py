@@ -49,6 +49,7 @@ class RestrictedRelease(LocalCase):
                       contractSHA256=rights_profile.CONTRACT)
         self.info = dict(public, noticeSHA256=kit.sha(self.notice), author="fixture",
                          attribution="fixture contributor", policy=policy.POLICY, termsVersion="1.0.0")
+        item.pop("releaseDocuments", None)  # Exercise the original source-commit path.
         item.update(packageFormat=3, buildRules="1.9.0", status="release-candidate", licenseStatus="restricted",
                     release=self.info, revision=987, notice="Synthetic test only", licenseFiles=["LICENSE.txt", "NOTICE.txt"])
         kit.validate_declaration(item, False)
@@ -254,6 +255,11 @@ class RestrictedRelease(LocalCase):
         meta = json.loads(files["PACKAGE.json"])
         meta["inputs"]["undeclared.md"] = "0" * 64
         rejected(dict(files, **{"PACKAGE.json": kit.encode(meta)}))
+
+    def test_explicit_source_commit_keeps_the_original_guide(self):
+        item = dict(self.item, releaseDocuments="source-commit")
+        files = kit.archive(self.commit, dict(self.entries, **{self.key: item}), self.key)[2]
+        self.assertEqual(files["README.md"], self.archive[2]["README.md"])
 
     def test_format_and_terms_mutation(self):
         stem, raw, files = self.archive

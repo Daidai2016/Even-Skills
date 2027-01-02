@@ -65,7 +65,7 @@ def save(report):
     if "limited" in legal:
         issues.extend("- " + b for b in legal["limited"]["blockers"])
     if legal["needsNewRevision"]:
-        issues.append("- 当前候选仍含待核声明，后续调整声明须另建修订。")
+        issues.append("- 当前候选声明待核或与复核材料不一致，调整声明须另建修订。")
     return refresh(standards.output("acceptance-summary", key),
                    {"STATUS.json": kit.encode(report), "SUMMARY.md": "\n".join(body).encode(),
                     "BLOCKERS.md": ("\n".join(issues) + "\n").encode()})

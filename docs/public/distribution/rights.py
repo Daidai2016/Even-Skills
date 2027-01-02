@@ -169,6 +169,8 @@ def local_decision(key, ref):
 
 
 def declaration(item):
+    if item.get("packageFormat") == 3:
+        return "restricted"
     return "pending" if item.get("licenseStatus", "pending") == "pending" else "check-notice"
 
 
@@ -207,5 +209,8 @@ def overview(entries, key, against=None):
         result["limited"] = report["limited"]
         if result["limited"]["validUntil"] == "perpetual" and report["localState"] == "reviewed":
             result["expiry"] = "perpetual"
-        result["needsNewRevision"] = pending
+        public = item.get("release", {})
+        result["needsNewRevision"] = (pending or any(
+            public.get(k) != report["limited"][k] for k in ("model", "termsSHA256", "contractSHA256", "validUntil"))
+            or any(public.get(k) != report[k] for k in ("author", "attribution")))
     return result

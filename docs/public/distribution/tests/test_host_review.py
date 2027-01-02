@@ -30,6 +30,32 @@ class HostCases(LocalCase):
         self.subject = self.row()
         self.assertNotEqual(kit.OUT, kit.ROOT / "work" / "distribution")
 
+    def use_preview(self):
+        # Exercise the earlier strict-only flow with the original frozen preview.
+        import provenance
+        import versions
+        ref = "v0.1.2-r1" if kit.SKILLS else "v03-r1"
+        item, pin = versions.recipe(self.key, ref)
+        self.entries[self.key] = item
+        registry = standards.registry
+        tables = {n: registry(n) for n in ("registry/versions", "provenance/components",
+                                           "provenance/notices", "provenance/rights")}
+        tables["registry/versions"][self.key]["candidate"] = ref
+        tables["provenance/components"][self.key]["licenseFiles"] = []
+        tables["provenance/notices"][self.key]["retain"] = ["THIRD_PARTY.md"]
+        for name in ("provenance/components", "provenance/rights"):
+            tables[name][self.key].update(sourceCommit=item["sourceCommit"], recipeSHA256=pin["recipeSHA256"])
+
+        def lookup(name):
+            return tables[name] if name in tables else registry(name)
+
+        for handle in (patch.object(standards, "registry", lookup), patch.object(provenance, "registry", lookup),
+                       patch.object(kit, "load", lambda: (self.commit, self.entries))):
+            handle.start()
+            self.addCleanup(handle.stop)
+        self.save(self.key)
+        self.subject = self.row()
+
     def start(self):
         return test_session.start(self.entries, self.subject)
 
@@ -175,6 +201,7 @@ class HostCases(LocalCase):
         self.assertEqual(self.check()["state"], "invalid")
 
     def test_legacy_snapshot_and_session_are_not_new_evidence(self):
+        self.use_preview()
         with patch.object(host_review, "enrolled", return_value=False):
             task = self.start()
         self.assertEqual(test_session.status(self.entries, self.subject)["state"], "pending")
@@ -189,6 +216,7 @@ class HostCases(LocalCase):
         self.assertEqual(snapshot.check(data)["state"], "current")
 
     def test_expiry_diff_and_notice_are_private(self):
+        self.use_preview()
         with reviewed(self.entries, self.key) as (folder, row, source):
             f = folder / "REVIEW.json"
             self.change(f, expiresOn=(date.today() + timedelta(days=30)).isoformat())
@@ -231,6 +259,7 @@ class HostCases(LocalCase):
         self.assertEqual((root / "SUMMARY.md").read_bytes(), b"preserved")
 
     def test_disposable_end_to_end_no_publication(self):
+        self.use_preview()
         self.prepare()
         trial.start(self.commit, self.entries, {self.key: self.subject}, self.key)
         self.fill(self.start())

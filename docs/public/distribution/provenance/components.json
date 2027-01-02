@@ -162,12 +162,15 @@
     "large-format-preflight": {
       "componentId": "large-format-preflight",
       "origin": "original",
-      "sourceCommit": "8bc0145ed10ed9336dfb59a3f6e3d8547619570a",
-      "recipeSHA256": "d39e81e4084e5bcd476aed0a2750960eee81d6f728503bd0fb38291e569f3a96",
-      "author": "待核",
-      "license": "待核",
-      "licenseFiles": [],
-      "attribution": "本仓独立编写的预检规则与合成示例。订单、图片、字体和供应商规格由使用者自行取得授权，不随包提供。公开署名、权利归属与再分发范围待核，请勿转发。",
+      "sourceCommit": "2ed3373d4c837e036c1f6905629b65ac123d393c",
+      "recipeSHA256": "cad4cbaecf50a5e03d2e4e71e1e36b1085bea49a7b2c711680323897cdff368c",
+      "author": "Even",
+      "license": "个人使用条款 1.0.0 · 候选文本，正式授权待核",
+      "licenseFiles": [
+        "LICENSE.txt",
+        "NOTICE.txt"
+      ],
+      "attribution": "Even (Daidai2016) · 大画面制作与交付预检",
       "externalResources": [
         "用户订单、图像与供应商规格"
       ],

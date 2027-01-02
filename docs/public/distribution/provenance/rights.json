@@ -164,11 +164,11 @@
     },
     "large-format-preflight": {
       "origin": "original",
-      "sourceCommit": "8bc0145ed10ed9336dfb59a3f6e3d8547619570a",
-      "recipeSHA256": "d39e81e4084e5bcd476aed0a2750960eee81d6f728503bd0fb38291e569f3a96",
-      "scope": "预检技能 v0.1.2、说明、参考规则及合成样例",
-      "reviewFocus": "复核原创文本、署名、权属及示例的再分发依据",
-      "reviewRef": "r3",
+      "sourceCommit": "2ed3373d4c837e036c1f6905629b65ac123d393c",
+      "recipeSHA256": "cad4cbaecf50a5e03d2e4e71e1e36b1085bea49a7b2c711680323897cdff368c",
+      "scope": "大画面制作与交付预检 v0.1.3-r1、说明、样例及格式 3 声明",
+      "reviewFocus": "分别核对作者、AI 辅助、外部材料、条款期限与发行权限。确认六项用途之前保持待核。",
+      "reviewRef": "r4",
       "uses": {
         "code": "pending",
         "commercialUse": "pending",

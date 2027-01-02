@@ -63,9 +63,11 @@
     },
     "large-format-preflight": {
       "retain": [
-        "THIRD_PARTY.md"
+        "THIRD_PARTY.md",
+        "LICENSE.txt",
+        "NOTICE.txt"
       ],
-      "scope": "本仓独立编写的预检规则与合成示例。订单、图片、字体和供应商规格由使用者自行取得授权，不随包提供。公开署名、权利归属与再分发范围待核，请勿转发。"
+      "scope": "Even (Daidai2016) · 大画面制作与交付预检。个人创作，AI 辅助。个人可用于本人承接的设计项目，团队使用和转发须另获许可。适用范围以本包条款及原仓库有效发布清单为准。"
     }
   }
 }

@@ -2,6 +2,12 @@
 
 [首页](../../README.md) · [技能目录](CATALOG.md)
 
+## 未发布 · 大画面制作与交付预检 v0.1.3-r1
+
+- [当前候选 v0.1.3-r1](distribution/recipes/large-format-preflight/v0.1.3-r1.json)独立构建，保留三个历史修订及各自三项产物摘要。差异表的五个尺寸和差值列均带 (mm)，须重新验证 SK-M09。
+- [分发工具 1.9.1](distribution/RELEASE.md)支持按配方锁定独立声明，送审时核对已提交的配方及声明。构建规则仍为 1.9.0。候选文本不构成授权。
+- [第 4 版回归任务](distribution/HOST_TESTING.md)与旧记录隔离。仅供内部验收。正式授权、人工审核和对外发布均未完成。
+
 ## 未发布 · 分发工具 1.9.0
 
 - 新增[格式 3 和限制性授权人工审批](distribution/RELEASE.md)，复用受验原包，独立核对公开清单与摘要。

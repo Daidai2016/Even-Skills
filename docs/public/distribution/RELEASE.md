@@ -1,8 +1,8 @@
-# 限制性授权与正式包核验 · 1.9.0
+# 限制性授权与正式包核验 · 1.9.1
 
 [分发工具](README.md) · [授权复核](RIGHTS.md) · [专项验收](ACCEPTANCE.md) · [发布策略](contracts/release-policy-v1.json) · [审批字段](contracts/release-approval-v1.json)
 
-本页说明未来具备条件时的本地流程。当前没有正式包或正式授权。本次工具升级不变更组件、已登记候选、稳定与回退指针，也不创建实际审批单。所有命令离线运行，`publish` 始终为 `false`，没有上传或安装操作。
+本仓已登记 [v0.1.3-r1](recipes/large-format-preflight/v0.1.3-r1.json) 正式分发候选。仅供内部验收。正式授权、人工审核和对外发布均未完成。稳定和回退指针仍为空。所有命令离线运行，`publish` 始终为 `false`，没有上传或安装操作。
 
 ## 三种状态与同一份 ZIP
 
@@ -14,15 +14,21 @@
 
 历史交付继续使用[冻结的校验器](legacy/verify_delivery.py)，其字节属于旧交付清单。格式 3 的内部交付使用[第 2 版五件套清单](contracts/delivery-v2.json)和[当前校验器](verify_delivery.py)，与最终交付的三件文件分开。历史复建按原提交和配方核对 ZIP、报告和校验文件，条款到期影响送审和交付，不改变旧包。
 
-## 后续登记格式 3 时
+## 当前候选与后续修订
 
 本仓仅为 `large-format-preflight` 开放 `personal-projects`，限独立原创单项。暂缓项、合集、第三方、受管来源和未列名组件不能使用此路径。继续使用第 2 版组件清单，新版本或修订使用独立配方和新的来源登记。禁止覆盖旧配方。
 
 1. 保留原有入口、内容白名单、独立专项计划及风险字段。设 `packageFormat=3`、`buildRules=1.9.0`、`status=release-candidate`、`licenseStatus=restricted`、`publish=false`。`licenseFiles` 依次为 `LICENSE.txt`、`NOTICE.txt`。`notice` 写定稿来源说明，核对 README 和示例，不留待核表述。
-2. 新配方的 `release` 对象只含 `policy`（`original-restricted`）、`model`、`contractSHA256`、`termsVersion`（三段数字）、`termsSHA256`、`noticeSHA256`、`validUntil`（日期或 `perpetual`）、`author`、`attribution`。模型与[授权范围规范](contracts/rights-profile-v1.json)一致。两份公开文本放在本工具目录的 `licenses/<组件 ID>/<条款版本>/`，按 `sourceCommit` 读取并逐字节校验。不要把私有底稿放在这里。
+2. 新配方的 `release` 对象只含 `policy`（`original-restricted`）、`model`、`contractSHA256`、`termsVersion`（三段数字）、`termsSHA256`、`noticeSHA256`、`validUntil`（日期或 `perpetual`）、`author`、`attribution`。模型与[授权范围规范](contracts/rights-profile-v1.json)一致。两份公开文本放在本工具目录的 `licenses/<组件 ID>/<条款版本>/`，默认按 `sourceCommit` 读取并逐字节校验。不要把私有底稿放在这里。
 3. `LICENSE.txt` 注明条款版本、模型标识和期限，各值使用完整标识并以空格或换行分隔，逐项描述适用人群、用途、例外和另行许可方式。其字节必须与本地授权证据 `TERMS.md` 相同。`NOTICE.txt` 含与来源登记完全一致的作者及署名说明。人工逐字核对 AI 辅助、第三方材料、依赖及不随包提供的资源。工具不能判定文本的法律效力。
 4. 来源清单同步列出两份文件，保留顺序为 `THIRD_PARTY.md`、`LICENSE.txt`、`NOTICE.txt`。包根另含 `README.md`、`CHANGELOG.md`、`PACKAGE.json`、`checksums.sha256` 和组件入口及允许的配套文件。校验器比对声明的输入与包内文件，检查技能参考文件是否齐全、脚本离线练习是否为空。私有证明、审批表和真机附件不入包。
 5. 在独立修订上重新完成[构建、整套交付和试用](GOVERNANCE.md)、[专项任务](HOST_TESTING.md)、人工质量及授权证据核对。结构、宿主、人工和授权审核均须通过，脚本还须通过模拟验收。SK-M09 须在新修订上实测单位显示，不能用静态测试替代宿主结论。
+
+## 独立声明的来源
+
+本候选的组件入口和配套说明仍锁定 `2ed3373`。该提交不含新条款，配方显式设置 `releaseDocuments=recipe-sha256`，单独锁定 [LICENSE.txt](licenses/large-format-preflight/1.0.0/LICENSE.txt) 与 [NOTICE.txt](licenses/large-format-preflight/1.0.0/NOTICE.txt)。构建和复建按固定路径逐字节核对两份文件。未使用该模式的旧配方仍从指定提交读取，不会用工作区文件替代。请保留旧版目录，修改正文需更换条款版本并新建修订。
+
+正式授权阶段还须在完整克隆中一次读取同一 HEAD 下的配方与两份声明，逐字节核对摘要。配方须保留工具生成的原始格式。缺失、未提交或内容不符时禁止通过。`restricted` 描述随包文本的使用限制，`perpetual` 是候选条款拟采用的生效后期限，均不代表已正式授权。复核编号 `r4` 的六项用途保持 `pending`，正式授权前须另行确认期限、署名、来源和发行权限，不能沿用历史决定。
 
 ## 双重核对
 
@@ -33,7 +39,7 @@
 
 ## 操作顺序
 
-从仓库根目录执行。下列命令为分步示例，遇到阻断先停止。第一条检查若只缺快照，核对材料后再创建快照。当前预览包在第一步即会被拦截。
+从仓库根目录执行。下列命令为分步示例，遇到阻断先停止。第一条检查若只缺快照，核对材料后再创建快照。当前候选缺少正式授权及完整验收，第一步会阻断。
 
 ```powershell
 $tool = 'docs/public/distribution/build.py'

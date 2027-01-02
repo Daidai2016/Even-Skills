@@ -547,7 +547,7 @@
     {
       "id": "large-format-preflight",
       "name": "大画面制作与交付预检",
-      "version": "0.1.2",
+      "version": "0.1.3",
       "revision": 1,
       "entry": "AI_Skills/large-format-preflight/SKILL.md",
       "runtime": [
@@ -559,7 +559,10 @@
       "dependencies": [
         "支持手动调用的技能宿主"
       ],
-      "licenseFiles": [],
+      "licenseFiles": [
+        "LICENSE.txt",
+        "NOTICE.txt"
+      ],
       "riskLevel": "medium",
       "sideEffects": [
         "仅生成会话文本，不修改原件"
@@ -568,8 +571,8 @@
         "客户隐私、订单冲突与证据不足"
       ],
       "sharedDependencies": [],
-      "packageFormat": 2,
-      "licenseStatus": "pending",
+      "packageFormat": 3,
+      "licenseStatus": "restricted",
       "publish": false,
       "type": "skill",
       "profile": "standard-skill",
@@ -579,17 +582,17 @@
         "可选的画板报告",
         "复核练习"
       ],
-      "sourceCommit": "8bc0145ed10ed9336dfb59a3f6e3d8547619570a",
-      "sourceVersion": "0.1.2",
-      "buildRules": "1.4.0",
+      "sourceCommit": "2ed3373d4c837e036c1f6905629b65ac123d393c",
+      "sourceVersion": "0.1.3",
+      "buildRules": "1.9.0",
       "inputs": {
-        "AI_Skills/large-format-preflight/SKILL.md": "948edb719981c7cbe5526209dbce03b73715c5ce2ac01a792d8254ec585eaee6",
+        "AI_Skills/large-format-preflight/SKILL.md": "24a1f7a34a0d1de1f9cc11c67a7a937b7ce52f51c870ac840e3ea3cb1c3f70f6",
         "AI_Skills/large-format-preflight/agents/openai.yaml": "5a8e7ca3df50d699181186ac95989c0cc7346f302e98e608d2c2499b71d23850",
-        "docs/public/skills/large-format-preflight.md": "168fbbd1419fc0cbbe1b47ce98b245e5c56b1baced45c7797be7cfefd3a6f76c",
+        "docs/public/skills/large-format-preflight.md": "ccc6753ef208f4b39df2b332f9691a413649a2d434de88a0b78481bb487b1d1d",
         "AI_Skills/large-format-preflight/references/production-checklist.md": "6a2b2c64cbee7d4e8bd5acc21bb8e0b14509faa8e6e59e4308face1a542124a1",
-        "AI_Skills/large-format-preflight/references/report-template.md": "110e83a0de430f9ce55d1ae7412177d2200116ec1961f64b4f47c0da6574f156",
+        "AI_Skills/large-format-preflight/references/report-template.md": "e559bf902448931414ed1c82dea84775e6157d423bf0bf6818b665df4225b532",
         "AI_Skills/large-format-preflight/references/resolution.md": "19837d95cef2a8274e2f7f9fed0f1e37452f924dadfe6234ee39e505c17f88e0",
-        "AI_Skills/large-format-preflight/references/size-and-scale.md": "767c0c29b07b1c30274f5ab6c95aea26df0b82e519ada373a2e68c7c99b7061a"
+        "AI_Skills/large-format-preflight/references/size-and-scale.md": "d8b6621db3cba40ca30004273f1edb2e79603550c9c8d8505624aa8348623142"
       },
       "requiredDependencies": [
         "支持手动调用的技能宿主"
@@ -601,10 +604,22 @@
         "structure": "pending",
         "simulation": "pending"
       },
-      "status": "preview",
+      "status": "release-candidate",
       "hold": "",
-      "notice": "本仓独立编写的预检规则与合成示例。订单、图片、字体和供应商规格由使用者自行取得授权，不随包提供。公开署名、权利归属与再分发范围待核，请勿转发。",
-      "changes": "已登记 v0.1.2-r1 本地候选。试用说明中的“未登记”描述源码冻结时的状态。分列带单位的差值与双语结论，明确比例、容差、出血和来源冲突。交付清单分组并独立核查文件实际嵌入状态。待真机回归。"
+      "notice": "Even (Daidai2016) · 大画面制作与交付预检。个人创作，AI 辅助。个人可用于本人承接的设计项目，团队使用和转发须另获许可。适用范围以本包条款及原仓库有效发布清单为准。",
+      "changes": "v0.1.3-r1 采用格式 3。SK-M09 将 mm 固定在尺寸列标题，带符号差值和单独复制的文本均保留单位。仅以正式发布清单判断是否已获准发放。",
+      "releaseDocuments": "recipe-sha256",
+      "release": {
+        "policy": "original-restricted",
+        "model": "personal-projects",
+        "termsVersion": "1.0.0",
+        "contractSHA256": "59211c3a678be1b35611e1fe0eee98b12072244626e056992a32512e5b4bc8de",
+        "author": "Even",
+        "attribution": "Even (Daidai2016) · 大画面制作与交付预检",
+        "validUntil": "perpetual",
+        "termsSHA256": "99542c10d4861d67373391994a81702321b36afb834559999e3dbfb70fdd34c9",
+        "noticeSHA256": "62b036f1f63ff6e53300ad2e0911a01add59be7d5f9aca287cafad13003e6b68"
+      }
     }
   ],
   "bundles": [

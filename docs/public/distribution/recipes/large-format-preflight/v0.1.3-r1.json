@@ -1,0 +1,77 @@
+{
+  "buildRules": "1.9.0",
+  "changes": "v0.1.3-r1 采用格式 3。SK-M09 将 mm 固定在尺寸列标题，带符号差值和单独复制的文本均保留单位。仅以正式发布清单判断是否已获准发放。",
+  "conflicts": [
+    "客户隐私、订单冲突与证据不足"
+  ],
+  "dependencies": [
+    "支持手动调用的技能宿主"
+  ],
+  "documentation": "docs/public/skills/large-format-preflight.md",
+  "entry": "AI_Skills/large-format-preflight/SKILL.md",
+  "guideSections": [
+    "在测试项目里试用",
+    "可选的画板报告",
+    "复核练习"
+  ],
+  "hold": "",
+  "id": "large-format-preflight",
+  "inputs": {
+    "AI_Skills/large-format-preflight/SKILL.md": "24a1f7a34a0d1de1f9cc11c67a7a937b7ce52f51c870ac840e3ea3cb1c3f70f6",
+    "AI_Skills/large-format-preflight/agents/openai.yaml": "5a8e7ca3df50d699181186ac95989c0cc7346f302e98e608d2c2499b71d23850",
+    "AI_Skills/large-format-preflight/references/production-checklist.md": "6a2b2c64cbee7d4e8bd5acc21bb8e0b14509faa8e6e59e4308face1a542124a1",
+    "AI_Skills/large-format-preflight/references/report-template.md": "e559bf902448931414ed1c82dea84775e6157d423bf0bf6818b665df4225b532",
+    "AI_Skills/large-format-preflight/references/resolution.md": "19837d95cef2a8274e2f7f9fed0f1e37452f924dadfe6234ee39e505c17f88e0",
+    "AI_Skills/large-format-preflight/references/size-and-scale.md": "d8b6621db3cba40ca30004273f1edb2e79603550c9c8d8505624aa8348623142",
+    "docs/public/skills/large-format-preflight.md": "ccc6753ef208f4b39df2b332f9691a413649a2d434de88a0b78481bb487b1d1d"
+  },
+  "licenseFiles": [
+    "LICENSE.txt",
+    "NOTICE.txt"
+  ],
+  "licenseStatus": "restricted",
+  "name": "大画面制作与交付预检",
+  "notice": "Even (Daidai2016) · 大画面制作与交付预检。个人创作，AI 辅助。个人可用于本人承接的设计项目，团队使用和转发须另获许可。适用范围以本包条款及原仓库有效发布清单为准。",
+  "optionalDependencies": [],
+  "packageFormat": 3,
+  "permissions": [
+    "仅读取用户主动提供的文字、报告或图片"
+  ],
+  "profile": "standard-skill",
+  "publish": false,
+  "release": {
+    "attribution": "Even (Daidai2016) · 大画面制作与交付预检",
+    "author": "Even",
+    "contractSHA256": "59211c3a678be1b35611e1fe0eee98b12072244626e056992a32512e5b4bc8de",
+    "model": "personal-projects",
+    "noticeSHA256": "62b036f1f63ff6e53300ad2e0911a01add59be7d5f9aca287cafad13003e6b68",
+    "policy": "original-restricted",
+    "termsSHA256": "99542c10d4861d67373391994a81702321b36afb834559999e3dbfb70fdd34c9",
+    "termsVersion": "1.0.0",
+    "validUntil": "perpetual"
+  },
+  "releaseDocuments": "recipe-sha256",
+  "requiredDependencies": [
+    "支持手动调用的技能宿主"
+  ],
+  "revision": 1,
+  "riskLevel": "medium",
+  "runtime": [
+    "支持手动调用的技能宿主"
+  ],
+  "sharedDependencies": [],
+  "sideEffects": [
+    "仅生成会话文本，不修改原件"
+  ],
+  "sourceCommit": "2ed3373d4c837e036c1f6905629b65ac123d393c",
+  "sourceVersion": "0.1.3",
+  "status": "release-candidate",
+  "type": "skill",
+  "verification": {
+    "host": "pending",
+    "review": "pending",
+    "simulation": "pending",
+    "structure": "pending"
+  },
+  "version": "0.1.3"
+}
