@@ -12,7 +12,7 @@
 
 | 任务 | 源码 | 本地构建 ID | 所需条件 |
 | --- | --- | --- | --- |
-| [大画面交付预检](skills/large-format-preflight.md) | [候选目录 v0.1.2](../../AI_Skills/large-format-preflight/) | `large-format-preflight` | 手动输入订单或粘贴脱敏画板报告 |
+| [大画面交付预检](skills/large-format-preflight.md) | [开发目录 v0.1.3（未登记）](../../AI_Skills/large-format-preflight/) | `large-format-preflight` | 手动输入订单或粘贴脱敏画板报告 |
 | [比较中文标题的字形](skills/chinese-lettering.md) | [中文艺术字](../../AI_Skills/chinese-lettering/) | `chinese-lettering` | 手动调用，出图另需图像工具 |
 | [从图片提炼绘图描述](skills/image-prompt-reverse.md) | [图片提示词反推](../../AI_Skills/image-prompt-reverse/) | `image-prompt-reverse` | 可读图的助手 |
 | [产品摄影与包装](skills/even-blender.md) | [Blender 技能](../../AI_Skills/even-blender/) | `even-blender` | 文字评审可单用，执行场景另需 Blender 与接口 |
@@ -20,7 +20,7 @@
 
 ## 大画面制作与交付预检 · v0.1.2-r1
 
-[当前候选](distribution/recipes/large-format-preflight/v0.1.2-r1.json)锁定源码提交 `8bc0145`，仅供本地回归，真机、人工审核和授权均待核。“未登记”是源码冻结时的开发记录。当前登记以这里的配方和版本表为准。
+[当前候选](distribution/recipes/large-format-preflight/v0.1.2-r1.json)锁定源码提交 `8bc0145`，仅供本地复建。该版真机回归未通过，单独复制差异表可能丢失单位。人工审核和授权仍待核。开发目录的 v0.1.3 增加逐列表头要求，尚未登记或真机验收。下列构建命令仍使用已登记的 v0.1.2-r1。
 
 [v0.1.1-r1](distribution/recipes/large-format-preflight/v0.1.1-r1.json) 的宿主回归仅覆盖该版。[v0.1.0-r1](distribution/recipes/large-format-preflight/v0.1.0-r1.json) 曾误推位图倍率或漏列目标 ICC，未通过真机验收。
 

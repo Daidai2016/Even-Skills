@@ -14,6 +14,64 @@ UNITS = {"mm": 1, "cm": 10, "m": 1000}
 HEADER = "index\tname\twidth\theight\tactualW\tactualH"
 
 
+TABLE_HEADER = ("编号", "名称", "设计宽×高 (mm)", "比例", "成品宽×高 (mm)",
+                "订单宽×高 (mm)", "Δ宽 (mm)", "Δ高 (mm)", "尺寸判定")
+MM_COLUMNS = (2, 4, 5, 6, 7)
+VERDICTS = ("符合 PASS", "不符合 FAIL", "风险提示 WARN", "待确认 UNKNOWN")
+
+
+def check_table(text):
+    """Check one copied output table without relying on a surrounding unit note."""
+    lines = text.strip("\r\n").splitlines()
+    if len(lines) < 2:
+        raise ValueError("需要表头和至少一行数据")
+    tsv = "\t" in lines[0]
+
+    def cells(line):
+        if tsv:
+            return [part.strip() for part in line.split("\t")]
+        parts = re.split(r"(?<!\\)\|", line.strip().removeprefix("|").removesuffix("|"))
+        # Only whole-cell Markdown emphasis is presentation, never repair a broken unit or number.
+        return [re.sub(r"^\*\*(.+)\*\*$", r"\1", part.strip()) for part in parts]
+
+    header, *data = map(cells, lines)
+    if len(header) != len(TABLE_HEADER):
+        raise ValueError("请只提供九列差异表，保留表头")
+    missing = [str(i + 1) for i in MM_COLUMNS if not header[i].endswith("(mm)")]
+    if missing:
+        raise ValueError("表头缺少 (mm) 的列号 " + "、".join(missing))
+    if tuple(header) != TABLE_HEADER:
+        raise ValueError("列名或顺序与九列表头不一致")
+    if not tsv and all(re.fullmatch(r":?-{3,}:?", cell) for cell in data[0]):
+        if len(data.pop(0)) != len(header):
+            raise ValueError("分隔行列数错误")
+    if not data:
+        raise ValueError("缺少数据行")
+    for number, row in enumerate(data, 1):
+        if len(row) != len(header) or not re.fullmatch(r"[1-9][0-9]*", row[0]):
+            raise ValueError(f"数据行 {number} 编号或列数错误")
+        if not row[3] or any(not row[i] for i in MM_COLUMNS):
+            raise ValueError(f"数据行 {number} 缺值应填 UNKNOWN")
+        pairs = []
+        for value in (row[2], row[4], row[5]):
+            axes = ["UNKNOWN"] * 2 if value == "UNKNOWN" else [v.strip() for v in value.split("×")]
+            if len(axes) != 2 or not all(re.fullmatch(r"[0-9]+(?:\.[0-9]+)?|UNKNOWN", v) for v in axes):
+                raise ValueError(f"数据行 {number} 尺寸应为宽 × 高或 UNKNOWN")
+            pairs.append(axes)
+        for actual, order, delta in zip(pairs[1], pairs[2], row[6:8], strict=True):
+            if "UNKNOWN" in (actual, order) and delta != "UNKNOWN":
+                raise ValueError(f"数据行 {number} 缺少成品或订单读数，对应差值应填 UNKNOWN")
+            if delta == "UNKNOWN" or re.fullmatch(r"0(?:\.0+)?", delta):
+                continue
+            if not re.fullmatch(r"[+−-][0-9]+(?:\.[0-9]+)?", delta) or not re.search("[1-9]", delta):
+                raise ValueError(f"数据行 {number} 差值缺少正负号或格式有误")
+        if "UNKNOWN" in row[6:8] and row[8] == "符合 PASS":
+            raise ValueError(f"数据行 {number} 差值待核，不能判定尺寸符合")
+        if row[8] not in VERDICTS:
+            raise ValueError(f"数据行 {number} 需要中文判定和对应英文状态码")
+    return data
+
+
 def positive(value):
     if not re.fullmatch(r"[0-9]+(?:\.[0-9]+)?", str(value)) or F(str(value)) <= 0:
         raise ValueError("positive decimal required")
@@ -136,7 +194,7 @@ class Preflight(unittest.TestCase):
         refs = SKILL / "references"
         template = (refs / "report-template.md").read_text("utf8")
         checklist = (refs / "production-checklist.md").read_text("utf8")
-        self.assertIn("v0.1.2", entry)
+        self.assertIn("v0.1.3", entry)
         for label in ("成品尺寸", "制作比例", "尺寸容差", "出血要求", "颜色模式", "目标 ICC",
                       "ICC 嵌入要求", "文件实际嵌入状态", "最低有效 PPI", "字体处理要求", "链接及嵌入要求", "输出格式及供应商要求"):
             self.assertIn(label, entry)
@@ -258,7 +316,7 @@ class DeliveryExamples(unittest.TestCase):
         header, _, *rows = [line.strip("| ").split(" | ") for line in block.splitlines()
                             if line.startswith("|")]
         self.assertEqual([header[i] for i in (2, 4, 5, 6, 7)],
-                         [f"{key} (mm)" for key in ("设计宽高", "成品宽高", "订单宽高", "Δ宽", "Δ高")])
+                         [f"{key} (mm)" for key in ("设计宽×高", "成品宽×高", "订单宽×高", "Δ宽", "Δ高")])
         sample = REPORTS[0]["tsv"]
         self.assertEqual(len(rows), 3)
         for data, board, goal, line in zip(rows, parse(sample), targets, sample.splitlines()[5:], strict=True):
@@ -300,8 +358,141 @@ class DeliveryExamples(unittest.TestCase):
 
     def test_trial_boundaries(self):
         for phrase in ("手动点名", "同名技能", "勿覆盖", "只移出本次", "宿主可能", "未点名",
-                       "全新机器", "v0.1.1-r1", "Windows 11", "v0.1.2", "正式授权待核", "禁止转发"):
+                       "全新机器", "v0.1.1-r1", "Windows 11", "v0.1.2-r1", "v0.1.3", "正式授权待核", "禁止转发"):
             self.assertIn(phrase, self.guide)
+
+
+class UnitDisplay(unittest.TestCase):
+    @classmethod
+    def setUpClass(cls):
+        cls.entry = (SKILL / "SKILL.md").read_text("utf8")
+        template = (SKILL / "references/report-template.md").read_text("utf8")
+        section = template.split("## 2.")[1].split("## 3.")[0]
+        cls.table = "\n".join(line for line in section.splitlines() if line.startswith("|"))
+        cls.header, cls.rule, *cls.rows = cls.table.splitlines()
+
+    def test_unit_01_fixed_header_and_order(self):
+        guide = (HERE.parents[1] / "skills/large-format-preflight.md").read_text("utf8")
+        self.assertIn(self.table, guide)
+        self.assertIn(self.header, self.entry.split("## 从订单开始")[0])
+        self.assertIn("发出前单独检查差异表", self.entry)
+        self.assertEqual(self.header.count("(mm)"), 5)
+        rows = check_table(self.table)
+        self.assertEqual([row[0] for row in rows], ["1", "2", "3"])
+        self.assertEqual(rows[-1][6:], ["0", "−100", "不符合 FAIL"])
+
+    def test_unit_02_clip_table_and_reject_missing_units(self):
+        clipped = "\n".join([self.header, *self.rows])
+        self.assertEqual(check_table(clipped), check_table(self.table))
+        for i in MM_COLUMNS:
+            field = TABLE_HEADER[i]
+            for suffix in ("", " (cm)", " (PPI)"):
+                bad = clipped.replace(field, field.removesuffix(" (mm)") + suffix)
+                with self.subTest(column=i, suffix=suffix), self.assertRaisesRegex(ValueError, f"列号 {i+1}$"):
+                    check_table(bad)
+        with self.assertRaisesRegex(ValueError, "3、5、6、7、8"):
+            check_table(clipped.replace(" (mm)", "").replace("右展板", "右展板 (mm)"))
+
+    def test_unit_03_plain_text(self):
+        text = "\t".join(TABLE_HEADER) + "\r\n" + self.rows[1].strip("| ").replace(" | ", "\t")
+        self.assertEqual(check_table(text), [check_table(self.table)[1]])
+        with self.assertRaises(ValueError):
+            check_table(text.replace("Δ高 (mm)", "Δ高"))
+
+    def test_emphasis_cannot_repair_broken_units_or_numbers(self):
+        header = self.header.replace("Δ高 (mm)", "**Δ高 (mm)**")
+        self.assertEqual(check_table(self.table.replace(self.header, header)), check_table(self.table))
+        for value, broken in (("(mm)", "(m**m)"), ("−100", "−1**00"), ("FAIL", "FA**IL")):
+            with self.subTest(broken=broken), self.assertRaises(ValueError):
+                check_table(self.table.replace(value, broken, 1))
+
+    def test_plain_text_preserves_asterisks(self):
+        row = self.rows[-1].strip("| ").replace(" | ", "\t").replace("右展板", "A**B")
+        text = "\t".join(TABLE_HEADER) + "\n" + row
+        self.assertEqual(check_table(text)[0][1], "A**B")
+        for unit in ("(m**m)", "**(mm)**"):
+            with self.subTest(unit=unit), self.assertRaisesRegex(ValueError, "列号 3$"):
+                check_table(text.replace("(mm)", unit, 1))
+
+    def test_unit_04_monochrome(self):
+        bold = self.table.replace("−100", "**−100**").replace("不符合 FAIL", "**不符合 FAIL**")
+        self.assertEqual(check_table(bold), check_table(self.table))
+        for wrong in ("❌", "FAIL", "不符合", "不符合 PASS"):
+            with self.subTest(wrong=wrong), self.assertRaises(ValueError):
+                check_table(self.table.replace("不符合 FAIL", wrong))
+
+    def test_unit_05_mixed_units(self):
+        design = [positive(v) * UNITS[u] for v, u in [(8, "cm"), ("0.2", "m")]]
+        row = check_table(self.table)[1]
+        self.assertEqual(row[2], " × ".join(map(str, design)))
+        self.assertEqual(row[4], " × ".join(str(v * factor(row[3])) for v in design))
+        with self.assertRaises(ValueError):
+            check_table(self.table.replace("80 × 200", "8 cm × 0.2 m"))
+
+    def test_unit_06_design_only(self):
+        row = "| 6 | 展板 | 80 × 190 | UNKNOWN | UNKNOWN | UNKNOWN | UNKNOWN | UNKNOWN | 待确认 UNKNOWN |"
+        self.assertEqual(check_table(self.header + "\n" + row)[0][3:8], ["UNKNOWN"] * 5)
+        with self.assertRaises(ValueError):
+            check_table(self.header + "\n" + row.replace("UNKNOWN", "", 2))
+
+    def test_unit_07_missing_scale(self):
+        row = "| 7 | 展板 | 80 × 190 | UNKNOWN | UNKNOWN | 800 × 2000 | UNKNOWN | UNKNOWN | 待确认 UNKNOWN |"
+        with self.assertRaisesRegex(ValueError, "差值应填 UNKNOWN"):
+            check_table(self.header + "\n" + row.replace(" | UNKNOWN | 待确认", " | 0 | 待确认"))
+        self.assertEqual(check_table(self.header + "\n" + row)[0][6:8], ["UNKNOWN", "UNKNOWN"])
+
+    def test_unit_08_missing_order(self):
+        row = "| 8 | 展板 | 80 × 190 | 1:10 | 800 × 1900 | UNKNOWN | UNKNOWN | UNKNOWN | 待确认 UNKNOWN |"
+        self.assertEqual(check_table(self.header + "\n" + row)[0][5:8], ["UNKNOWN"] * 3)
+        with self.assertRaises(ValueError):
+            check_table(self.header + "\n" + row.replace("待确认 UNKNOWN", "符合 PASS"))
+
+    def test_one_axis_unknown(self):
+        row = "| 8 | 展板 | UNKNOWN | UNKNOWN | 802 × 1900 | 800 × UNKNOWN | +2 | UNKNOWN | 待确认 UNKNOWN |"
+        self.assertEqual(check_table(self.header + "\n" + row)[0][6:8], ["+2", "UNKNOWN"])
+        with self.assertRaisesRegex(ValueError, "对应差值应填 UNKNOWN"):
+            check_table(self.header + "\n" + row.replace("+2 | UNKNOWN", "+2 | 0"))
+
+    def test_unit_09_missing_tolerance(self):
+        row = self.rows[2].replace("不符合 FAIL", "待确认 UNKNOWN")
+        status, _ = check_size(["无容差", 80, 190, "mm", "1:10", 800, 2000, None, "UNKNOWN"])
+        self.assertEqual(check_table(self.header + "\n" + row)[0][6:], ["0", "−100", "待确认 " + status])
+
+    def test_unit_10_signed_differences(self):
+        row = "| 5 | 展板 | 802 × 1997 | 1:1 | 802 × 1997 | 800 × 2000 | +2 | −3 | 不符合 FAIL |"
+        text = "\n".join([self.header, row, self.rows[1].replace("| 2 |", "| 6 |")])
+        self.assertEqual([x[6:8] for x in check_table(text)], [["+2", "−3"], ["0", "0"]])
+        for sign in ("+", "−"):
+            with self.assertRaises(ValueError):
+                check_table(text.replace(sign, ""))
+
+    def test_unit_11_single_and_multiple(self):
+        single = self.header + "\n" + self.rows[1]
+        both = single + "\n" + self.rows[2].replace("| 3 |", "| 4 |")
+        self.assertEqual([x[0] for x in check_table(single)], ["2"])
+        self.assertEqual([x[0] for x in check_table(both)], ["2", "4"])
+        with self.assertRaises(ValueError):
+            check_table("\n".join(self.rows))
+
+    def test_unit_12_six_column_input(self):
+        report = CASES["unitDisplay"][-1][1].split("\n", 1)[1]
+        self.assertEqual(report, REPORTS[1]["tsv"])
+        actual = parse(report)
+        self.assertEqual(actual, [(1, "A", (250, 400)), (3, "C", (75, 150))])
+        self.assertEqual(actual[1][2][1] - 152, -2)
+        row = "| 3 | C | 15 × 30 | 1:5 | 75 × 150 | 75 × 152 | 0 | −2 | 符合 PASS |"
+        printed = check_table(self.header + "\n" + row)[0]
+        self.assertEqual(printed[4], " × ".join(map(str, actual[1][2])))
+        self.assertEqual(check_size(["C", 15, 30, "mm", "1:5", 75, 152, 2, "PASS"])[0],
+                         printed[8].split()[-1])
+        with self.assertRaises(ValueError):
+            check_table(report)
+
+    def test_unit_exercises(self):
+        items = CASES["unitDisplay"]
+        self.assertEqual([k for k, _, _ in items], [f"UNIT-{i:02}" for i in range(1, 13)])
+        self.assertEqual(len({q for _, q, _ in items}), 12)
+        self.assertTrue(all(q.strip() and rubric.strip() for _, q, rubric in items))
 
 
 def add_case(name, func):
@@ -347,7 +538,13 @@ for i, (src, dst) in enumerate([
 
 
 if __name__ == "__main__":
-    if sys.argv[1:] == ["--reports"]:
+    if sys.argv[1:] == ["--table"]:
+        try:
+            data = check_table(sys.stdin.buffer.read().decode("utf-8-sig"))
+        except ValueError as error:
+            raise SystemExit(str(error)) from error
+        print(f"九列差异表格式通过，共 {len(data)} 行。数值和依据仍需复核。")
+    elif sys.argv[1:] == ["--reports"]:
         transmitted = json.loads(sys.stdin.buffer.read())
         if transmitted != REPORTS or {r["id"]: parse(r["tsv"]) for r in transmitted} != EXPECTED:
             raise SystemExit("report mismatch")
