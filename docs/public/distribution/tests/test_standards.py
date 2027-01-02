@@ -27,7 +27,7 @@ class Contracts(unittest.TestCase):
         self.assertEqual(kit.VERSION, data["toolVersion"])
         catalog = json.loads((kit.HERE / "packages.json").read_bytes())
         self.assertEqual(catalog["schemaVersion"], data["schemaVersion"])
-        self.assertEqual(data["packageFormats"], [1, 2])
+        self.assertEqual(data["packageFormats"], [1, 2, 3])
         self.assertEqual(data["newRules"][kit.REPOSITORY], kit.profiles.DEFAULT)
         cli = build.parser()
         self.assertEqual(set(data["commands"]), set(cli._subparsers._group_actions[0].choices))

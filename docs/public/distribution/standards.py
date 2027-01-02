@@ -57,7 +57,7 @@ def plan(entries, key):
     rules = config("policies/acceptance-v2", 2)
     contract = config("contracts/test-plan-v1")
     # New single-component recipes need their own host and recovery checks.
-    name = "components/" + key if item.get("buildRules") == "1.4.0" else info["plan"]
+    name = "components/" + key if item.get("buildRules") in ("1.4.0", "1.9.0") else info["plan"]
     template = config("test-plans/" + name)
     kit.require(set(contract["required"]) <= template.keys() and template["profile"] == info["plan"]
                 and template["staticOnly"] is (info["plan"] == "photoshop-batch")
@@ -100,9 +100,15 @@ def check(entries, commands):
     import rights_profile
     import versions
     import verify_delivery
+    import release_policy
+    release_policy.contract()
     dist = config("contracts/distribution-v2", 2)
     validation = config("contracts/validation-v1")
     delivery = config("contracts/delivery-v1")
+    formal = config("contracts/delivery-v2", 2)
+    kit.require(delivery["status"] == "preview" and kit.encode(formal) == kit.encode(dict(
+        delivery, schemaVersion=2, status="release-candidate", zip=dict(delivery["zip"], manifests=[]))),
+        "正式交付清单与校验规则不符")
     snap = config("contracts/snapshot-v1")
     kit.require(dist["toolVersion"] == kit.VERSION and set(dist["commands"]) == set(commands)
                 and dist["publish"] is delivery["publish"] is snap["publish"] is False
@@ -110,7 +116,7 @@ def check(entries, commands):
                 and snap["states"] == list(STATES)
                 and delivery["zip"]["maxBytes"] == verify_delivery.MAX_BYTES
                 and delivery["zip"]["maxPayload"] == kit.LIMIT
-                and dist["packageFormats"] == [1, 2], "工具和分发规范不一致")
+                and dist["packageFormats"] == [1, 2, 3] and dist["builders"][-1] == "1.9.0", "工具和分发规范不一致")
     kit.require(set(rights_profile.contract()["uses"]) == set(rights.USES), "限制性授权用途不完整")
     for name in ("registry/versions", "registry/lifecycle", "provenance/rights",
                  "policies/risk-v1", "provenance/components", "provenance/notices", "provenance/dependencies"):

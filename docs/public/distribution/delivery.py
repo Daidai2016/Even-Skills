@@ -55,10 +55,13 @@ def payloads(entries, row):
     digest = row["identity"]["zipSHA256"]
     kit.require(kit.sha(data) == digest, "候选已变化")
     meta = verify_delivery.inspect(data, stem)
+    # Existing handoff manifests bind the exact standalone verifier bytes.
+    verifier = "verify_delivery.py" if meta.get("packageFormat") == 3 else "legacy/verify_delivery.py"
     files = {name: data, stem + ".sha256": f"{digest}  {name}\n".encode(),
-             "verify_delivery.py": kit.local(kit.HERE / "verify_delivery.py").read_bytes().replace(b"\r\n", b"\n"),
+             "verify_delivery.py": kit.local(kit.HERE / verifier).read_bytes().replace(b"\r\n", b"\n"),
              "README.md": guide(item, entries, meta, stem, digest)}
-    files["DELIVERY.json"] = kit.encode(dict(schemaVersion=1, publish=False, status="preview",
+    files["DELIVERY.json"] = kit.encode(dict(schemaVersion=2 if meta.get("packageFormat") == 3 else 1,
+                                          publish=False, status=meta["status"],
                                           identity=row["identity"], files={n: kit.sha(b) for n, b in files.items()}))
     return files
 

@@ -1,5 +1,7 @@
 # 预检技能授权核对
 
+[格式 3 与限制性授权审批](RELEASE.md)仅适用于明确选择该策略的独立原创单项。下文默认严格检查保持不变。
+
 [用途登记](provenance/rights.json) · [来源](provenance/components.json) · [填写规则](DEVELOPMENT.md) · [核对清单](templates/rights-review.md)
 
 `original` 表示来源分类。作者、权利归属、公开署名和使用范围须分别查证。不得擅自选择许可证。当前冻结包内仍写授权待核，请勿转发。

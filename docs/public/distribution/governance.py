@@ -11,12 +11,18 @@ import versions
 import provenance
 import readiness
 import release_check
+import release_policy
+import release_approval
+import release_manifest
 import snapshot
 import standards
 import test_session
 import trial
 
+APPROVAL = {"approval-init": "创建空白审批表", "approval-check": "复核人工审批及有效期",
+            "release-manifest": "预览公开清单，可本地保存原包三件套", "release-verify": "重验审批与已保存三件套"}
 ACTIONS = {
+    **APPROVAL,
     "test-cases": "查看逐项真机案例", "test-review": "核对实测任务及附件",
     "acceptance-summary": "汇总候选验收与授权状态，默认只读",
     "sandbox": "建立本地空白实验目录", "lifecycle": "查看开发状态及来源范围",
@@ -46,7 +52,11 @@ def register(commands):
                                   "risk", "test-status", "evidence-status", "provenance",
                                   "license-check", "dependencies", "snapshot-list", "release-check")
             sub.add_argument("id", nargs="?" if optional else None)
-        if action == "sandbox":
+        if action in APPROVAL or action in ("release-check", "snapshot", "snapshot-check"):
+            sub.add_argument("--policy", choices=("strict", release_policy.POLICY), default="strict")
+        if action == "release-manifest":
+            sub.add_argument("--save", action="store_true", help="仅新建本地目录，绝不覆盖原件")
+        elif action == "sandbox":
             sub.add_argument("--kind", choices=sorted(registration.TYPES))
         elif action == "acceptance-summary":
             sub.add_argument("--save", action="store_true", help="刷新本机汇总文件")
@@ -132,8 +142,17 @@ def execute(args, commit, entries, cli):
         return show(comparison.compare(key, args.before, args.after))
     if action == "snapshot-list":
         return show([row for k in keys for row in snapshot.inventory(k)])
+    if action in APPROVAL:
+        kit.require(args.policy == release_policy.POLICY, "须显式指定原创限制性授权策略")
+        if action == "approval-init":
+            return print("本地空白审批表", release_approval.init(commit, entries, key))
+        if action == "approval-check":
+            result = release_approval.check(commit, entries, key)
+            return show(result, result["state"] == "approved")
+        return show(release_manifest.prepare(commit, entries, key, save=getattr(args, "save", False),
+                                             verify=action == "release-verify"))
     if action in ("release-check", "snapshot", "snapshot-check"):
-        results, details = release_check.collect(commit, entries, key)
+        results, details = release_check.collect(commit, entries, key, args.policy)
         if action == "release-check":
             return show([results[k] for k in keys], all(results[k]["state"] == "ready-for-approval" for k in keys))
         kit.require(key in details, "无法对异常项目建立或校验快照")

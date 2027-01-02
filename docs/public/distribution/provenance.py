@@ -26,6 +26,8 @@ def entry(entries, key):
                              optional=item.get("optionalDependencies", []), members=item.get("members", []),
                              shared=item.get("sharedDependencies", [])), "依赖与配方不符")
     retained = ["THIRD_PARTY.md"] + [key + "/" + n for n in item.get("licenseFiles", [])]
+    if item.get("packageFormat") == 3:
+        retained = ["THIRD_PARTY.md", *item["licenseFiles"]]
     if item.get("hold"):
         retained = []
     if "members" in item:

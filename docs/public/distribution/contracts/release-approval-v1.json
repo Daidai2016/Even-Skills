@@ -1,0 +1,19 @@
+{
+  "schemaVersion": 1,
+  "decisions": [
+    "pending",
+    "approved",
+    "rejected",
+    "revoked"
+  ],
+  "confirmations": [
+    "issuerAuthority",
+    "endUserRestrictions",
+    "packageAndNotices",
+    "hostAndManualReview",
+    "exactArchive",
+    "officialChannel"
+  ],
+  "channel": "original-repository",
+  "publish": false
+}

@@ -12,7 +12,7 @@ import zipfile
 
 import profiles
 
-VERSION = "1.8.0"
+VERSION = "1.9.0"
 TEMPLATE_COMMIT = ContextVar("template_commit", default=None)
 # New rules cannot silently reclassify an existing candidate.
 LEGACY_IDS = frozenset({
@@ -117,14 +117,14 @@ def validate_item(item):
     key = item["id"]
     kind = item["type"]
     require(kind in (("skill", "plugin") if SKILLS else ("jsx",)), "组件类型不匹配")
-    require(item["licenseStatus"] == "pending" and item["name"] and
+    require(item["licenseStatus"] == ("restricted" if item.get("packageFormat") == 3 else "pending") and item["name"] and
             isinstance(item["dependencies"], list) and item["dependencies"], "缺少依赖或授权信息")
     for field in ("entry", "documentation"):
         package_path(item[field], source=True)
     if item["status"] == "blocked":
         require(item["hold"] and "inputs" not in item, "暂缓项需写明原因且不能配置打包文件")
         return
-    require(item["status"] == "preview" and not item["hold"] and item["notice"] and item["changes"], "仅接受本地候选")
+    require(item["status"] in ("preview", "release-candidate") and not item["hold"] and item["notice"] and item["changes"], "仅接受本地候选")
     validate_version(item)
     files = item["inputs"]
     require(isinstance(files, dict) and len(files) == len(set(f.lower() for f in files)), "重复路径")
@@ -136,8 +136,15 @@ def validate_item(item):
 
 def validate_declaration(item, bundle):
     require(re.fullmatch("[0-9a-f]{40}", item["sourceCommit"]), "需要组件来源提交")
-    require(type(item["packageFormat"]) is int and item["packageFormat"] in (1, 2),
+    require(type(item["packageFormat"]) is int and item["packageFormat"] in (1, 2, 3),
             "包格式不支持")
+    formal = item["packageFormat"] == 3
+    if formal:
+        import release_policy
+        require(not bundle, "正式格式不接受合集")
+        release_policy.recipe(item)
+    else:
+        require("release" not in item and item.get("status") != "release-candidate", "预览配方不能声明发布")
     if bundle:
         require(not REVIEW_FIELDS.intersection(item), "风险说明应在各组件内登记")
         require(item["profile"] == "collection", "合集规则无效")
@@ -151,7 +158,7 @@ def validate_declaration(item, bundle):
             "缺少运行条件或依赖不一致")
     checks = {"host": "pending", "review": "pending"}
     if REVIEW_FIELDS.intersection(item):
-        if item.get("buildRules") == "1.4.0":
+        if item.get("buildRules") in ("1.4.0", "1.9.0"):
             require(item["id"] not in LEGACY_IDS and item["profile"] == (
                 "standard-skill" if SKILLS else "illustrator")
                 and not set(RUNTIME_FIELDS).intersection(item), "新规则仅供新增普通组件")
@@ -166,7 +173,7 @@ def validate_declaration(item, bundle):
                     "运行策略不符")
         else:
             require(not set(RUNTIME_FIELDS).intersection(item), "旧配方不能混入新规则")
-        require(item["packageFormat"] == 2 and item["buildRules"] in ("1.2.0", "1.3.0", "1.4.0")
+        require((formal or (item["packageFormat"] == 2 and item["buildRules"] in ("1.2.0", "1.3.0", "1.4.0")))
                 and item["sourceVersion"] == item["version"], "构建规则或源版本不匹配")
         require(item["riskLevel"] in ("medium", "high", "critical"), "风险等级无效")
         for field in RISK_FIELDS:
@@ -234,7 +241,8 @@ def parse(config):
         if schema == 2:
             validate_declaration(item, "members" in item)
         else:
-            require(not V2_FIELDS.intersection(item) and "templates" not in item, "旧版清单含新格式字段")
+            require(not (V2_FIELDS | {"templates", "release"}).intersection(item)
+                    and item.get("status") != "release-candidate", "旧版清单含新格式字段")
         entries[key] = item
     for item in config["packages"]:
         require("members" not in item, "单项不允许添加合集成员")
@@ -315,6 +323,8 @@ def metadata(commit, item, entry):
                   builderVersion=FORMAT1_BUILDER if legacy else item.get("buildRules", FORMAT2_DEFAULT),
                   recipeSHA256=sha(encode(recipe)), entry=entry,
                   status="preview", licenseStatus="pending", publish=False)
+    if item.get("packageFormat") == 3:
+        result.update(status=item["status"], licenseStatus=item["licenseStatus"], release=item["release"])
     if not legacy:
         result.update({k: item[k] for k in V2_FIELDS if k in item})
         if "templates" in item:
@@ -328,7 +338,7 @@ def offline_guide(item, data, *, nested=False):
     if "guideSections" not in item:
         return re.sub(r"(?m)^#", "##", guide) if nested else guide
     titles = item["guideSections"]
-    require(item.get("buildRules") == "1.4.0" and isinstance(titles, list) and titles
+    require(item.get("buildRules") in ("1.4.0", "1.9.0") and isinstance(titles, list) and titles
             and all(isinstance(t, str) and t.strip() for t in titles) and len(set(titles)) == len(titles),
             "离线说明章节配置无效")
     sections = {}
@@ -369,7 +379,7 @@ def offline_guide(item, data, *, nested=False):
 
 
 def component(commit, item):
-    require(item.get("status") == "preview", item.get("hold") or "暂不支持构建")
+    require(item.get("status") in ("preview", "release-candidate"), item.get("hold") or "暂不支持构建")
     source = inputs(commit, item)
     path = item["entry"]
     # Plugins carry a dedicated install guide and follow the Windows script policy.
@@ -384,12 +394,22 @@ def component(commit, item):
     files["PACKAGE.json"] = encode(meta)
     files["THIRD_PARTY.md"] = ("# 来源及使用范围\n\n" + item["notice"] +
                                f"\n\n源码来自 {REPOSITORY} 的 `{meta['sourceCommit']}`，原始入口为 `{path}`。\n").encode()
+    banner = "**本地候选，尚未完成独立宿主验收和对外授权核对。请勿转发。**"
+    if item.get("packageFormat") == 3:
+        import release_policy
+        files.update(release_policy.documents(item))
+        banner = ("**限制性授权。请核对原仓库发布清单，未获批准的副本仅供内部核验。**\n\n"
+                  "[授权条款](LICENSE.txt) · [署名与声明](NOTICE.txt)")
     files["README.md"] = (
         f"# {item['name']} · v{item['version']} r{item['revision']}\n\n"
-        "**本地候选，尚未完成独立宿主验收和对外授权核对。请勿转发。**\n\n"
+        f"{banner}\n\n"
         f"[查看入口]({entry}) · [来源与使用范围](THIRD_PARTY.md) · [修订记录](CHANGELOG.md) · [构建记录](PACKAGE.json)\n\n"
         f"## 试用条件\n\n{'、'.join(item['dependencies'])}。\n\n{start}\n\n"
         + guide).encode()
+    if item.get("packageFormat") == 3:
+        release_policy.release_fields(meta, files)
+        if item["type"] == "jsx":
+            require(files["EXAMPLE.md"].strip(), "正式包缺少有效的离线练习")
     return files
 
 
@@ -435,7 +455,8 @@ def archive(commit, entries, key):
     files = assemble(commit, entries, key)
     check_files(files)
     item = entries[key]
-    folder = f"{REPOSITORY}-{key}-v{item['version']}-r{item['revision']}-preview"
+    suffix = "release-candidate" if item.get("packageFormat") == 3 else "preview"
+    folder = f"{REPOSITORY}-{key}-v{item['version']}-r{item['revision']}-{suffix}"
     safe_name(folder)
     files["checksums.sha256"] = "".join(
         f"{sha(data)}  {name}\n" for name, data in sorted(files.items())).encode()

@@ -116,6 +116,9 @@ def link(entries, row, stage):
     key = row["id"]
     kit.require(row["state"] == "current" and not row["withdrawn"], "候选不可用")
     if stage == "licenseReview":
+        if entries[key].get("packageFormat") == 3:
+            import release_policy
+            return release_policy.assess(entries, key)
         report = rights.status(entries, key)
         kit.require(not report["blockers"] and report["summary"]["evidence"], "授权核对尚未完成")
         return report["summary"]

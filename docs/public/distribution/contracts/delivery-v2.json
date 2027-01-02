@@ -1,0 +1,26 @@
+{
+  "schemaVersion": 2,
+  "publish": false,
+  "status": "release-candidate",
+  "required": [
+    "schemaVersion",
+    "publish",
+    "identity",
+    "status",
+    "files"
+  ],
+  "files": [
+    "<stem>.zip",
+    "<stem>.sha256",
+    "verify_delivery.py",
+    "README.md",
+    "DELIVERY.json"
+  ],
+  "zip": {
+    "compression": "stored",
+    "maxEntries": 512,
+    "maxBytes": 10485760,
+    "maxPayload": 8388608,
+    "manifests": []
+  }
+}

@@ -39,7 +39,7 @@ def collect(commit, entries, key=None):
     rows = readiness.collect(commit, entries, key)
     result = [dict(id=r["id"], file=r["file"], state=current(r), publish=False) for r in rows]
     known = {r["file"] for r in rows}
-    pattern = re.escape(kit.REPOSITORY) + r"-(" + kit.ID + r")-v([0-9.]+)-r([0-9]+)-preview\.zip"
+    pattern = re.escape(kit.REPOSITORY) + r"-(" + kit.ID + r")-v([0-9.]+)-r([0-9]+)-(?:preview|release-candidate)\.zip"
     for path in sorted(kit.local(kit.OUT / "packages").glob("*.zip")):
         if path.name in known:
             continue

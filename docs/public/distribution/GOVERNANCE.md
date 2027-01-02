@@ -1,5 +1,7 @@
 # 来源、交付与版本复核
 
+[格式 3 与限制性授权审批](RELEASE.md)仅适用于明确选择该策略的独立原创单项。下文默认严格检查保持不变。
+
 [分发工具](README.md) · [专项验收](ACCEPTANCE.md) · [候选与历史](REHEARSAL.md) · [离线校验器](verify_handoff.py)
 
 本工具只提供本地检查。所有条目继续关闭对外发布。使用 Python 3.10+，以下命令从仓库根目录运行。路径以 `work/distribution/` 为本地输出根目录。

@@ -11,12 +11,12 @@ def validate(item, require):
         return video_tool.validate(item, require)
     if item["type"] == "plugin":
         return plugin.validate(item, require)
-    require(item["id"] not in plugin.TYPES and ("buildRules" not in item or (item.get("buildRules") == "1.4.0"
+    require(item["id"] not in plugin.TYPES and ("buildRules" not in item or (item.get("buildRules") in ("1.4.0", "1.9.0")
             and item.get("profile") == DEFAULT)), "不能变更组件类型")
     extras = standard_skill.validate(item, require)
     profile = item.get("profile", DEFAULT)
     if profile == DEFAULT:
-        require(not item.get("licenseFiles") and not item.get("templates"), "普通技能不支持扩展文件")
+        require((item.get("packageFormat") == 3 or not item.get("licenseFiles")) and not item.get("templates"), "普通技能不支持扩展文件")
         standard_skill.standard(item, extras, require)
         return
     require(profile in SPECIAL and item.get("packageFormat") == 2, "不支持的专业技能类型或格式")

@@ -28,6 +28,10 @@ def resolve(key, ref):
     kit.require(re.fullmatch(r"v[0-9]+(?:\.[0-9]+\.[0-9]+)?-r[1-9][0-9]*", ref), "请使用快照 ID 或 v版本-r修订")
     stem = f"{kit.REPOSITORY}-{key}-{ref}-preview"
     kit.safe_name(stem)
+    formal = stem.removesuffix("preview") + "release-candidate"
+    if kit.local(kit.OUT / "packages" / (formal + ".zip")).exists():
+        kit.require(not kit.local(kit.OUT / "packages" / (stem + ".zip")).exists(), "同版存在两种包格式")
+        stem = formal
     path = kit.local(kit.OUT / "packages" / (stem + ".zip"))
     sums = kit.local(kit.OUT / "checksums" / (stem + ".sha256"))
     raw = verify_delivery.read(path, verify_delivery.MAX_BYTES)

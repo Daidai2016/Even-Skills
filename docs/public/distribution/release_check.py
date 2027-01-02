@@ -8,6 +8,7 @@ import candidate as kit
 import delivery
 import provenance
 import readiness
+import release_policy
 import snapshot
 import standards
 import test_session
@@ -18,7 +19,7 @@ import lifecycle
 ERRORS = standards.ERRORS + (struct.error, zipfile.BadZipFile, IndexError, EOFError, RuntimeError, OverflowError)
 
 
-def evaluate(commit, entries, row, members):
+def evaluate(commit, entries, row, members, policy="strict"):
     key = row["id"]
     item = entries[key]
     version = versions.current(entries, key)
@@ -37,6 +38,7 @@ def evaluate(commit, entries, row, members):
         blockers.append("restricted")
     receipt, hashes = {}, {}
     package = {}
+    files = None
     rehearsal = dict(state="missing")
     if row["state"] == "current" and not blocked:
         candidate = kit.archive(commit, entries, key)
@@ -64,6 +66,16 @@ def evaluate(commit, entries, row, members):
         origin = provenance.assess(entries, key, hashes or None)
     except ERRORS:
         origin = dict(source={}, blockers=["provenance-invalid"])
+        blocked = True
+    if policy == release_policy.POLICY:
+        try:
+            assessment = release_policy.assess(entries, key, origin, files)
+            origin = dict(source=dict(origin["source"], releaseReview=assessment), blockers=[])
+        except ERRORS:
+            blockers.append("release-policy-invalid")
+            blocked = True
+    elif item.get("packageFormat") == 3:
+        blockers.append("explicit-release-policy-required")
         blocked = True
     blockers.extend(origin["blockers"])
     if any(i.endswith(("-restricted", "-prohibited", "notice-missing", "rights-invalid", "rights-expired")) for i in origin["blockers"]):
@@ -123,20 +135,25 @@ def decision(data, check):
                 digest=kit.sha(kit.encode(data)), publish=False)
 
 
-def collect(commit, entries, key=None):
+def collect(commit, entries, key=None, policy="strict"):
+    kit.require(policy == "strict" or (policy == release_policy.POLICY and key in entries
+                and "members" not in entries[key]), "受限策略须指定一个原创单项")
     keys = set(entries) if not key else {key, *entries[key].get("members", [])}
     selected = {k: i for k, i in entries.items() if k in keys}
     results, details = {}, {}
     for row in readiness.collect(commit, selected):
         k = row["id"]
         try:
-            data = evaluate(commit, entries, row, results)
+            data = evaluate(commit, entries, row, results, policy)
             details[k] = data
             try:
                 check = snapshot.check(data)
             except ERRORS:
                 check = dict(state="invalid")
             results[k] = decision(data, check)
+            if policy != "strict":
+                review = data["provenance"].get("releaseReview", {})
+                results[k].update(policy=policy, strictBlockers=review.get("strictBlockers", data["blockers"]))
         except ERRORS:
             results[k] = dict(id=k, state="blocked", blockers=["invalid-policy-source-session-or-handoff"],
                               snapshot=dict(state="invalid"), digest=None, publish=False)

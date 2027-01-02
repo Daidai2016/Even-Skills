@@ -138,7 +138,7 @@ def history(rows):
         # List only recognized public identifiers. Do not export arbitrary local names.
         for r in rows:
             info = r["identity"]
-            pattern = re.escape(kit.REPOSITORY + "-" + r["id"]) + r"-v([0-9.]+)-r([0-9]+)-preview\.zip"
+            pattern = re.escape(kit.REPOSITORY + "-" + r["id"]) + r"-v([0-9.]+)-r([0-9]+)-(?:preview|release-candidate)\.zip"
             match = re.fullmatch(pattern, f.name)
             if match and kit.local(f).is_file():
                 older = (info["version"] == match[1] and info["revision"]

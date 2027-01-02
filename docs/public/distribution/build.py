@@ -1,4 +1,4 @@
-"""Build local previews, never install or publish."""
+"""Build local candidate packages, never install or publish."""
 import argparse
 from pathlib import Path
 import sys
@@ -22,7 +22,8 @@ def show(entries):
         elif item["hold"]:
             print(f"暂缓    {key}    {item['hold']}")
         else:
-            print(f"可构建  {key}    {item['name']} v{item['version']} · 授权待核")
+            note = "限制性条款，须单独核对审批" if item.get("packageFormat") == 3 else "授权待核"
+            print(f"可构建  {key}    {item['name']} v{item['version']} · {note}")
 
 
 def parser():
