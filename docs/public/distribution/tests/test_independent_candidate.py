@@ -21,22 +21,33 @@ class IndependentCandidate(LocalCase):
 
     def test_regression_candidate_and_original_are_separate(self):
         key = self.key_id
-        current = "v0.1.1-r1"
+        current = "v0.1.2-r1"
+        previous = "v0.1.1-r1"
         row = versions.current(self.entries, key)
         self.assertEqual(row["candidate"], current)
         self.assertIsNone(row["stable"])
         self.assertIsNone(row["rollback"])
-        self.assertEqual(set(row["history"]), {self.ref, current})
+        self.assertEqual(set(row["history"]), {self.ref, previous, current})
+        prior_name, prior_zip, _ = versions.rebuild(key, previous)
+        self.assertEqual(kit.sha(prior_zip), "48911e82fe1e8bbfdd2de98433dd1be9ce98c74bd33c0b95ac91db27582a9890")
+        self.assertEqual(verify_delivery.inspect(prior_zip, prior_name)["sourceCommit"],
+                         "a6292b9c4db71c1a5d1fb420a8e98349ca55586b")
+        self.assertEqual(len({pin["recipeSHA256"] for pin in row["history"].values()}), 3)
         name, payload, files = versions.rebuild(key, current)
-        self.assertEqual(kit.sha(payload), "48911e82fe1e8bbfdd2de98433dd1be9ce98c74bd33c0b95ac91db27582a9890")
+        self.assertEqual(kit.sha(payload), "b03c54f5aaa930689646b771da10f9cbef0632759498e9d3f98440e1324c90aa")
         meta = verify_delivery.inspect(payload, name)
-        self.assertEqual(meta["sourceCommit"], "a6292b9c4db71c1a5d1fb420a8e98349ca55586b")
+        self.assertEqual(meta["sourceCommit"], "8bc0145ed10ed9336dfb59a3f6e3d8547619570a")
         self.assertEqual(meta["entry"], "large-format-preflight/SKILL.md")
         self.assertEqual(meta["licenseStatus"], "pending")
         self.assertFalse(meta["publish"])
         self.assertEqual(meta["recipeSHA256"], row["history"][current]["recipeSHA256"])
         self.assertNotEqual(meta["recipeSHA256"], row["history"][self.ref]["recipeSHA256"])
-        self.assertIn("目标 ICC", files["README.md"].decode())
+        guide = files["README.md"].decode()
+        self.assertIn("## 复核练习", guide)
+        self.assertIn("目标 ICC", guide)
+        self.assertIn("已登记 v0.1.2-r1", files["CHANGELOG.md"].decode())
+        self.assertNotIn("AI_Skills/", guide)
+        self.assertIn("文件实际嵌入状态", files[meta["entry"]].decode())
         self.assertIn("版式比例不能推定位图放大倍数", files[meta["entry"]].decode())
         self.assertIn("ICC 嵌入要求", files["large-format-preflight/references/report-template.md"].decode())
         self.assertEqual(kit.sha(versions.rebuild(key, self.ref)[1]), self.sha256)
@@ -44,11 +55,14 @@ class IndependentCandidate(LocalCase):
     def test_regression_cases_and_rights_are_bound_to_new_input(self):
         key = self.key_id
         cases = host_review.cases(self.entries, standards.plan(self.entries, key))
-        self.assertEqual(cases["version"], 2)
+        self.assertEqual(cases["version"], 3)
         self.assertEqual((len(cases["cases"]), len(host_review.runs(cases))), (16, 34))
+        self.assertIn("文件实际嵌入状态", cases["cases"][10]["expected"])
         self.assertIn("目标 ICC", cases["cases"][10]["expected"])
         review = standards.registry("provenance/rights")[key]
-        self.assertEqual(review["reviewRef"], "r2")
+        self.assertEqual(review["reviewRef"], "r3")
+        self.assertEqual(len(review["uses"]), 6)
+        self.assertEqual(review["sourceCommit"], self.entries[key]["sourceCommit"])
         self.assertEqual(set(review["uses"].values()), {"pending"})
         self.assertEqual(review["recipeSHA256"], kit.sha(kit.encode(self.entries[key])))
 

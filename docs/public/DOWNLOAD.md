@@ -8,19 +8,21 @@
 
 如需在隔离环境核验候选，参阅[本地交付预演](distribution/REHEARSAL.md)。`prepare` 生成带校验器与说明的本地副本。当前没有对外发布的分发包。
 
-目前提供源码与本地候选构建。没有发布预构建 ZIP。大画面交付预检的登记版本为 v0.1.1 r1，其余五个独立技能候选为 v0.1.0 r1，授权均待核。
+目前提供源码与本地候选构建。没有发布预构建 ZIP。大画面交付预检的登记版本为 v0.1.2 r1，其余五个独立技能候选为 v0.1.0 r1，授权均待核。
 
 | 任务 | 源码 | 本地构建 ID | 所需条件 |
 | --- | --- | --- | --- |
-| [大画面交付预检](skills/large-format-preflight.md) | [开发目录 v0.1.2（未登记）](../../AI_Skills/large-format-preflight/) | `large-format-preflight` | 手动输入订单或粘贴脱敏画板报告 |
+| [大画面交付预检](skills/large-format-preflight.md) | [候选目录 v0.1.2](../../AI_Skills/large-format-preflight/) | `large-format-preflight` | 手动输入订单或粘贴脱敏画板报告 |
 | [比较中文标题的字形](skills/chinese-lettering.md) | [中文艺术字](../../AI_Skills/chinese-lettering/) | `chinese-lettering` | 手动调用，出图另需图像工具 |
 | [从图片提炼绘图描述](skills/image-prompt-reverse.md) | [图片提示词反推](../../AI_Skills/image-prompt-reverse/) | `image-prompt-reverse` | 可读图的助手 |
 | [产品摄影与包装](skills/even-blender.md) | [Blender 技能](../../AI_Skills/even-blender/) | `even-blender` | 文字评审可单用，执行场景另需 Blender 与接口 |
 | [评审创意实验](skills/promote-creative-workflow.md) | [独立工作流技能](../../AI_Skills/promote-creative-workflow/) | `promote-creative-workflow` | 评审可单用，脚本校验另需 Git 与 Windows PowerShell |
 
-## 大画面制作与交付预检 · v0.1.1-r1
+## 大画面制作与交付预检 · v0.1.2-r1
 
-[当前候选](distribution/recipes/large-format-preflight/v0.1.1-r1.json)锁定源码提交 `a6292b9`，仅供本地回归。该候选已做宿主回归，尚未正式登记人工审核和授权结论。复建请使用冻结记录，当前开发目录已更新。原[历史候选](distribution/recipes/large-format-preflight/v0.1.0-r1.json)未通过真机验收。旧版可能误推位图倍率或漏列目标 ICC。
+[当前候选](distribution/recipes/large-format-preflight/v0.1.2-r1.json)锁定源码提交 `8bc0145`，仅供本地回归，真机、人工审核和授权均待核。“未登记”是源码冻结时的开发记录。当前登记以这里的配方和版本表为准。
+
+[v0.1.1-r1](distribution/recipes/large-format-preflight/v0.1.1-r1.json) 的宿主回归仅覆盖该版。[v0.1.0-r1](distribution/recipes/large-format-preflight/v0.1.0-r1.json) 曾误推位图倍率或漏列目标 ICC，未通过真机验收。
 
 从仓库根目录使用 Python 3.10 或更新版本。`build` 和 `verify` 使用当前候选，`version-check` 比对全部登记版本。`rebuild` 按版本分别还原，保留独立的 ZIP、校验文件和报告。
 
@@ -30,12 +32,14 @@ python -IB docs/public/distribution/build.py verify large-format-preflight
 python -IB docs/public/distribution/build.py version-check large-format-preflight
 python -IB docs/public/distribution/build.py rebuild large-format-preflight v0.1.0-r1 --save
 python -IB docs/public/distribution/build.py rebuild large-format-preflight v0.1.1-r1 --save
+python -IB docs/public/distribution/build.py rebuild large-format-preflight v0.1.2-r1 --save
 ```
 
 对照 `work/distribution/packages/` 和 `work/distribution/rebuilds/large-format-preflight/<版本>/` 中的文件。ZIP 的 SHA-256 应与下表一致。
 
 | 版本 | SHA-256 |
 | --- | --- |
+| v0.1.2-r1 | `b03c54f5aaa930689646b771da10f9cbef0632759498e9d3f98440e1324c90aa` |
 | v0.1.1-r1 | `48911e82fe1e8bbfdd2de98433dd1be9ce98c74bd33c0b95ac91db27582a9890` |
 | v0.1.0-r1 | `57918890c2f76685dc41dec73c5124449d8f81cfdb9066c0bb00be7a89ea2fdc` |
 

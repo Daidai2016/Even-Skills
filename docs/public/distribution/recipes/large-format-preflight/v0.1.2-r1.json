@@ -1,0 +1,62 @@
+{
+  "buildRules": "1.4.0",
+  "changes": "已登记 v0.1.2-r1 本地候选。试用说明中的“未登记”描述源码冻结时的状态。分列带单位的差值与双语结论，明确比例、容差、出血和来源冲突。交付清单分组并独立核查文件实际嵌入状态。待真机回归。",
+  "conflicts": [
+    "客户隐私、订单冲突与证据不足"
+  ],
+  "dependencies": [
+    "支持手动调用的技能宿主"
+  ],
+  "documentation": "docs/public/skills/large-format-preflight.md",
+  "entry": "AI_Skills/large-format-preflight/SKILL.md",
+  "guideSections": [
+    "在测试项目里试用",
+    "可选的画板报告",
+    "复核练习"
+  ],
+  "hold": "",
+  "id": "large-format-preflight",
+  "inputs": {
+    "AI_Skills/large-format-preflight/SKILL.md": "948edb719981c7cbe5526209dbce03b73715c5ce2ac01a792d8254ec585eaee6",
+    "AI_Skills/large-format-preflight/agents/openai.yaml": "5a8e7ca3df50d699181186ac95989c0cc7346f302e98e608d2c2499b71d23850",
+    "AI_Skills/large-format-preflight/references/production-checklist.md": "6a2b2c64cbee7d4e8bd5acc21bb8e0b14509faa8e6e59e4308face1a542124a1",
+    "AI_Skills/large-format-preflight/references/report-template.md": "110e83a0de430f9ce55d1ae7412177d2200116ec1961f64b4f47c0da6574f156",
+    "AI_Skills/large-format-preflight/references/resolution.md": "19837d95cef2a8274e2f7f9fed0f1e37452f924dadfe6234ee39e505c17f88e0",
+    "AI_Skills/large-format-preflight/references/size-and-scale.md": "767c0c29b07b1c30274f5ab6c95aea26df0b82e519ada373a2e68c7c99b7061a",
+    "docs/public/skills/large-format-preflight.md": "168fbbd1419fc0cbbe1b47ce98b245e5c56b1baced45c7797be7cfefd3a6f76c"
+  },
+  "licenseFiles": [],
+  "licenseStatus": "pending",
+  "name": "大画面制作与交付预检",
+  "notice": "本仓独立编写的预检规则与合成示例。订单、图片、字体和供应商规格由使用者自行取得授权，不随包提供。公开署名、权利归属与再分发范围待核，请勿转发。",
+  "optionalDependencies": [],
+  "packageFormat": 2,
+  "permissions": [
+    "仅读取用户主动提供的文字、报告或图片"
+  ],
+  "profile": "standard-skill",
+  "publish": false,
+  "requiredDependencies": [
+    "支持手动调用的技能宿主"
+  ],
+  "revision": 1,
+  "riskLevel": "medium",
+  "runtime": [
+    "支持手动调用的技能宿主"
+  ],
+  "sharedDependencies": [],
+  "sideEffects": [
+    "仅生成会话文本，不修改原件"
+  ],
+  "sourceCommit": "8bc0145ed10ed9336dfb59a3f6e3d8547619570a",
+  "sourceVersion": "0.1.2",
+  "status": "preview",
+  "type": "skill",
+  "verification": {
+    "host": "pending",
+    "review": "pending",
+    "simulation": "pending",
+    "structure": "pending"
+  },
+  "version": "0.1.2"
+}

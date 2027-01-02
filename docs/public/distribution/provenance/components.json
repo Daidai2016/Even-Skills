@@ -162,8 +162,8 @@
     "large-format-preflight": {
       "componentId": "large-format-preflight",
       "origin": "original",
-      "sourceCommit": "a6292b9c4db71c1a5d1fb420a8e98349ca55586b",
-      "recipeSHA256": "151930247f7370e5ac1fc4aa0c4f78dfd197b0c3d25cf4a6cb7ef7c3fff1dd1e",
+      "sourceCommit": "8bc0145ed10ed9336dfb59a3f6e3d8547619570a",
+      "recipeSHA256": "d39e81e4084e5bcd476aed0a2750960eee81d6f728503bd0fb38291e569f3a96",
       "author": "待核",
       "license": "待核",
       "licenseFiles": [],
