@@ -1,6 +1,6 @@
 # 开发与贡献
 
-[首页](../../README.md) · [技能目录](CATALOG.md) · [更新记录](CHANGELOG.md)
+[首页](../../README.md) · [技能目录](CATALOG.md) · [更新记录](CHANGELOG.md) · [维护清单](MAINTENANCE.md)
 
 ## 增加一个独立技能
 

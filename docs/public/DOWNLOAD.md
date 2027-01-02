@@ -2,7 +2,7 @@
 
 [首页](../../README.md) · [全部技能](CATALOG.md) · [安装说明](INSTALL.md) · [构建与校验](distribution/README.md)
 
-维护者可查[开发隔离、历史复建和授权范围](distribution/DEVELOPMENT.md)。
+日常开发先看[维护清单](MAINTENANCE.md)。需要准备分发时，再查[开发隔离、历史复建和授权范围](distribution/DEVELOPMENT.md)。
 
 已有完整预演目录时，请用[独立交付校验器](distribution/GOVERNANCE.md)核对五个文件。工具和清单摘要须另从可信来源取得。
 
@@ -20,7 +20,7 @@
 
 ## 大画面制作与交付预检 · v0.1.3-r1
 
-[当前候选 v0.1.3-r1](distribution/recipes/large-format-preflight/v0.1.3-r1.json)锁定源码提交 `2ed3373`，使用格式 3 和独立的[限制性条款与审批流程](distribution/RELEASE.md)。差异表的五个尺寸和差值列均带 (mm)，须重新验证 SK-M09。仅供内部验收。正式授权、人工审核和对外发布均未完成。 [历史候选 v0.1.2-r1](distribution/recipes/large-format-preflight/v0.1.2-r1.json)仍可按原规则复建。源文件中的开发状态描述其冻结时间，当前候选以版本表和本页摘要为准。
+[当前候选 v0.1.3-r1](distribution/recipes/large-format-preflight/v0.1.3-r1.json)锁定源码提交 `2ed3373`，使用格式 3 和独立的[限制性条款与审批流程](distribution/RELEASE.md)。已在限定环境完成 16 项、34 次宿主回归。差异表的五列单位专项通过，部分判定用语和报告复制指引仍需[修订](MAINTENANCE.md)。仅供内部验收。正式授权、人工审核和对外发布均未完成。 [历史候选 v0.1.2-r1](distribution/recipes/large-format-preflight/v0.1.2-r1.json)仍可按原规则复建。源文件中的开发状态描述其冻结时间，当前候选以版本表和本页摘要为准。
 
 [v0.1.1-r1](distribution/recipes/large-format-preflight/v0.1.1-r1.json) 的宿主回归仅覆盖该版。[v0.1.0-r1](distribution/recipes/large-format-preflight/v0.1.0-r1.json) 曾误推位图倍率或漏列目标 ICC，未通过真机验收。
 
